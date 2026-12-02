@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html>
 <head>
 <title>CUSTOM SENSE - 【entity-Free Fire¦canonical_name=Free Fire】</title>
@@ -6,195 +6,220 @@
 <style>
 body { background:#111; color:white; font-family:sans-serif; margin:0; padding:15px; text-align:center; }
 h1 { color:orange; font-size:32px; margin-bottom:5px; }
-.subtitle { color:#ccc; font-size:14px; }
 .card { background:#222; border:2px solid #333; border-radius:15px; padding:15px; margin:15px 0; text-align:left; }
 .card h2 { margin:0; color:#ffcc00; font-size:18px; }
-.card h3 { color:orange; margin-bottom:5px; }
 button { background:orange; color:black; border:none; padding:12px 20px; border-radius:10px; font-weight:bold; margin-top:10px; width:100%; font-size:15px; }
+.copyBtn { background:#00ff00; color:black; }
 .instaBtn { background:#E1306C; color:white; }
 .values { background:#111; padding:10px; border-radius:10px; margin-top:10px; font-size:14px; line-height:1.9; }
 input, select { width:90%; padding:12px; margin:10px 0; border-radius:10px; border:none; }
 #result, #hudResult, #onetapResult { display:none; background:#003300; border:2px solid #00ff00; border-radius:15px; padding:15px; margin:15px 0; text-align:left; }
-#chatBox { background:#111; height:280px; overflow:auto; padding:10px; border-radius:10px; text-align:left; font-size:14px; }
+#chatBox { background:#111; height:300px; overflow:auto; padding:10px; border-radius:10px; text-align:left; font-size:14px; }
 .msg { margin:8px 0; }
 .quick { background:#333; color:white; border:1px solid #555; padding:8px 12px; border-radius:20px; margin:4px; font-size:12px; width:auto; display:inline-block; }
 .badge { background:#ffcc00; color:black; padding:3px 8px; border-radius:10px; font-size:11px; font-weight:bold; }
 .sectionTitle { color:orange; font-size:20px; margin:25px 0 5px 0; }
 ul { line-height:1.9; font-size:14px; }
+.phone { position:relative; width:100%; height:260px; background:#000; border:3px solid #555; border-radius:20px; overflow:hidden; margin:10px 0; }
+.phoneBg { position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(135deg, #1a3a1a 0%, #2a2a2a 50%, #3a2a1a 100%); }
+.hudBtn { position:absolute; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:bold; text-align:center; border:2px solid white; color:white; }
+.btnFire { width:65px; height:65px; background:#ff0000; }
+.btnJump { width:48px; height:48px; background:#ffaa00; }
+.btnCrouch { width:48px; height:48px; background:#00aaff; }
+.btnGloo { width:48px; height:48px; background:#00ff88; color:black; }
+.btnScope { width:48px; height:48px; background:#aa00ff; }
+.btnJoy { width:70px; height:70px; background:rgba(255,255,255,0.2); border:2px dashed white; }
+.btnAim { width:55px; height:55px; background:rgba(255,255,255,0.15); border:2px dashed #ffcc00; color:#ffcc00; }
+.langBar { background:#222; border:2px solid #ffcc00; border-radius:15px; padding:12px; margin:10px 0; }
 </style>
 </head>
 <body>
 <h1>🔥 CUSTOM SENSE</h1>
-<p class="subtitle">【entity-Free Fire¦canonical_name=Free Fire】 Only! Sense + HUD + Guns + Everything!</p>
-<p><span class="badge">FREE</span> <span class="badge">NO GYRO</span> <span class="badge">5 SETTINGS ONLY</span></p>
+<p>【entity-Free Fire¦canonical_name=Free Fire】 Only! Big Brain + Every Language + Visual HUD!</p>
+
+<div class="langBar">
+<h2 style="color:#ffcc00; margin:0;">🌍 Choose Language / Zuban Chuno</h2>
+<select id="lang" onchange="changeLang()">
+<option value="en">🇺🇸 English</option>
+<option value="ur">🇵🇰 Urdu (Roman)</option>
+<option value="ur-pk">🇵🇰 اردو</option>
+<option value="hi">🇮🇳 Hindi</option>
+<option value="hi-roman">🇮🇳 Hinglish</option>
+<option value="ar">🇸🇦 Arabic</option>
+<option value="bn">🇧🇩 Bengali</option>
+<option value="id">🇮🇩 Indonesian</option>
+<option value="pt">🇧🇷 Portuguese</option>
+<option value="es">🇪🇸 Spanish</option>
+<option value="fr">🇫🇷 French</option>
+<option value="tr">🇹🇷 Turkish</option>
+<option value="ne">🇳🇵 Nepali</option>
+<option value="pa">🇵🇰 Punjabi</option>
+<option value="ps">🇦🇫 Pashto</option>
+</select>
+<p id="langMsg" style="font-size:13px; color:#00ff00;">Language: English</p>
+</div>
 
 <div class="card" style="text-align:center; border-color:orange;">
 <h2>🎯 1. Custom Sense Generator</h2>
-<p style="font-size:13px;">【entity-Free Fire¦canonical_name=Free Fire】 has only 5 settings: General, Red Dot, 2x, 4x, Sniper</p>
 <input id="phone" placeholder="Your Phone - e.g. Samsung A16"><br>
 <select id="ram"><option>2GB</option><option>3GB</option><option>4GB</option><option>5GB</option><option>6GB</option><option>8GB+</option></select><br>
 <select id="style"><option>Rush / Close Range</option><option>Clash Squad</option><option>Sniper / Long Range</option><option>Balanced</option></select><br>
 <button onclick="makeSense()">GENERATE MY CUSTOM SENSE</button>
 </div>
-<div id="result"><h2 style="color:#00ff00;">✅ YOUR CUSTOM SENSE IS READY!</h2><div id="resultValues" class="values"></div><p id="resultTip"></p></div>
+<div id="result"><h2 style="color:#00ff00;">✅ YOUR CUSTOM SENSE IS READY!</h2><div id="resultValues" class="values"></div><button class="copyBtn" onclick="copySense()">📋 COPY MY SENSE</button></div>
 
 <div class="card" style="text-align:center; border-color:#ff0000;">
-<h2>🔥 2. One-Tap Headshot Sense</h2>
-<p>Special sense just for one-tap headshots!</p>
+<h2>🔥 2. One-Tap Sense</h2>
 <select id="onetapRam"><option>2GB</option><option>3GB</option><option>4GB</option><option>5GB</option><option>6GB</option><option>8GB+</option></select><br>
 <button onclick="makeOneTap()">GET MY ONE-TAP SENSE</button>
 </div>
-<div id="onetapResult"><h2 style="color:#00ff00;">🔥 YOUR ONE-TAP SENSE!</h2><div id="onetapValues" class="values"></div><p>How to One-Tap: Aim at enemy chest/neck, drag UP fast in one flick, don't hold. Practice 100x in Training!</p></div>
+<div id="onetapResult"><h2 style="color:#00ff00;">🔥 YOUR ONE-TAP SENSE!</h2><div id="onetapValues" class="values"></div><button class="copyBtn" onclick="copyOneTap()">📋 COPY ONE-TAP SENSE</button></div>
 
 <div class="card" style="text-align:center; border-color:#00ffff;">
-<h2>🎮 3. Custom HUD - How Many Fingers Do You Play?</h2>
-<p>Pick your fingers, I will give you the control layout!</p>
+<h2>🎮 3. Custom HUD - SEE Where Buttons Go!</h2>
 <select id="fingers"><option>2 Fingers - Thumb Only</option><option>3 Fingers - 2 Thumb + 1 Index</option><option>4 Fingers - Claw</option><option>5 Fingers - Full Claw Pro</option></select><br>
-<button onclick="makeHUD()">GET MY CONTROL LAYOUT</button>
+<button onclick="makeHUD()">SHOW MY CONTROL PICTURE</button>
 </div>
-<div id="hudResult"><h2 style="color:#00ff00;">🎮 YOUR CONTROL LAYOUT!</h2><div id="hudValues" class="values"></div><p id="hudTip"></p></div>
+<div id="hudResult"><h2 style="color:#00ff00;">🎮 YOUR CONTROL PICTURE!</h2><div id="hudVisual"></div><div id="hudValues" class="values"></div><p id="hudTip"></p><button class="copyBtn" onclick="copyHUD()">📋 COPY MY HUD</button></div>
 
 <div class="card">
-<h2>🆘 4. Ask Anything - 【entity-Free Fire¦canonical_name=Free Fire】 Helper</h2>
-<button class="quick" onclick="quickAsk('my sense is too fast')">Sense too fast?</button>
-<button class="quick" onclick="quickAsk('is there gyroscope in 【entity-free fire¦canonical_name=Free Fire】')">Gyro?</button>
-<button class="quick" onclick="quickAsk('best gun in 【entity-free fire¦canonical_name=Free Fire】')">Best Gun?</button>
-<button class="quick" onclick="quickAsk('how to get diamonds')">Diamonds?</button>
-<button class="quick" onclick="quickAsk('how to one tap')">One-Tap?</button>
-<button class="quick" onclick="quickAsk('how many fingers should i play')">Fingers / HUD?</button>
-<button class="quick" onclick="quickAsk('my game is lagging')">Lag?</button>
-<div id="chatBox"><div class="msg"><b>Helper:</b> Hi! Ask me anything - sense, one-tap, HUD, fingers, guns, characters, diamonds, lag, rank, gyro, events, and more!</div></div>
-<input id="helpInput" placeholder="Ask anything about 【entity-Free Fire¦canonical_name=Free Fire】..."><br>
+<h2>🧠 4. Big Brain Helper - Ask ANYTHING!</h2>
+<p>Try: sense, one-tap, HUD, guns, characters, diamonds, V Badge, tournament, OB update, weapon skins, emote combo, best landing, free bundles, 90 FPS, black screen, mic, guild, pets, gloo, and more!</p>
+<button class="quick" onclick="quickAsk('my sense is too fast')">Sense fast?</button>
+<button class="quick" onclick="quickAsk('how to get v badge')">V Badge?</button>
+<button class="quick" onclick="quickAsk('how to join tournament')">Tournament?</button>
+<button class="quick" onclick="quickAsk('best weapon skin')">Weapon Skin?</button>
+<button class="quick" onclick="quickAsk('best landing spot')">Landing?</button>
+<button class="quick" onclick="quickAsk('how to get free bundles')">Free Bundles?</button>
+<button class="quick" onclick="quickAsk('how to get 90 fps')">90 FPS?</button>
+<button class="quick" onclick="quickAsk('how many fingers should i play')">Fingers?</button>
+<div id="chatBox"><div class="msg"><b>Helper:</b> Hi! I'm Big Brain! Ask me ANYTHING about 【entity-Free Fire¦canonical_name=Free Fire】 - sense, one-tap, HUD, guns, V Badge, tournament, OB update, skins, emotes, landing, free bundles, 90 FPS, black screen, mic, guild, pets, and more! In ANY language!</div></div>
+<input id="helpInput" placeholder="Ask ANYTHING in ANY language..."><br>
 <button onclick="askAI()">SEND</button>
 <p style="text-align:center; margin-top:15px;">Still need me?</p>
-<button class="instaBtn" onclick="reportInsta()">📸 REPORT ON INSTAGRAM @hacksproxy</button>
+<button class="instaBtn" onclick="reportInsta()">📸 REPORT ON 【entity-INSTAGRAM¦canonical_name=INSTAGRAM】 @hacksproxy</button>
 </div>
 
-<h2 class="sectionTitle">📱 5. Ready Presets</h2>
-<div class="card"><h2>Low-End - 2GB / 3GB</h2><div class="values">General: 180<br>Red Dot: 175<br>2x: 170<br>4x: 165<br>Sniper: 150<br>DPI: 400</div></div>
-<div class="card"><h2>Mid - 4GB / 5GB</h2><div class="values">General: 190<br>Red Dot: 185<br>2x: 180<br>4x: 175<br>Sniper: 160<br>DPI: 450-470</div></div>
-<div class="card"><h2>High - 6GB / 8GB+</h2><div class="values">General: 195<br>Red Dot: 190<br>2x: 185<br>4x: 180<br>Sniper: 165<br>DPI: 500-550</div></div>
-
+<h2 class="sectionTitle">📱 5. Presets</h2>
+<div class="card"><h2>Low-End - 2GB / 3GB</h2><div class="values">General: 180<br>Red Dot: 175<br>2x: 170<br>4x: 165<br>Sniper: 150</div><button class="copyBtn" onclick="copyText('General: 180, Red Dot: 175, 2x: 170, 4x: 165, Sniper: 150')">📋 COPY</button></div>
+<div class="card"><h2>Mid - 4GB / 5GB</h2><div class="values">General: 190<br>Red Dot: 185<br>2x: 180<br>4x: 175<br>Sniper: 160</div><button class="copyBtn" onclick="copyText('General: 190, Red Dot: 185, 2x: 180, 4x: 175, Sniper: 160')">📋 COPY</button></div>
 <h2 class="sectionTitle">🔫 6. Best Guns</h2>
-<div class="card"><ul><li><b>Close:</b> M1887 + MP40 - Best for Rush / One-Tap</li><li><b>Mid:</b> AK47 + M4A1 - Balanced</li><li><b>Long:</b> AWM + SVD / M82B - Sniper, M82B breaks Gloo</li><li><b>Beginners:</b> MP40 - Easiest, low recoil</li></ul></div>
-
+<div class="card"><ul><li>Close: M1887 + MP40</li><li>Mid: AK47 + M4A1</li><li>Long: AWM + M82B</li></ul></div>
 <h2 class="sectionTitle">👤 7. Best Characters</h2>
-<div class="card"><ul><li><b> 【entity-Alok¦canonical_name=Alok】</b> - Heal + Speed, Best All-Round</li><li><b>Chrono</b> - Shield, Best Rush</li><li><b>K</b> - EP to HP, Best Long Games</li><li><b> Wukong</b> - Turn into Bush</li></ul><p><b>Beginner Combo:</b> 【entity-Alok¦canonical_name=Alok】 + Kelly + Hayato + Moco</p></div>
-
-<h2 class="sectionTitle">🎮 8. Best Graphics for Smooth</h2>
-<div class="card"><ul><li>Low Phone: Smooth, FPS High, Shadow OFF</li><li>Mid Phone: Smooth/Standard, FPS High/Ultra, Shadow OFF</li><li>High / iPhone: Ultra HD, FPS Ultra</li></ul><p>Best Combo: Smooth + Custom Sense = No Lag!</p></div>
-
-<h2 class="sectionTitle">👕 9. Best Bundles / Emotes</h2>
-<div class="card">
-<h3>Best Bundles</h3>
-<ul><li><b>Hip Hop Bundle</b> - Most rare, OG status</li><li><b>Sakura Bundle</b> - Rare, pink</li><li><b>Criminal Bundle (Red / Green / Purple)</b> - Most famous</li><li><b>Bunny Bundle</b> - Cute, popular</li><li><b>Booyah Day Bundles</b> - New, easy in events</li></ul>
-<h3>Best Emotes</h3>
-<ul><li><b>FFWC Throne</b> - Sit on throne, flex</li><li><b>Push-Up / Dab</b> - Funny after kill</li><li><b>One-Tap Emote</b> - Use after one-tap headshot 🔥</li></ul>
-</div>
-
-<h2 class="sectionTitle">💎 10. Top-Up Prices + Diamonds</h2>
-<div class="card">
-<h3>Top-Up Prices (Pakistan - Approx)</h3>
-<ul><li>100 Diamonds - ~ Rs. 160</li><li>310 Diamonds - ~ Rs. 480</li><li>520 Diamonds - ~ Rs. 800</li><li>1060 Diamonds - ~ Rs. 1600</li><li>2180 Diamonds - ~ Rs. 3200</li><li>Weekly Membership - ~ Rs. 500</li><li>Monthly Membership - ~ Rs. 1500</li></ul>
-<p>Buy ONLY in game, never from sellers.</p>
-<h3>Free Diamonds (Legit)</h3>
-<ul><li>Events - Daily missions</li><li>Booyah App - Watch & Win</li><li>Guild Rewards</li><li>Official Garena Giveaways</li></ul>
-</div>
-
-<h2 class="sectionTitle">🏠 11. Custom Room Guide</h2>
-<div class="card"><ul><li><b>Step 1:</b> Open Free Fire > Select Mode</li><li><b>Step 2:</b> Tap Custom Room</li><li><b>Step 3:</b> Tap Create Room - Need Room Card</li><li><b>Step 4:</b> Set Mode, Map, Players, Password</li><li><b>Step 5:</b> Share Room ID + Password</li><li><b>No Card?</b> Join friend's room with Room ID!</li></ul><p>Best: 1v1 = One-Tap Practice! 4v4 = Clash Squad Practice!</p></div>
-
-<h2 class="sectionTitle">📹 12. How to Record Gameplay for TikTok / 【entity-Insta¦canonical_name=Insta】</h2>
-<div class="card"><ul><li>Swipe down > Screen Record > Play > Stop</li><li>Best: 720p, 30 FPS - small file, fast upload</li><li>TikTok: 15-30 sec best headshot + trending sound</li><li>Reels: 1v1 One-Tap, caption "Link in Bio for Sense"</li><li>Use 【entity-CapCut¦canonical_name=CapCut】: Trim, slow-mo on headshot, add text</li></ul></div>
-
-<h2 class="sectionTitle">❓ 13. FAQ</h2>
-<div class="card"><p><b>Q: Gyro in 【entity-Free Fire¦canonical_name=Free Fire】?</b><br>A: No. Only 【entity-PUBG¦canonical_name=PUBG】 has gyro.</p><p><b>Q: Free Look?</b><br>A: No, in normal 【entity-Free Fire¦canonical_name=Free Fire】 only 5 settings.</p><p><b>Q: How to use Sense?</b><br>A: Copy > 【entity-Free Fire¦canonical_name=Free Fire】 > Settings > Sensitivity > Type > Save > Training.</p><p><b>Q: How many fingers?</b><br>A: Beginners 2, Most players 3, Pro 4, Tournament 5. See HUD section!</p><p><b>Q: Is this free?</b><br>A: Yes! All FREE.</p></div>
-
-<div class="card" style="text-align:center;"><h2>Follow Me</h2><button class="instaBtn" onclick="reportInsta()">📸 @hacksproxy on Instagram</button></div>
+<div class="card"><ul><li> 【entity-Alok¦canonical_name=Alok】, Chrono, K, 【entity-Wukong¦canonical_name=Wukong】</li></ul></div>
+<h2 class="sectionTitle">🎮 8. Graphics</h2>
+<div class="card"><ul><li>Low: Smooth, FPS High, Shadow OFF</li><li>High: Ultra HD, FPS Ultra</li></ul></div>
+<h2 class="sectionTitle">👕 9. Bundles</h2>
+<div class="card"><ul><li>Hip Hop, Sakura, Criminal, Bunny</li></ul></div>
+<h2 class="sectionTitle">💎 10. Top-Up</h2>
+<div class="card"><ul><li>100 Diamonds ~ Rs.160, 310 ~ Rs.480, 520 ~ Rs.800, 1060 ~ Rs.1600</li></ul></div>
+<h2 class="sectionTitle">🏠 11. Custom Room</h2>
+<div class="card"><ul><li>Mode > Custom Room > Create Room - 1v1 = One-Tap Practice!</li></ul></div>
+<h2 class="sectionTitle">📹 12. Record</h2>
+<div class="card"><ul><li>Swipe down > Screen Record, 720p, 30 FPS, Use 【entity-CapCut¦canonical_name=CapCut】</li></ul></div>
+<h2 class="sectionTitle">🏆 13. V Badge + Tournament</h2>
+<div class="card"><ul><li><b>V Badge:</b> Only for partners / content creators with 100k+ followers + apply to Garena Partner Program. No trick can give V Badge!</li><li><b>Tournament:</b> Join Guild tournaments, Booyah App tournaments, 【entity-Discord¦canonical_name=Discord】 【entity-Free Fire¦canonical_name=Free Fire】 tournaments. Practice 1v1 + Clash Squad daily.</li></ul></div>
+<div class="card" style="text-align:center;"><button class="instaBtn" onclick="reportInsta()">📸 @hacksproxy</button></div>
 
 <script>
-var step="start";
-var userDevice="", userRam="", userStyle="";
+var lastSense="", lastOneTap="", lastHUD="";
+var step="start"; var userDevice="", userRam="", userStyle=""; var currentLang="en";
+function changeLang(){ currentLang=document.getElementById('lang').value; document.getElementById('langMsg').innerHTML="Language: "+currentLang+" - Helper will answer in this language!"; }
+function copyText(txt){ if(navigator.clipboard){ navigator.clipboard.writeText(txt); alert("Copied! ✅\n\n"+txt); } else { prompt("Copy:", txt); } }
+function copySense(){ if(lastSense) copyText(lastSense); }
+function copyOneTap(){ if(lastOneTap) copyText(lastOneTap); }
+function copyHUD(){ if(lastHUD) copyText(lastHUD); }
 function makeSense(){
-  var ram=document.getElementById('ram').value;
-  var style=document.getElementById('style').value;
-  var phone=document.getElementById('phone').value||"Your Phone";
+  var ram=document.getElementById('ram').value; var style=document.getElementById('style').value; var phone=document.getElementById('phone').value||"Your Phone";
   var base=180; if(ram=="2GB")base=170; if(ram=="3GB")base=178; if(ram=="4GB")base=185; if(ram=="5GB")base=188; if(ram=="6GB")base=192; if(ram=="8GB+")base=198;
   if(style=="Rush / Close Range")base+=8; if(style=="Sniper / Long Range")base-=12;
-  var general=base, red=base-5, two=base-10, four=base-15, sniper=base-25;
-  if(style=="Sniper / Long Range") sniper=base+10;
+  var general=base, red=base-5, two=base-10, four=base-15, sniper=base-25; if(style=="Sniper / Long Range") sniper=base+10;
   var dpi=400; if(ram=="4GB")dpi=450; if(ram=="5GB")dpi=470; if(ram=="6GB")dpi=500; if(ram=="8GB+")dpi=550;
+  lastSense="CUSTOM SENSE for "+phone+" - General: "+general+", Red Dot: "+red+", 2x: "+two+", 4x: "+four+", Sniper: "+sniper+", DPI: "+dpi;
   document.getElementById('result').style.display='block';
   document.getElementById('resultValues').innerHTML="Phone: "+phone+"<br>General: "+general+"<br>Red Dot: "+red+"<br>2x: "+two+"<br>4x: "+four+"<br>Sniper: "+sniper+"<br>DPI: "+dpi;
-  document.getElementById('resultTip').innerHTML="Tip: Try in Training 10 mins.";
   document.getElementById('result').scrollIntoView();
 }
 function makeOneTap(){
-  var ram=document.getElementById('onetapRam').value;
-  var base=195; if(ram=="2GB")base=185; if(ram=="3GB")base=190; if(ram=="4GB")base=195; if(ram=="5GB")base=198; if(ram=="6GB")base=200; if(ram=="8GB+")base=200;
+  var ram=document.getElementById('onetapRam').value; var base=195; if(ram=="2GB")base=185; if(ram=="3GB")base=190; if(ram=="4GB")base=195; if(ram=="5GB")base=198; if(ram=="6GB")base=200; if(ram=="8GB+")base=200;
+  lastOneTap="ONE-TAP SENSE ("+ram+") - General: "+base+", Red Dot: "+(base-2)+", 2x: "+(base-10)+", 4x: "+(base-15)+", Sniper: "+(base-30);
   document.getElementById('onetapResult').style.display='block';
-  document.getElementById('onetapValues').innerHTML="One-Tap Sense for "+ram+":<br>General: "+base+"<br>Red Dot: "+(base-2)+"<br>2x: "+(base-10)+"<br>4x: "+(base-15)+"<br>Sniper: "+(base-30)+"<br><br>Use: M1887 + Desert Eagle. Aim chest, drag UP fast!";
+  document.getElementById('onetapValues').innerHTML="One-Tap for "+ram+":<br>General: "+base+"<br>Red Dot: "+(base-2)+"<br>2x: "+(base-10)+"<br>4x: "+(base-15)+"<br>Sniper: "+(base-30);
   document.getElementById('onetapResult').scrollIntoView();
 }
 function makeHUD(){
-  var f=document.getElementById('fingers').value;
-  var txt="", tip="";
-  if(f.includes("2 Fingers")){ txt="2 FINGERS - THUMB ONLY (Beginner)<br><br>Left Thumb: Joystick<br>Right Thumb: Fire + Aim + Jump + Crouch<br><br>Layout: Keep Fire BIG on right side, Jump just above Fire, Gloo Wall just left of Fire."; tip="Best for: Beginners. Easy to learn, slow for one-tap. Try 3 fingers next!"; }
-  else if(f.includes("3 Fingers")){ txt="3 FINGERS - 2 Thumb + 1 Index (Intermediate)<br><br>Left Thumb: Joystick<br>Right Thumb: Aim<br>Right Index: Fire (top right)<br><br>Layout: Move Fire to TOP RIGHT, Jump + Crouch near Fire, Gloo on left side."; tip="Best for: Most players! Faster than 2 fingers, best for One-Tap!"; }
-  else if(f.includes("4 Fingers")){ txt="4 FINGERS - CLAW (Pro)<br><br>Left Thumb: Joystick<br>Left Index: Jump + Crouch + Gloo (top left)<br>Right Thumb: Aim<br>Right Index: Fire + Scope (top right)<br><br>Layout: Fire TOP RIGHT, Scope below Fire, Jump TOP LEFT, Gloo below Jump."; tip="Best for: Pro / Rank Push. Move + aim + fire + jump at SAME TIME!"; }
-  else { txt="5 FINGERS - FULL CLAW PRO<br><br>Left Thumb: Joystick<br>Left Index: Jump + Gloo<br>Left Middle: Crouch / Prone<br>Right Thumb: Aim<br>Right Index: Fire + Scope<br><br>Layout: Fire TOP RIGHT, Scope below Fire, Jump TOP LEFT, Gloo below Jump, Crouch BOTTOM LEFT."; tip="Best for: Tournament players. Hardest, fastest!"; }
+  var f=document.getElementById('fingers').value; var visual="", txt="", tip="";
+  if(f.includes("2 Fingers")){ visual='<div class="phone"><div class="phoneBg"></div><div class="hudBtn btnJoy" style="left:15px; bottom:20px;">JOYSTICK</div><div class="hudBtn btnFire" style="right:15px; bottom:25px;">FIRE</div><div class="hudBtn btnJump" style="right:90px; bottom:80px;">JUMP</div><div class="hudBtn btnGloo" style="left:100px; bottom:30px;">GLOO</div></div>'; txt="2 FINGERS - Left Thumb = Joystick, Right Thumb = Fire + Aim + Jump + Gloo."; tip="Beginners."; }
+  else if(f.includes("3 Fingers")){ visual='<div class="phone"><div class="phoneBg"></div><div class="hudBtn btnJoy" style="left:15px; bottom:20px;">JOYSTICK</div><div class="hudBtn btnFire" style="right:10px; top:25px;">FIRE</div><div class="hudBtn btnAim" style="right:80px; bottom:30px;">AIM</div><div class="hudBtn btnJump" style="left:100px; bottom:80px;">JUMP</div><div class="hudBtn btnGloo" style="left:100px; bottom:20px;">GLOO</div></div>'; txt="3 FINGERS - Left Thumb = Joystick, Right Thumb = Aim, Right Index = FIRE (TOP RIGHT)."; tip="Best for most players!"; }
+  else if(f.includes("4 Fingers")){ visual='<div class="phone"><div class="phoneBg"></div><div class="hudBtn btnJoy" style="left:15px; bottom:20px;">JOYSTICK</div><div class="hudBtn btnJump" style="left:15px; top:25px;">JUMP</div><div class="hudBtn btnGloo" style="left:70px; top:25px;">GLOO</div><div class="hudBtn btnFire" style="right:10px; top:25px;">FIRE</div><div class="hudBtn btnScope" style="right:10px; top:100px;">SCOPE</div><div class="hudBtn btnAim" style="right:80px; bottom:30px;">AIM</div></div>'; txt="4 FINGERS CLAW - Left Thumb = Joystick, Left Index = Jump+Gloo (top left), Right Thumb = Aim, Right Index = Fire+Scope (top right)."; tip="Pro!"; }
+  else { visual='<div class="phone"><div class="phoneBg"></div><div class="hudBtn btnJoy" style="left:15px; bottom:20px;">JOYSTICK</div><div class="hudBtn btnJump" style="left:15px; top:25px;">JUMP</div><div class="hudBtn btnGloo" style="left:70px; top:25px;">GLOO</div><div class="hudBtn btnCrouch" style="left:15px; top:90px;">CROUCH</div><div class="hudBtn btnFire" style="right:10px; top:25px;">FIRE</div><div class="hudBtn btnScope" style="right:10px; top:100px;">SCOPE</div><div class="hudBtn btnAim" style="right:80px; bottom:30px;">AIM</div></div>'; txt="5 FINGERS - Left Thumb = Joystick, Left Index = Jump+Gloo, Left Middle = Crouch, Right Thumb = Aim, Right Index = Fire+Scope."; tip="Tournament!"; }
+  lastHUD="HUD - "+f+" - "+txt;
   document.getElementById('hudResult').style.display='block';
+  document.getElementById('hudVisual').innerHTML=visual;
   document.getElementById('hudValues').innerHTML=txt;
   document.getElementById('hudTip').innerHTML=tip;
   document.getElementById('hudResult').scrollIntoView();
 }
 function quickAsk(t){ document.getElementById('helpInput').value=t; askAI(); }
 function askAI(){
-  var raw=document.getElementById('helpInput').value.trim();
-  if(!raw) return;
-  var q=raw.toLowerCase();
-  var chat=document.getElementById('chatBox');
-  chat.innerHTML+='<div class="msg"><b>You:</b> '+raw+'</div>';
-  var ans="";
+  var raw=document.getElementById('helpInput').value.trim(); if(!raw) return;
+  var q=raw.toLowerCase(); var chat=document.getElementById('chatBox');
+  chat.innerHTML+='<div class="msg"><b>You:</b> '+raw+'</div>'; var ans="";
+  if(q.includes("mera sense")||q.includes("tez hai")) currentLang="ur";
   if(step=="ask_device"){ userDevice=raw; step="ask_ram"; ans="Okay, device is "+userDevice+". How much RAM? Type: 2GB / 3GB / 4GB / 5GB / 6GB / 8GB"; }
   else if(step=="ask_ram"){ userRam=raw; step="ask_style"; ans="Got it, "+userRam+" RAM. Play style? Type: Rush / Clash Squad / Sniper / Balanced"; }
-  else if(step=="ask_style"){
-    userStyle=raw; step="start";
-    var base=185; if(userRam.includes("2"))base=170; if(userRam.includes("3"))base=178; if(userRam.includes("4"))base=185; if(userRam.includes("5"))base=188; if(userRam.includes("6"))base=192; if(userRam.includes("8"))base=198;
-    if(userStyle.toLowerCase().includes("rush"))base+=8; if(userStyle.toLowerCase().includes("sniper"))base-=12;
-    var general=base, red=base-5, two=base-10, four=base-15, sniper=base-25;
-    ans="Perfect! NEW Sense! 🔥<br>Device: "+userDevice+"<br>RAM: "+userRam+"<br>Style: "+userStyle+"<br><br>General: "+general+"<br>Red Dot: "+red+"<br>2x: "+two+"<br>4x: "+four+"<br>Sniper: "+sniper;
-  }
-  else if(q.includes("gyro")){ ans="Free Fire has NO Gyro. Only PUBG has gyro. Free Fire has only 5 settings."; }
-  else if(q.includes("free look")){ ans="In normal Free Fire, NO Free Look. Only 5 settings: General, Red Dot, 2x, 4x, Sniper."; }
-  else if(q.includes("one tap")||q.includes("one-tap")){ ans="One-Tap: Use M1887 + Desert Eagle. Sense: General 195-200, Red Dot 193-198. Aim at chest, drag UP fast in one flick. Practice 100x in Training. Use One-Tap Generator above!"; }
-  else if(q.includes("finger")||q.includes("hud")||q.includes("claw")||q.includes("control")||q.includes("button")){ ans="Fingers / HUD: 2 Fingers = Beginner. 3 Fingers = Best for most players. 4 Fingers = Claw Pro. 5 Fingers = Tournament. Use HUD Generator above - pick your fingers and it gives you layout!"; }
-  else if(q.includes("bundle")||q.includes("emote")){ ans="Best Bundles: Hip Hop (rarest), Sakura, Criminal (Red/Green/Purple), Bunny. Best Emotes: FFWC Throne, Dab, Push-Up. Buy only from Free Fire events!"; }
-  else if(q.includes("top up")||q.includes("topup")||q.includes("price")){ ans="Top-Up Prices (Pakistan approx): 100 Diamonds ~ Rs.160, 310 ~ Rs.480, 520 ~ Rs.800, 1060 ~ Rs.1600, Weekly ~ Rs.500. Check in game. Buy ONLY in game!"; }
-  else if(q.includes("custom room")||q.includes("room")){ ans="Custom Room: Free Fire > Mode > Custom Room > Create Room (need Room Card). Share Room ID + Password. No card to JOIN. Best: 1v1 for One-Tap!"; }
-  else if(q.includes("record")||q.includes("tiktok")||q.includes("reel")||q.includes("video")){ ans="Record: Swipe down > Screen Record > Play > Stop. Best: 720p, 30 FPS. TikTok: 15-30 sec best clip + trending sound. Use 【entity-CapCut¦canonical_name=CapCut】, slow-mo on headshot!"; }
-  else if(q=="ok"||q=="okay"){ ans="Okay cool! 👍 Is your sense working now? Type YES or tell me what's still wrong."; }
-  else if(q.includes("hi")||q.includes("salam")){ ans="Hey! 👋 Ask me anything - sense, one-tap, HUD, fingers, guns, diamonds, bundles, custom room, recording."; }
-  else if(q.includes("thank")){ ans="You're welcome! ❤️"; }
-  else if(q.includes("its working")||q.includes("it works")){ ans="Let's gooo! 🔥 Your sense is working!"; }
-  else if(q.includes("still not")||q.includes("not working")){ step="ask_device"; ans="Okay, I will make you a NEW sense.<br><br><b>First:</b> What is your DEVICE NAME? Example: Samsung A16."; }
-  else if(q=="yes"){ ans="Nice! 🔥 Fix worked!"; }
-  else if(q=="no"){ step="ask_device"; ans="Okay. I will make a NEW sense.<br><br><b>First:</b> What is your DEVICE NAME?"; }
-  else if(q.includes("fast")){ ans="Too FAST: Lower General by 10, Red Dot by 10. Did it work? YES or NO?"; }
+  else if(step=="ask_style"){ userStyle=raw; step="start"; var base=185; if(userRam.includes("2"))base=170; if(userRam.includes("3"))base=178; if(userRam.includes("4"))base=185; if(userRam.includes("5"))base=188; if(userRam.includes("6"))base=192; if(userRam.includes("8"))base=198; if(userStyle.toLowerCase().includes("rush"))base+=8; if(userStyle.toLowerCase().includes("sniper"))base-=12; var general=base, red=base-5, two=base-10, four=base-15, sniper=base-25; ans="Perfect! NEW Sense! 🔥 Device: "+userDevice+" RAM: "+userRam+" Style: "+userStyle+" General: "+general+" Red Dot: "+red+" 2x: "+two+" 4x: "+four+" Sniper: "+sniper; }
+  else if(q.includes("gyro")){ ans="【entity-Free Fire¦canonical_name=Free Fire】 has NO Gyro. Only 【entity-PUBG¦canonical_name=PUBG】 has gyro. 【entity-Free Fire¦canonical_name=Free Fire】 has only 5 settings: General, Red Dot, 2x, 4x, Sniper."; }
+  else if(q.includes("free look")){ ans="In normal 【entity-Free Fire¦canonical_name=Free Fire】, NO Free Look. Only 5 settings."; }
+  else if(q.includes("v badge")||q.includes("v-badge")||q.includes("verify")){ ans="V Badge: Only for Garena Partners / Content Creators with 100k+ followers + apply to Garena Partner Program. You need to make 【entity-Free Fire¦canonical_name=Free Fire】 videos regularly, get 100k subs, then apply. NO trick, NO app can give V Badge - anyone selling V Badge is scam!"; }
+  else if(q.includes("tournament")||q.includes("esports")||q.includes("compete")){ ans="Tournament: 1) Join Guild tournaments 2) Booyah App tournaments 3) 【entity-Discord¦canonical_name=Discord】 【entity-Free Fire¦canonical_name=Free Fire】 tournaments 4) 【entity-Instagram¦canonical_name=INSTAGRAM】 custom rooms. Practice 1v1 + Clash Squad daily. Play with same squad, learn callouts. Start with small tournaments, win prize, then go bigger!"; }
+  else if(q.includes("ob update")||q.includes("ob55")||q.includes("update")){ ans="OB Update: Comes every 2 months. New characters, new guns, new events. To update: Free 3GB storage, Use WiFi, Update from 【entity-Play Store¦canonical_name=Play Store】, NOT APK sites. After OB update, your sense might feel different - come back here and generate new sense!"; }
+  else if(q.includes("weapon skin")||q.includes("gun skin")||q.includes("skin")){ ans="Best Weapon Skins: M1887 - One Punch Man / Rapper Underworld (more damage + range). MP40 - Lightning / Poker (rate of fire). AK47 - Blue Flame Draco. Get skins from: Diamond Royale, Weapon Royale, Events. Skins give + damage, + range, - reload - they help!"; }
+  else if(q.includes("emote combo")||q.includes("emote")){ ans="Best Emote Combos: After One-Tap -> FFWC Throne + Dab. In Lobby -> Money Heist Dance + Push-Up. After Booyah -> Throne + Laugh. Combo: Kill -> Dab -> Throne = Full flex! 🔥"; }
+  else if(q.includes("landing")||q.includes("where to land")||q.includes("best spot")){ ans="Best Landing Spots: Pro: Peak / Factory (lots of loot, lots of fights). Safe: Pochinok / Mars Electric / Graveyard (less enemies, good loot). Beginners: Land at edge, loot 2 mins, rotate early to zone. Always land near Gloo + Medkit!"; }
+  else if(q.includes("free bundle")||q.includes("free skin")||q.includes("free dress")){ ans="Free Bundles / Skins (Legit): 1) Events - Complete missions 2) Booyah Pass - Free track 3) Guild rewards 4) Redeem Codes from Garena 5) Login rewards. NO website gives free bundles instantly - those are scams!"; }
+  else if(q.includes("90 fps")||q.includes("120 fps")||q.includes("fps")){ ans="90 FPS: Only high phones (8GB RAM, Snapdragon 865+) support 90 FPS in 【entity-Free Fire¦canonical_name=Free Fire】. If your phone is 2-4GB, you get 60 FPS max - that's normal! To get more FPS: Graphics = Smooth, FPS = High, Close other apps, Restart phone. Don't use FPS booster apps - they ban!"; }
+  else if(q.includes("black screen")||q.includes("not opening")||q.includes("crash")||q.includes("stuck on loading")){ ans="Black Screen / Crash Fix: 1) Clear Free Fire cache 2) Free 3GB storage 3) Restart phone 4) Update Free Fire from 【entity-Play Store¦canonical_name=Play Store】 5) If still black, Uninstall + Reinstall (your account is safe, login with Google/【entity-Facebook¦canonical_name=Facebook】)."; }
+  else if(q.includes("mic")||q.includes("voice")||q.includes("sound")||q.includes("no sound")){ ans="Mic / Sound Fix: 【entity-Free Fire¦canonical_name=Free Fire】 > Settings > Sound > Voice Chat ON. Check phone mic permission for 【entity-Free Fire¦canonical_name=Free Fire】. Use headphones. Restart game. If teammate can't hear you, check Voice Chat = Team / All."; }
+  else if(q.includes("guild")){ ans="Guild: Join a Guild for daily rewards + custom rooms + tournaments. Best guilds do daily customs. To join: Friends > Guild > Search > Join. To make your own: Need 5000 Gold + 4 friends. Want to join mine? DM me @hacksproxy!"; }
+  else if(q.includes("pet")||q.includes("falco")){ ans="Best Pets: Falco - Land faster (Best for BR). Mr. Waggor - Gives Gloo Walls. Robo - Gloo extra HP. Beaston - Throw farther. Best Combo: Falco + Mr. Waggor for BR."; }
+  else if(q.includes("gloo")){ ans="Gloo Wall: Carry 3-5. Place in front when healing. End zone: 2 walls in V shape. Practice quick Gloo in Training - Put Gloo button near Fire button. Best Gloo Skin: Any, skins don't change HP."; }
+  else if(q.includes("one tap")||q.includes("one-tap")){ ans="One-Tap: Use M1887 + Desert Eagle. Sense: General 195-200, Red Dot 193-198. Aim at chest, drag UP fast in one flick. Practice 100x in Training. Use One-Tap Generator above + COPY!"; }
+  else if(q.includes("finger")||q.includes("hud")||q.includes("claw")||q.includes("control")||q.includes("button")){ ans="Fingers / HUD: 2 = Beginner, 3 = Best for most, 4 = Claw Pro, 5 = Tournament. Use HUD Generator above - it SHOWS you a picture of where buttons go!"; }
+  else if(q.includes("bundle")||q.includes("dress")){ ans="Best Bundles: Hip Hop (rarest), Sakura, Criminal (Red/Green/Purple), Bunny. Buy only from Free Fire events, never sellers!"; }
+  else if(q.includes("top up")||q.includes("price")){ ans="Top-Up: 100 Diamonds ~ Rs.160, 310 ~ Rs.480, 520 ~ Rs.800, 1060 ~ Rs.1600, Weekly ~ Rs.500. Buy ONLY in game!"; }
+  else if(q.includes("custom room")){ ans="Custom Room: Mode > Custom Room > Create Room (need Card). Share ID + Password. 1v1 = One-Tap practice!"; }
+  else if(q.includes("record")||q.includes("tiktok")||q.includes("reel")||q.includes("video")){ ans="Record: Swipe down > Screen Record > Play > Stop. 720p, 30 FPS. TikTok: 15-30 sec best clip + trending sound. Use CapCut, slow-mo on headshot!"; }
+  else if(q.includes("tez")||q.includes("fast")){ ans="Too FAST: Lower General by 10, Red Dot by 10. Did it work? YES or NO?"; }
   else if(q.includes("slow")){ ans="Too SLOW: Raise General by 10, Red Dot by 10. Did it work? YES or NO?"; }
-  else if(q.includes("shake")){ ans="Shaking: Lower General by 15. Did it work? YES or NO?"; }
+  else if(q.includes("shake")||q.includes("hil")){ ans="Shaking: Lower General by 15. Did it work? YES or NO?"; }
   else if(q.includes("lag")){ ans="Lag: Close apps, Clear cache, Graphics = Smooth, Restart phone."; }
-  else if(q.includes("headshot")){ ans="Headshot: Raise Red Dot by 5, drag UP slightly. Practice 100 drags in Training."; }
-  else if(q.includes("best gun")){ ans="Best Guns: Close M1887+MP40, Mid AK47+M4A1, Long AWM+SVD. Beginners: MP40."; }
+  else if(q.includes("headshot")||q.includes("head")){ ans="Headshot: Raise Red Dot by 5, drag UP slightly. Practice 100 drags."; }
+  else if(q.includes("recoil")){ ans="Recoil: Pull DOWN while shooting, Lower 4x by 5, Use Foregrip."; }
+  else if(q.includes("sniper")||q.includes("awm")){ ans="Sniper: Lower General by 10, Raise Sniper to 170-180. Crouch, don't move. Best: AWM, Kar98, M82B."; }
+  else if(q.includes("best gun")){ ans="Best Guns: Close M1887+MP40, Mid AK47+M4A1, Long AWM+SVD."; }
   else if(q.includes("best character")){ ans="Best Characters: Alok, Chrono, K, Wukong. Combo: Alok+Kelly+Hayato+Moco."; }
-  else if(q.includes("diamond")){ ans="Diamonds: Buy ONLY in Free Fire > Top Up. Weekly Membership cheapest safe way."; }
-  else if(q.includes("redeem")){ ans="Redeem: reward.ff.garena.com, login, enter 12-digit code, claim in Mail."; }
-  else if(q.includes("rank")){ ans="Rank: Play with squad, land safe, survive top 10, don't rush early."; }
+  else if(q.includes("diamond")){ ans="Diamonds: Buy ONLY in 【entity-Free Fire¦canonical_name=Free Fire】 > Top Up. Weekly Membership cheapest."; }
+  else if(q.includes("redeem")){ ans="Redeem: reward.ff.garena.com, login, enter code."; }
+  else if(q.includes("rank")){ ans="Rank: Play with squad, land safe, survive top 10."; }
   else if(q.includes("graphics")||q.includes("smooth")){ ans="Graphics: Smooth, FPS High, Shadow OFF. Best combo: Smooth + Custom Sense!"; }
-  else { ans="Good question! Ask about: sense, one-tap, HUD/fingers, guns, characters, diamonds, bundles, top-up, custom room, recording, lag, gyro."; }
+  else if(q.includes("clash")){ ans="Clash Squad: M1887+MP40, Rush with team, Buy Gloo every round, Save Round 1-2, buy full Round 3+."; }
+  else if(q.includes("booyah")||q.includes("battle royale")){ ans="BR Booyah: Land Peak/Factory if pro, Pochinok/Mars if safe. Loot 2 mins, rotate early. Carry Gloo + Medkits."; }
+  else if(q.includes("event")){ ans="Events: Check Free Fire > Events tab daily. Booyah Pass gives rewards. New events every Friday + OB Update."; }
+  else if(q.includes("account")||q.includes("banned")||q.includes("ban")){ ans="Banned? If you used hacks, Garena bans permanently. If mistake, contact Support in game > Settings > Support. Never pay to unban - scam."; }
+  else if(q.includes("login")||q.includes("lost account")||q.includes("hack")){ ans="Login / Hacked: Try Google/Facebook/VK you linked. If hacked, go to Support, give UID + first top-up receipt. Never share OTP."; }
+  else if(q=="ok"||q=="okay"){ ans="Okay cool! 👍 Is your sense working now? Type YES or tell me what's still wrong."; }
+  else if(q.includes("hi")||q.includes("hello")||q.includes("hey")||q.includes("salam")){ ans="Hey! 👋 Ask me ANYTHING - sense, one-tap, HUD, V Badge, tournament, OB update, skins, emotes, landing, free bundles, 90 FPS, and more!"; }
+  else if(q.includes("thank")||q.includes("shukria")){ ans="You're welcome! ❤️ Good luck, get those Booyahs!"; }
+  else if(q.includes("its working")||q.includes("it works")){ ans="Let's gooo! 🔥 Your sense is working!"; }
+  else if(q.includes("still not")||q.includes("not working")){ step="ask_device"; ans="Okay, I will make you a NEW sense. First: What is your DEVICE NAME?"; }
+  else if(q=="yes"){ ans="Nice! 🔥 Fix worked!"; }
+  else if(q=="no"){ step="ask_device"; ans="Okay. I will make a NEW sense. First: What is your DEVICE NAME?"; }
+  else { ans="Good question! I know: sense, one-tap, HUD/fingers, V Badge, tournament, OB update, weapon skins, emote combo, landing, free bundles, 90 FPS, black screen, mic, guild, pets, gloo, guns, diamonds, rank, and more! Try one of those!"; }
+  if(currentLang=="ur" && ans.includes("Too FAST")) ans="Bohat TEZ hai! General 10 kam karo, Red Dot 10 kam karo. YES ya NO?";
+  if(currentLang=="ur" && ans.includes("V Badge")) ans="V Badge: Sirf Garena Partners ko milta hai, 100k+ followers chahiye. Koi trick nahi hai, bechne wale scam hain!";
   chat.innerHTML+='<div class="msg"><b>Helper:</b> '+ans+'</div>';
-  document.getElementById('helpInput').value="";
-  chat.scrollTop=chat.scrollHeight;
+  document.getElementById('helpInput').value=""; chat.scrollTop=chat.scrollHeight;
 }
 function reportInsta(){ window.open('https://www.instagram.com/hacksproxy/', '_blank'); }
 </script>
