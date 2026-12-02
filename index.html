@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>FF Sense Store</title>
+<title>FF Sense Store - AI</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body { background:#111; color:white; font-family:sans-serif; margin:0; padding:15px; text-align:center; }
@@ -12,52 +12,75 @@ h1 { color:orange; }
 button { background:orange; color:black; border:none; padding:12px 20px; border-radius:10px; font-weight:bold; margin-top:10px; width:100%; }
 .values { background:#111; padding:10px; border-radius:10px; margin-top:10px; font-size:14px; line-height:1.8; }
 input, select { width:90%; padding:12px; margin:10px 0; border-radius:10px; border:none; }
+#result { display:none; background:#003300; border:2px solid #00ff00; border-radius:15px; padding:15px; margin:15px 0; text-align:left; }
 </style>
 </head>
 <body>
-<h1>🔥 FF SENSE STORE</h1>
-<p>Best Free Fire Sensitivity For Every Phone</p>
+<h1>🔥 FF SENSE STORE + AI</h1>
+<p>AI Makes Custom Sense For YOUR Phone!</p>
+
+<div class="card" style="text-align:center; border-color:orange;">
+<h2>🤖 AI Custom Sense Generator</h2>
+<p>Tell AI your phone, it makes your sense!</p>
+<input id="phone" placeholder="Your Phone - e.g. Samsung A15"><br>
+<select id="ram"><option>2GB</option><option>3GB</option><option>4GB</option><option>6GB</option><option>8GB+</option></select><br>
+<select id="gyro"><option>Yes - Full Gyro</option><option>No Gyro</option><option>Gyro Scope Only</option></select><br>
+<select id="style"><option>Rush / Close Range</option><option>Clash Squad</option><option>Sniper / Long Range</option><option>Balanced</option></select><br>
+<button onclick="makeSense()">🤖 GENERATE MY SENSE</button>
+</div>
+
+<div id="result">
+<h2 style="color:#00ff00;">✅ YOUR AI SENSE IS READY!</h2>
+<div id="resultValues" class="values"></div>
+<p id="resultTip"></p>
+<button onclick="alert('Copied!')">COPY MY AI SENSE</button>
+</div>
 
 <div class="card">
 <h2>📱 Low-End Phone <span class="badge">FREE</span></h2>
 <div class="values">General: 180<br>Red Dot: 175<br>2x: 170<br>4x: 165<br>Sniper: 150<br>DPI: 400</div>
-<button onclick="alert('Copied!')">COPY SENSE</button>
 </div>
 
 <div class="card">
 <h2>📱 Mid Phone <span class="badge">POPULAR</span></h2>
 <div class="values">General: 190<br>Red Dot: 185<br>2x: 180<br>4x: 175<br>Sniper: 160<br>DPI: 450</div>
-<button onclick="alert('Copied!')">COPY SENSE</button>
 </div>
 
 <div class="card">
 <h2>🍎 iPhone <span class="badge">PRO</span></h2>
 <div class="values">General: 200<br>Red Dot: 195<br>2x: 190<br>4x: 185<br>Sniper: 175<br>DPI: 550</div>
-<button onclick="alert('Copied!')">COPY SENSE</button>
-</div>
-
-<div class="card" style="text-align:center; border-color:orange;">
-<h2>🎯 Get YOUR Custom Sense</h2>
-<p>Fill this, I'll make sense just for your phone!</p>
-<input id="phone" placeholder="Your Phone Model - e.g. 【entity-Samsung¦canonical_name=Samsung】 A15"><br>
-<select id="ram"><option>2GB</option><option>4GB</option><option>6GB</option><option>8GB+</option></select><br>
-<select id="gyro"><option>Yes - Full Gyro</option><option>No Gyro</option></select><br>
-<select id="style"><option>Rush</option><option>Clash Squad</option><option>Sniper</option><option>Balanced</option></select><br>
-<button onclick="sendCustom()">📱 SEND REQUEST ON WHATSAPP</button>
 </div>
 
 <script>
-function sendCustom(){
-var phone=document.getElementById('phone').value;
-var ram=document.getElementById('ram').value;
-var gyro=document.getElementById('gyro').value;
-var style=document.getElementById('style').value;
-var msg="Hi! I want custom FF sense Phone: "+phone+" RAM: "+ram+" Gyro: "+gyro+" Style: "+style;
-window.open('https://wa.me/15551234567?text='+encodeURIComponent(msg),'_blank');
+function makeSense(){
+  var ram = document.getElementById('ram').value;
+  var gyro = document.getElementById('gyro').value;
+  var style = document.getElementById('style').value;
+  var phone = document.getElementById('phone').value || "Your Phone";
+  var base = 180;
+  if(ram=="2GB") base=170;
+  if(ram=="3GB") base=178;
+  if(ram=="4GB") base=185;
+  if(ram=="6GB") base=192;
+  if(ram=="8GB+") base=198;
+  if(style=="Rush / Close Range") base+=8;
+  if(style=="Sniper / Long Range") base-=12;
+  if(style=="Clash Squad") base+=5;
+  var general=base, red=base-5, two=base-10, four=base-15, sniper=base-25;
+  if(style=="Sniper / Long Range") sniper=base+10;
+  if(gyro=="No Gyro") general-=5;
+  var dpi=400;
+  if(ram=="4GB") dpi=450;
+  if(ram=="6GB") dpi=500;
+  if(ram=="8GB+") dpi=550;
+  document.getElementById('result').style.display='block';
+  document.getElementById('resultValues').innerHTML = "Phone: "+phone+"<br>General: "+general+"<br>Red Dot: "+red+"<br>2x Scope: "+two+"<br>4x Scope: "+four+"<br>Sniper: "+sniper+"<br>DPI: "+dpi+"<br>Gyro: "+gyro+"<br>Style: "+style;
+  document.getElementById('resultTip').innerHTML = "AI Tip: Try this in Training Ground for 10 mins. If it feels too fast, lower General by 5. If too slow, raise by 5.";
+  document.getElementById('result').scrollIntoView();
 }
 </script>
 
 <h2>How To Use:</h2>
-<p>1. Open Free Fire<br>2. Settings - Sensitivity<br>3. Enter values<br>4. Practice in Training</p>
+<p>1. Fill AI Form<br>2. Tap GENERATE<br>3. Copy Values<br>4. Paste in Free Fire Settings<br>5. Practice in Training</p>
 </body>
 </html>
