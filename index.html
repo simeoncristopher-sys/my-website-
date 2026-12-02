@@ -1,167 +1,114 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html>
 <head>
 <title>CUSTOM SENSE - FF Marketplace</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 *{box-sizing:border-box; word-break:break-word;}
-body{background:#f2f2f2; color:#111; font-family:sans-serif; margin:0; padding:0; text-align:center;}
-.topbar{background:#111; color:white; padding:12px 14px; position:sticky; top:0; z-index:10;}
-.topbar h1{margin:0; color:orange; font-size:26px;}
-.topbar p{margin:2px 0 0 0; color:#aaa; font-size:12px;}
-.nav{display:flex; gap:8px; padding:10px 12px; background:white; border-bottom:1px solid #ddd;}
-.nav button{background:#eee; color:#111; border:1px solid #ddd; padding:11px; border-radius:10px; font-weight:bold;}
-.nav button.active{background:orange; color:black; border-color:orange;}
-.wrap{padding:12px; max-width:540px; margin:0 auto;}
-.card{background:white; border:1px solid #e5e5e5; border-radius:16px; padding:14px; margin:12px 0; text-align:left; box-shadow:0 2px 8px rgba(0,0,0,0.05);}
-.card h2{margin:0; color:#111; font-size:18px;}
+body{background:#000; color:#fff; font-family:Arial, sans-serif; margin:0; padding:0;}
+a{color:#ff6a00; text-decoration:none;}
+/* WEB HEADER */
+.webHeader{background:#0a0a0a; border-bottom:1px solid #222; position:sticky; top:0; z-index:20;}
+.webHeaderInner{max-width:1100px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+.logo{font-size:26px; font-weight:900; color:orange; letter-spacing:1px;}
+.logo span{color:#fff; font-size:12px; font-weight:400; display:block; letter-spacing:0;}
+.webSearch{flex:1; min-width:180px; background:#1a1a1a; border:1px solid #333; border-radius:25px; padding:8px 14px; display:flex; align-items:center; gap:8px;}
+.webSearch input{border:none; background:transparent; margin:0; padding:6px 0; color:#fff; font-size:14px;}
+.webNav{display:flex; gap:8px; align-items:center;}
+.webNav button{width:auto; margin:0; padding:10px 16px; font-size:14px;}
+.webNav .ghost{background:#1a1a1a; color:#fff; border:1px solid #333;}
+/* HERO - WEB STYLE */
+.hero{max-width:1100px; margin:0 auto; padding:24px 16px 8px 16px; display:flex; gap:20px; align-items:center; flex-wrap:wrap;}
+.heroLeft{flex:1; min-width:260px; text-align:left;}
+.heroLeft h1{font-size:36px; margin:0; line-height:1.1;}
+.heroLeft h1 span{color:orange;}
+.heroLeft p{color:#aaa; font-size:15px; line-height:1.6;}
+.heroLeft button{width:auto; padding:13px 24px; font-size:15px;}
+.heroRight{flex:1; min-width:260px; background:linear-gradient(135deg,#ff6a00,#ff9a00); border-radius:20px; padding:22px; text-align:left;}
+.heroRight h2{margin:0; color:white; font-size:22px;}
+.heroRight p{color:#fff; font-size:14px; line-height:1.6;}
+.heroRight button{background:white; color:#ff6a00; width:auto; padding:11px 20px;}
+.statsBar{max-width:1100px; margin:14px auto; padding:0 16px; display:flex; gap:10px; flex-wrap:wrap;}
+.stat{flex:1; min-width:120px; background:#111; border:1px solid #222; border-radius:14px; padding:14px; text-align:center;}
+.stat b{font-size:20px; color:orange; display:block;}
+.stat span{font-size:12px; color:#aaa;}
+.wrap{padding:12px 16px; max-width:1100px; margin:0 auto; display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;}
+.mainCol{flex:2; min-width:300px;}
+.sideCol{flex:1; min-width:260px; position:sticky; top:70px;}
+.card{background:#111; border:1px solid #222; border-radius:16px; padding:16px; margin:12px 0; text-align:left;}
+.card h2{margin:0; color:#fff; font-size:18px;}
 button{background:orange; color:black; border:none; padding:12px 16px; border-radius:12px; font-weight:bold; margin-top:10px; width:100%; font-size:15px; cursor:pointer;}
 .copyBtn{background:#00c853; color:white;}
-.instaBtn{background:#E1306C; color:white;}
-.logoutBtn{background:#eee; color:#111; border:1px solid #ddd;}
-input, select, textarea{width:100%; padding:12px; margin:8px 0; border-radius:10px; border:1px solid #ddd; background:#fafafa; color:#111; font-size:15px;}
-.values{background:#f7f7f7; padding:10px; border-radius:10px; margin-top:10px; font-size:14px; line-height:1.9; color:#111;}
-#result, #hudResult, #onetapResult{display:none; background:#e8f5e9; border:2px solid #00c853; border-radius:15px; padding:14px; margin:12px 0; text-align:left;}
-#chatBox{background:#f7f7f7; height:260px; overflow:auto; padding:10px; border-radius:10px; text-align:left; font-size:14px;}
-.msg{margin:8px 0;}
-.quick{background:#eee; color:#111; border:1px solid #ddd; padding:8px 10px; border-radius:20px; margin:4px; font-size:12px; width:auto; display:inline-block;}
-.langBar{background:white; border:2px solid orange; border-radius:15px; padding:12px; margin:10px 0; text-align:left;}
-.sectionTitle{color:#ff6a00; font-size:20px; margin:22px 0 4px 0; text-align:left;}
-ul{line-height:1.9; font-size:14px; margin:6px 0;}
-.phone{position:relative; width:100%; height:260px; background:#000; border:3px solid #555; border-radius:20px; overflow:hidden; margin:10px 0;}
-.phoneBg{position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(135deg, #1a3a1a 0%, #2a2a2a 50%, #3a2a1a 100%);}
-.hudBtn{position:absolute; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:bold; text-align:center; border:2px solid white; color:white;}
-.btnFire{width:65px; height:65px; background:#ff0000;}
-.btnJump{width:48px; height:48px; background:#ffaa00;}
-.btnCrouch{width:48px; height:48px; background:#00aaff;}
-.btnGloo{width:48px; height:48px; background:#00ff88; color:black;}
-.btnScope{width:48px; height:48px; background:#aa00ff;}
-.btnJoy{width:70px; height:70px; background:rgba(255,255,255,0.2); border:2px dashed white;}
-.btnAim{width:55px; height:55px; background:rgba(255,255,255,0.15); border:2px dashed #ffcc00; color:#ffcc00;}
-.banner{background:linear-gradient(135deg, #ff6a00, #ff9a00); color:white; border-radius:16px; padding:18px 14px; text-align:left; margin:4px 0 12px 0;}
-.banner h2{margin:0; font-size:22px; color:white;}
-.banner p{margin:6px 0 0 0; font-size:13px;}
-.banner button{background:white; color:#ff6a00; width:auto; padding:10px 18px; margin-top:12px;}
-.searchWrap{background:white; border:1px solid #ddd; border-radius:25px; padding:6px 12px; display:flex; align-items:center; gap:8px;}
-.searchWrap input{border:none; background:transparent; margin:0; padding:8px 0;}
-.cats{display:grid; grid-template-columns:1fr 1fr 1fr 1fr 1fr 1fr; gap:8px; margin:12px 0;}
-.catBox{background:white; border:1px solid #eee; border-radius:14px; padding:10px 4px; font-size:11px; cursor:pointer; color:#111;}
-.catBox.active{background:#fff3e0; border-color:orange; color:#ff6a00; font-weight:bold;}
-.catBox span{font-size:22px; display:block;}
+.logoutBtn{background:#222; color:#fff; border:1px solid #333;}
+input, select, textarea{width:100%; padding:12px; margin:8px 0; border-radius:10px; border:1px solid #333; background:#1a1a1a; color:#fff; font-size:15px;}
+.cats{display:flex; gap:8px; overflow-x:auto; padding:8px 0;}
+.cat{white-space:nowrap; width:auto; background:#1a1a1a; color:#fff; border:1px solid #333; padding:9px 16px; border-radius:20px; font-size:13px; margin:0;}
+.cat.active{background:orange; color:black; border-color:orange;}
 .sortRow{display:flex; gap:8px; margin:8px 0;}
 .sortRow select{margin:0;}
-.shopGrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;}
-.shopCard{background:white; border:1px solid #eee; border-radius:14px; overflow:hidden; text-align:left; box-shadow:0 2px 6px rgba(0,0,0,0.04);}
-.shopCard img, .shopCard video{width:100%; height:140px; object-fit:cover; display:block; background:#eee;}
-.shopCard .info{padding:10px;}
-.shopCard h3{margin:0; font-size:13px; line-height:1.3; height:34px; overflow:hidden; color:#111;}
-.stars{color:#ffb300; font-size:12px; margin:4px 0 2px 0;}
-.shopPrice{color:#ff3d00; font-weight:bold; font-size:16px; margin:4px 0 2px 0;}
-.shopSeller{color:#777; font-size:11px;}
-.shopCard button{padding:9px; font-size:13px; margin-top:8px; background:#ff6a00; color:white;}
-.tabBtn{background:#eee; color:#111; border:1px solid #ddd; width:32%; display:inline-block; font-size:13px; padding:11px 4px;}
+.feedPost{background:#111; border:1px solid #222; border-radius:16px; overflow:hidden; margin:14px 0; text-align:left;}
+.feedHead{display:flex; align-items:center; gap:10px; padding:12px;}
+.feedAvatar{width:44px; height:44px; border-radius:50%; background:orange; color:black; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:18px; flex-shrink:0; overflow:hidden; border:2px solid orange;}
+.feedAvatar img{width:100%; height:100%; object-fit:cover;}
+.feedPost img.mainImg, .feedPost video.mainImg{width:100%; max-height:520px; object-fit:cover; display:block; background:#222;}
+.feedBody{padding:14px;}
+.feedBody h3{margin:0; font-size:17px; color:#fff;}
+.feedPrice{color:#ff3d00; font-weight:bold; font-size:18px; margin:6px 0;}
+.feedDesc{font-size:14px; line-height:1.6; white-space:pre-wrap; margin:6px 0; color:#fff;}
+.likeBtn{background:#1a1a1a; border:1px solid #333; color:#fff; width:auto; padding:9px 15px; border-radius:20px; font-size:13px; margin:6px 6px 0 0;}
+.likeBtn.liked{background:#3a0a0a; border-color:#ff3d00; color:#ff3d00;}
+.tabBtn{background:#1a1a1a; color:#fff; border:1px solid #333; width:32%; display:inline-block; font-size:13px; padding:11px 4px;}
 .tabBtn.active{background:orange; color:black;}
 .profileHead{display:flex; align-items:center; gap:12px; text-align:left;}
 .avatar{width:68px; height:68px; border-radius:50%; background:orange; color:black; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:bold; flex-shrink:0; border:3px solid orange; overflow:hidden;}
 .avatar img{width:100%; height:100%; object-fit:cover;}
-.myItem{display:flex; gap:10px; align-items:center; background:#fafafa; border:1px solid #eee; border-radius:12px; padding:8px; margin:8px 0; text-align:left;}
+.myItem{display:flex; gap:10px; align-items:center; background:#1a1a1a; border:1px solid #222; border-radius:12px; padding:8px; margin:8px 0; text-align:left;}
 .myItem img, .myItem video{width:60px; height:60px; object-fit:cover; border-radius:10px; flex-shrink:0;}
 .myItem button{width:auto; padding:8px 12px; font-size:12px; margin:0;}
-.badge{position:absolute; top:8px; left:8px; background:#ff3d00; color:white; font-size:10px; padding:4px 8px; border-radius:10px; font-weight:bold;}
-.imgWrap{position:relative;}
+.footer{max-width:1100px; margin:20px auto 0 auto; padding:20px 16px 30px 16px; border-top:1px solid #222; color:#888; font-size:13px; text-align:center;}
+.footer b{color:#fff;}
+@media(max-width:700px){ .heroLeft h1{font-size:28px;} .sideCol{position:static; width:100%;} .webHeaderInner{flex-direction:column; align-items:stretch;} }
 </style>
 </head>
 <body>
-<div class="topbar"><h1>CUSTOM SENSE</h1><p>FF Only • Sense + Real Marketplace</p></div>
+
+<!-- WEB HEADER -->
+<div class="webHeader"><div class="webHeaderInner">
+<div class="logo">CUSTOM SENSE<span>FF MARKETPLACE • WEB</span></div>
+<div class="webSearch"><span>🔍</span><input id="webSearchInput" placeholder="Search Sense, Accounts, Bundles..." oninput="document.getElementById('searchInput').value=this.value; renderListings();"></div>
+<div class="webNav"><button class="ghost" onclick="showStoreTab('feed')">Home</button><button onclick="showStoreTab('post')">+ Sell</button><button class="ghost" onclick="showStoreTab('profile')">Profile</button></div>
+</div></div>
+
+<!-- HERO -->
+<div class="hero">
+<div class="heroLeft"><h1>Buy & Sell <span>FF</span><br>Like a Real Web</h1><p>The FF Marketplace for everyone. Scroll the feed like Insta, post your pic / video with description below, set price, sell anything about FF.</p><button onclick="showStoreTab('post')">+ START SELLING - FREE</button></div>
+<div class="heroRight"><h2>🔥 Trending in Marketplace</h2><p>Sense • Accounts • Bundles • Diamonds • Gameplay<br>Post once — everyone can see it in the feed.</p><button onclick="showStoreTab('feed')">BROWSE FEED ↓</button></div>
+</div>
+
+<div class="statsBar">
+<div class="stat"><b id="statPosts">0</b><span>Total Posts</span></div>
+<div class="stat"><b>100% Free</b><span>To Post</span></div>
+<div class="stat"><b>IG Style</b><span>Scroll Feed</span></div>
+<div class="stat"><b>24/7</b><span>Open</span></div>
+</div>
+
 <div class="wrap">
-<div class="nav">
-<button id="btnHome" class="active" onclick="showPage('home')">HOME</button>
-<button id="btnStore" onclick="showPage('store')">MARKETPLACE</button>
-</div>
-
-<!-- HOME - EVERYTHING YOU TOLD BEFORE -->
-<div id="page-home">
-<div class="langBar"><h2>Choose Language</h2>
-<select id="lang" onchange="changeLang()"><option value="en">English</option><option value="ur">Urdu (Roman)</option><option value="ur-pk">Urdu Script</option><option value="hi">Hindi</option><option value="hi-roman">Hinglish</option><option value="ar">Arabic</option><option value="bn">Bengali</option><option value="id">Indonesian</option><option value="pt">Portuguese</option><option value="es">Spanish</option><option value="fr">French</option><option value="tr">Turkish</option><option value="ne">Nepali</option><option value="pa">Punjabi</option><option value="ps">Pashto</option></select>
-<p id="langMsg" style="font-size:13px; color:#00a000;">Language: English - Full page changes!</p></div>
-
-<div class="card" style="text-align:center; border-color:orange;"><h2>1. Custom Sense Generator</h2>
-<input id="phone" placeholder="Your Phone - e.g. A16"><br>
-<select id="ram"><option>2GB</option><option>3GB</option><option>4GB</option><option>5GB</option><option>6GB</option><option>8GB+</option></select><br>
-<select id="style"><option>Rush / Close Range</option><option>Clash Squad</option><option>Sniper / Long Range</option><option>Balanced</option></select><br>
-<button onclick="makeSense()">GENERATE MY CUSTOM SENSE</button></div>
-<div id="result"><h2 style="color:#00a000;">YOUR CUSTOM SENSE IS READY!</h2><div id="resultValues" class="values"></div><button class="copyBtn" onclick="copySense()">COPY MY SENSE</button></div>
-
-<div class="card" style="text-align:center;"><h2>2. One-Tap Sense</h2><select id="onetapRam"><option>2GB</option><option>3GB</option><option>4GB</option><option>5GB</option><option>6GB</option><option>8GB+</option></select><br><button onclick="makeOneTap()">GET MY ONE-TAP SENSE</button></div>
-<div id="onetapResult"><h2 style="color:#00a000;">YOUR ONE-TAP SENSE!</h2><div id="onetapValues" class="values"></div><button class="copyBtn" onclick="copyOneTap()">COPY ONE-TAP SENSE</button></div>
-
-<div class="card" style="text-align:center;"><h2>3. Custom HUD - SEE Where Buttons Go!</h2><select id="fingers"><option>2 Fingers - Thumb Only</option><option>3 Fingers - 2 Thumb + 1 Index</option><option>4 Fingers - Claw</option><option>5 Fingers - Full Claw Pro</option></select><br><button onclick="makeHUD()">SHOW MY CONTROL PICTURE</button></div>
-<div id="hudResult"><h2 style="color:#00a000;">YOUR CONTROL PICTURE!</h2><div id="hudVisual"></div><div id="hudValues" class="values"></div><p id="hudTip"></p><button class="copyBtn" onclick="copyHUD()">COPY MY HUD</button></div>
-
-<div class="card"><h2>4. Sense Help - Ask Anything</h2>
-<button class="quick" onclick="quickAsk('my sense is too fast')">Sense fast?</button><button class="quick" onclick="quickAsk('how to one tap')">One-Tap?</button><button class="quick" onclick="quickAsk('how many fingers should i play')">Fingers?</button><button class="quick" onclick="quickAsk('my game is lagging')">Lag?</button>
-<div id="chatBox"><div class="msg" id="welcomeMsg"><b>Helper:</b> Hi! Ask me anything about FF - sense, one-tap, HUD, fingers, lag, rank!</div></div>
-<input id="helpInput" placeholder="Ask ANYTHING in ANY language..."><br><button onclick="askAI()">SEND</button><p style="text-align:center;">Still need me?</p><button class="instaBtn" onclick="reportInsta()">REPORT ON IG @hacksproxy</button></div>
-
-<h2 class="sectionTitle">5. Presets</h2>
-<div class="card"><h2>Low-End - 2GB / 3GB</h2><div class="values">General: 180<br>Red Dot: 175<br>2x: 170<br>4x: 165<br>Sniper: 150</div><button class="copyBtn" onclick="copyText('General: 180, Red Dot: 175, 2x: 170, 4x: 165, Sniper: 150')">COPY</button></div>
-<div class="card"><h2>Mid - 4GB / 5GB</h2><div class="values">General: 190<br>Red Dot: 185<br>2x: 180<br>4x: 175<br>Sniper: 160</div><button class="copyBtn" onclick="copyText('General: 190, Red Dot: 185, 2x: 180, 4x: 175, Sniper: 160')">COPY</button></div>
-<div class="card"><h2>High - 6GB / 8GB+</h2><div class="values">General: 195<br>Red Dot: 190<br>2x: 185<br>4x: 180<br>Sniper: 165</div><button class="copyBtn" onclick="copyText('General: 195, Red Dot: 190, 2x: 185, 4x: 180, Sniper: 165')">COPY</button></div>
-<div class="card"><h2>Clash Squad Rush</h2><div class="values">General: 198<br>Red Dot: 193<br>2x: 188<br>4x: 182<br>Sniper: 160<br>Best for fast rush in Clash Squad</div><button class="copyBtn" onclick="copyText('Clash Squad Rush: General 198, Red Dot 193, 2x 188, 4x 182, Sniper 160')">COPY RUSH</button></div>
-<div class="card"><h2>Sniper / Long Range</h2><div class="values">General: 170<br>Red Dot: 168<br>2x: 165<br>4x: 160<br>Sniper: 185<br>Best for long range + AWM</div><button class="copyBtn" onclick="copyText('Sniper: General 170, Red Dot 168, 2x 165, 4x 160, Sniper 185')">COPY SNIPER</button></div>
-
-<h2 class="sectionTitle">6. Best Guns</h2>
-<div class="card"><ul><li><b>Close Range:</b> M1887 + MP40 - Best for One-Tap + Rush</li><li><b>Mid Range:</b> AK47 + M4A1 - Stable + Damage</li><li><b>Long Range:</b> AWM + M82B - Best Sniper</li><li><b>Clash Squad:</b> MP40 + Desert Eagle</li></ul></div>
-
-<h2 class="sectionTitle">7. Best Characters</h2>
-<div class="card"><ul><li><b>Best Combo:</b> Heal Skill + Speed Skill + HP Skill + Tracker Skill</li><li><b>Rush Combo:</b> Heal + Speed + Damage + Tracker</li><li><b>Clash Squad Combo:</b> Heal + Shield + Speed + Tracker</li><li>Use 1 active skill + 3 passive skills</li></ul></div>
-
-<h2 class="sectionTitle">8. Graphics - Smooth + No Lag</h2>
-<div class="card"><ul><li><b>Low Phone 2GB-4GB:</b> Graphics = Smooth, FPS = High, Shadow = OFF, Auto Adjust = ON</li><li><b>Mid Phone 5GB-6GB:</b> Graphics = Standard, FPS = High, Shadow = OFF</li><li><b>High Phone 8GB+:</b> Graphics = Ultra HD, FPS = Ultra, Shadow = ON</li><li>Close all apps before playing, Clear cache, Restart phone if lag</li></ul></div>
-
-<h2 class="sectionTitle">9. Bundles / Emotes</h2>
-<div class="card"><ul><li><b>Top Bundles:</b> Hip Hop, Sakura, Criminal, Bunny</li><li><b>Top Emotes:</b> Throne, Dab, One-Tap Emote, Laugh</li><li><b>Best Combo:</b> Rare Bundle + Throne Emote = Pro Look</li></ul></div>
-
-<h2 class="sectionTitle">10. Top-Up Prices</h2>
-<div class="card"><ul><li>100 Diamonds - Rs.160</li><li>310 Diamonds - Rs.480</li><li>520 Diamonds - Rs.800</li><li>1060 Diamonds - Rs.1600</li><li>Buy ONLY in game - No fake top-up!</li></ul></div>
-
-<h2 class="sectionTitle">11. Custom Room</h2>
-<div class="card"><ul><li>Go to Mode - Custom Room - Create Room</li><li>Need Custom Room Card</li><li>1v1 = Best for Practice One-Tap</li><li>Invite friends - Room ID + Password</li></ul></div>
-
-<h2 class="sectionTitle">12. Record for Short Videos</h2>
-<div class="card"><ul><li>Swipe down - Screen Record ON</li><li>Quality: 720p, 30 FPS for TikTok / Shorts</li><li>Record your best One-Tap + Headshots</li><li>Use editor app to trim + add slow-mo + music</li></ul></div>
-
-<h2 class="sectionTitle">FAQ</h2>
-<div class="card"><ul><li><b>How many settings?</b> Only 5: General, Red Dot, 2x, 4x, Sniper. No Gyro, No Free Look in FF.</li><li><b>How to copy?</b> Press COPY button.</li><li><b>Is it free?</b> Yes, all FREE.</li><li><b>How to sell?</b> Go to MARKETPLACE - Sign Up - Press + SELL</li></ul></div>
-<div class="card" style="text-align:center;"><button class="instaBtn" onclick="reportInsta()">IG @hacksproxy</button></div>
-</div>
-
-<!-- MARKETPLACE - REAL SHOP -->
-<div id="page-store" style="display:none;">
-<div class="banner"><h2>FF MARKETPLACE</h2><p>Buy & Sell Sense, Accounts, Bundles, Diamonds & More</p><button onclick="showStoreTab('post')">+ SELL NOW - IT'S FREE</button></div>
-
-<div id="authBox" class="card"><h2>My Account</h2>
-<div id="loginForm"><input id="authUser" placeholder="Username"><br><input id="authPass" type="password" placeholder="Password"><br><button onclick="doSignup()">SIGN UP</button><button onclick="doLogin()" style="background:#00c853; color:white;">LOGIN</button><p id="authMsg" style="font-size:13px; color:#ff6a00;"></p></div>
-<div id="loggedInBox" style="display:none;"><div class="profileHead"><div class="avatar" id="myAvatar">?</div><div style="min-width:0;"><b id="myName" style="font-size:17px;"></b><br><span id="myBioShow" style="font-size:13px; color:#666;"></span><br><span id="myStats" style="font-size:13px; color:#ff6a00;"></span></div></div><button onclick="showStoreTab('profile')">VIEW PROFILE</button><button class="logoutBtn" onclick="doLogout()">LOG OUT</button></div></div>
-
-<div style="margin:10px 0;"><button class="tabBtn active" id="storeTab-feed" onclick="showStoreTab('feed')">SHOP</button><button class="tabBtn" id="storeTab-post" onclick="showStoreTab('post')">+ SELL</button><button class="tabBtn" id="storeTab-profile" onclick="showStoreTab('profile')">PROFILE</button></div>
-
+<div class="mainCol">
 <div id="store-feed">
-<div class="searchWrap"><span>🔍</span><input id="searchInput" placeholder="Search in Marketplace..." oninput="renderListings()"></div>
 <div class="cats">
-<div class="catBox active" onclick="setCat('All',this)"><span>🛍️</span>All</div>
-<div class="catBox" onclick="setCat('Sense',this)"><span>🎯</span>Sense</div>
-<div class="catBox" onclick="setCat('Account',this)"><span>👤</span>Account</div>
-<div class="catBox" onclick="setCat('Bundle',this)"><span>👕</span>Bundle</div>
-<div class="catBox" onclick="setCat('Diamonds',this)"><span>💎</span>Diamonds</div>
-<div class="catBox" onclick="setCat('Gameplay',this)"><span>🎮</span>Gameplay</div>
+<button class="cat active" onclick="setCat('All',this)">All</button>
+<button class="cat" onclick="setCat('Sense',this)">Sense</button>
+<button class="cat" onclick="setCat('Account',this)">Account</button>
+<button class="cat" onclick="setCat('Bundle',this)">Bundle</button>
+<button class="cat" onclick="setCat('Diamonds',this)">Diamonds</button>
+<button class="cat" onclick="setCat('Gameplay',this)">Gameplay</button>
 </div>
-<div class="sortRow"><select id="sortSelect" onchange="renderListings()"><option value="new">Sort: Newest First</option><option value="low">Sort: Price Low to High</option><option value="high">Sort: Price High to Low</option></select></div>
-<div id="listingsArea" class="shopGrid"></div>
-<p id="emptyShop" style="color:#888; font-size:13px; padding:20px;">No items yet. Be first to sell — press + SELL!</p>
+<div class="sortRow"><select id="sortSelect" onchange="renderListings()"><option value="new">Sort: Newest First</option><option value="low">Sort: Price Low to High</option><option value="high">Sort: Price High to Low</option></select><input id="searchInput" placeholder="Search..." oninput="renderListings()" style="margin:0;"></div>
+<div id="listingsArea"></div>
+<p id="emptyShop" style="color:#888; font-size:13px; padding:20px;">No posts yet. Be first to post — press + SELL!<br><br>Scroll down to see everyone's posts like Insta.</p>
 </div>
 
-<div id="store-post" style="display:none;"><div class="card" style="border-color:#00c853;"><h2>Sell on Marketplace</h2><p style="font-size:13px; color:#666;">Upload pic / video, write description below it, set price, post. Sell anything about FF.</p>
+<div id="store-post" style="display:none;"><div class="card" style="border-color:#00c853;"><h2>Sell on Marketplace</h2><p style="font-size:13px; color:#aaa;">Upload pic / video, write description below it, set price, post. Sell anything about FF.</p>
 <input id="sellFile" type="file" accept="image/*,video/*" onchange="previewFile()"><br><div id="filePreview"></div>
 <select id="sellCat"><option>Sense</option><option>Account</option><option>Bundle</option><option>Diamonds</option><option>Gameplay</option><option>Other</option></select>
 <input id="sellTitle" placeholder="Product title - e.g. My Sense for 4GB"><br>
@@ -169,39 +116,40 @@ ul{line-height:1.9; font-size:14px; margin:6px 0;}
 <input id="sellPrice" placeholder="Price - e.g. 200 Rs / Free / DM for price"><br>
 <textarea id="sellSense" rows="2" placeholder="Sense - Optional, only if selling sense"></textarea><br>
 <button onclick="postListing()" style="background:#00c853; color:white;">POST FOR SALE</button>
-<p id="postMsg" style="font-size:13px; color:#00a000;"></p><p id="postLoginMsg" style="font-size:13px; color:#ff6a00; display:none;">Login first to sell!</p></div></div>
+<p id="postMsg" style="font-size:13px; color:#00e676;"></p><p id="postLoginMsg" style="font-size:13px; color:#ff6a00; display:none;">Login first to sell!</p></div></div>
 
-<div id="store-profile" style="display:none;"><div class="card"><div class="profileHead"><div class="avatar" id="profileAvatar">?</div><div style="min-width:0;"><b id="profileName" style="font-size:19px;"></b><br><span id="profileBio" style="font-size:13px; color:#666;"></span><br><span id="profileStats" style="font-size:13px; color:#ff6a00;"></span></div></div>
-<p style="font-size:13px; color:#666; margin-top:14px;">Manage Account:</p>
+<div id="store-profile" style="display:none;"><div class="card"><div class="profileHead"><div class="avatar" id="profileAvatar">?</div><div style="min-width:0;"><b id="profileName" style="font-size:19px;"></b><br><span id="profileBio" style="font-size:13px; color:#aaa;"></span><br><span id="profileStats" style="font-size:13px; color:#ff6a00;"></span></div></div>
+<p style="font-size:13px; color:#aaa; margin-top:14px;">Manage Account:</p>
 <input id="editBio" placeholder="Your Bio"><br><button onclick="saveBio()">SAVE BIO</button>
 <input id="editPic" type="file" accept="image/*" onchange="saveProfilePic()"><br><p style="font-size:12px; color:#888;">Change Profile Pic</p>
-<input id="newPass" type="password" placeholder="New Password"><br><button onclick="changePass()" style="background:#eee; color:#111;">CHANGE PASSWORD</button>
+<input id="newPass" type="password" placeholder="New Password"><br><button onclick="changePass()" style="background:#222; color:#fff;">CHANGE PASSWORD</button>
 <button class="logoutBtn" onclick="doLogout()">LOG OUT</button>
 <button onclick="deleteMyAcc()" style="background:#ff3d00; color:white;">DELETE MY ACCOUNT</button>
 <h3 style="color:#ff6a00; margin-top:18px;">My Products</h3><div id="myPostsList"></div></div></div>
-<button class="instaBtn" onclick="reportInsta()">IG @hacksproxy</button>
+</div>
+
+<div class="sideCol">
+<div id="authBox" class="card"><h2>My Account</h2>
+<div id="loginForm"><input id="authUser" placeholder="Username"><br><input id="authPass" type="password" placeholder="Password"><br><button onclick="doSignup()">SIGN UP</button><button onclick="doLogin()" style="background:#00c853; color:white;">LOGIN</button><p id="authMsg" style="font-size:13px; color:#ff6a00;"></p></div>
+<div id="loggedInBox" style="display:none;"><div class="profileHead"><div class="avatar" id="myAvatar">?</div><div style="min-width:0;"><b id="myName" style="font-size:17px;"></b><br><span id="myBioShow" style="font-size:13px; color:#aaa;"></span><br><span id="myStats" style="font-size:13px; color:#ff6a00;"></span></div></div><button onclick="showStoreTab('profile')">VIEW PROFILE</button><button class="logoutBtn" onclick="doLogout()">LOG OUT</button></div></div>
+
+<div class="card"><h2>How it works</h2><p style="font-size:13px; color:#aaa; line-height:1.8;">1. Sign Up<br>2. Press + Sell<br>3. Upload Pic / Video<br>4. Write Description Below<br>5. Set Price & Post<br>6. Everyone sees it in Feed</p></div>
+<div class="card"><h2>Categories</h2><p style="font-size:13px; color:#aaa; line-height:1.8;">🎯 Sense<br>👤 Account<br>👕 Bundle<br>💎 Diamonds<br>🎮 Gameplay</p></div>
 </div>
 </div>
 
+<div class="footer"><b>CUSTOM SENSE</b> • FF Marketplace • Buy & Sell Anything about FF<br>© 2026 Custom Sense • Made for FF Players</div>
+
 <script>
 var currentCat='All';
-function setCat(c,el){ currentCat=c; var b=document.querySelectorAll('.catBox'); for(var i=0;i<b.length;i++) b[i].className='catBox'; el.className='catBox active'; renderListings(); }
-function showPage(p){
-  document.getElementById('page-home').style.display = p=='home' ? 'block' : 'none';
-  document.getElementById('page-store').style.display = p=='store' ? 'block' : 'none';
-  document.getElementById('btnHome').className = p=='home' ? 'active' : '';
-  document.getElementById('btnStore').className = p=='store' ? 'active' : '';
-  if(p=='store'){ renderListings(); renderProfile(); }
-}
+function setCat(c,el){ currentCat=c; var b=document.querySelectorAll('.cat'); for(var i=0;i<b.length;i++) b[i].className='cat'; el.className='cat active'; renderListings(); }
 function showStoreTab(t){
   document.getElementById('store-feed').style.display = t=='feed' ? 'block' : 'none';
   document.getElementById('store-post').style.display = t=='post' ? 'block' : 'none';
   document.getElementById('store-profile').style.display = t=='profile' ? 'block' : 'none';
-  document.getElementById('storeTab-feed').className = 'tabBtn '+(t=='feed'?'active':'');
-  document.getElementById('storeTab-post').className = 'tabBtn '+(t=='post'?'active':'');
-  document.getElementById('storeTab-profile').className = 'tabBtn '+(t=='profile'?'active':'');
   if(t=='profile') renderProfile();
   if(t=='feed') renderListings();
+  window.scrollTo(0,0);
 }
 function getUsers(){ try{ return JSON.parse(localStorage.getItem('ff_users')||'{}'); }catch(e){ return {}; } }
 function saveUsers(u){ localStorage.setItem('ff_users', JSON.stringify(u)); }
@@ -209,6 +157,7 @@ function getSession(){ try{ return localStorage.getItem('ff_session')||''; }catc
 function setSession(u){ localStorage.setItem('ff_session', u); }
 function getBios(){ try{ return JSON.parse(localStorage.getItem('ff_bios')||'{}'); }catch(e){ return {}; } }
 function getPics(){ try{ return JSON.parse(localStorage.getItem('ff_pics')||'{}'); }catch(e){ return {}; } }
+function getLikes(){ try{ return JSON.parse(localStorage.getItem('ff_likes')||'{}'); }catch(e){ return {}; } }
 function doSignup(){
   var u=document.getElementById('authUser').value.trim(); var p=document.getElementById('authPass').value.trim();
   if(!u||!p){ document.getElementById('authMsg').innerHTML="Write username + password first!"; return; }
@@ -284,22 +233,30 @@ function postListing(){
   var cat=document.getElementById('sellCat').value;
   if(!tempMedia && !desc){ alert("Upload a pic/video OR write something!"); return; }
   var list=getListings();
-  list.unshift({id:Date.now(), seller:s, title:title, price:price, sense:sense, desc:desc, cat:cat, media:tempMedia, mediaType:tempMediaType, time:new Date().toLocaleString(), sold:Math.floor(Math.random()*50)+1});
+  list.unshift({id:Date.now(), seller:s, title:title, price:price, sense:sense, desc:desc, cat:cat, media:tempMedia, mediaType:tempMediaType, time:new Date().toLocaleString(), likes:0});
   saveListings(list);
-  document.getElementById('postMsg').innerHTML="Posted! Everyone can see it in Marketplace!";
+  document.getElementById('postMsg').innerHTML="Posted! Everyone can see it in Feed!";
   document.getElementById('sellTitle').value=""; document.getElementById('sellPrice').value=""; document.getElementById('sellSense').value=""; document.getElementById('sellDesc').value=""; document.getElementById('sellFile').value=""; document.getElementById('filePreview').innerHTML=""; tempMedia=""; tempMediaType="";
   updateAuthUI(); renderListings(); showStoreTab('feed');
 }
 function deleteListing(id){
   var s=getSession(); var list=getListings(); var item=list.find(function(x){ return x.id==id; });
   if(!item || item.seller!=s){ alert("Only seller can delete!"); return; }
-  if(!confirm("Delete this product?")) return;
+  if(!confirm("Delete this post?")) return;
   saveListings(list.filter(function(x){ return x.id!=id; })); updateAuthUI(); renderListings(); renderProfile();
+}
+function toggleLike(id, btn){
+  var list=getListings(); var it=list.find(function(x){ return x.id==id; }); if(!it) return;
+  var likes=getLikes(); var key="like_"+id;
+  if(likes[key]){ it.likes=Math.max(0,(it.likes||0)-1); delete likes[key]; }
+  else { it.likes=(it.likes||0)+1; likes[key]=1; }
+  localStorage.setItem('ff_likes', JSON.stringify(likes)); saveListings(list); renderListings();
 }
 function viewItem(id){
   var list=getListings(); var it=list.find(function(x){ return x.id==id; }); if(!it) return;
-  alert(it.title+"\n\nSeller: @"+it.seller+"\nCategory: "+(it.cat||'')+"\nPrice: "+it.price+"\n\n"+(it.desc||'')+(it.sense ? "\n\nSense: "+it.sense : "")+"\n\nTo buy, DM seller or contact @hacksproxy");
+  alert(it.title+"\n\nSeller: @"+it.seller+"\nCategory: "+(it.cat||'')+"\nPrice: "+it.price+"\n\n"+(it.desc||'')+(it.sense ? "\n\nSense: "+it.sense : "")+"\n\nTo buy, DM seller");
 }
+function copyText(txt){ if(navigator.clipboard){ navigator.clipboard.writeText(txt); alert("Copied!\n\n"+txt); } else { prompt("Copy:", txt); } }
 function renderListings(){
   var list=getListings(); var s=getSession();
   var q=(document.getElementById('searchInput') ? document.getElementById('searchInput').value.toLowerCase() : '');
@@ -310,13 +267,20 @@ function renderListings(){
   if(sort=='high') list=list.slice().sort(function(a,b){ return parsePrice(b.price)-parsePrice(a.price); });
   var area=document.getElementById('listingsArea');
   document.getElementById('emptyShop').style.display = list.length==0 ? 'block' : 'none';
+  document.getElementById('statPosts').innerHTML=getListings().length;
+  var pics=getPics(); var likes=getLikes();
   var html="";
   for(var i=0;i<list.length;i++){
     var it=list[i];
+    var sellerPic = pics[it.seller] ? '<img src="'+pics[it.seller]+'">' : it.seller.charAt(0).toUpperCase();
     var mediaHtml="";
-    if(it.media){ if(it.mediaType=='video') mediaHtml='<div class="imgWrap"><video src="'+it.media+'"></video><span class="badge">VIDEO</span></div>'; else mediaHtml='<div class="imgWrap"><img src="'+it.media+'"><span class="badge">'+(it.cat||'NEW')+'</span></div>'; }
-    else mediaHtml='<div class="imgWrap"><div style="height:140px; background:#eee; display:flex; align-items:center; justify-content:center; font-size:36px;">📦</div><span class="badge">'+(it.cat||'NEW')+'</span></div>';
-    html+='<div class="shopCard" onclick="viewItem('+it.id+')">'+mediaHtml+'<div class="info"><h3>'+it.title+'</h3><div class="stars">★★★★★ (4.9)</div><div class="shopPrice">'+it.price+'</div><div class="shopSeller">@'+it.seller+' • '+(it.sold||12)+' sold</div><button onclick="event.stopPropagation(); viewItem('+it.id+')">VIEW / BUY</button></div></div>';
+    if(it.media){ if(it.mediaType=='video') mediaHtml='<video class="mainImg" controls src="'+it.media+'"></video>'; else mediaHtml='<img class="mainImg" src="'+it.media+'">'; }
+    else mediaHtml='<div style="height:200px; background:#222; display:flex; align-items:center; justify-content:center; font-size:40px;">📦</div>';
+    var liked = likes["like_"+it.id] ? 'liked' : '';
+    var heart = likes["like_"+it.id] ? '❤️' : '🤍';
+    var delBtn = (it.seller==s) ? '<button class="logoutBtn" style="width:auto; padding:8px 14px; font-size:12px; margin:6px 0 0 6px;" onclick="deleteListing('+it.id+')">DELETE MY POST</button>' : '';
+    var copyBtn = it.sense ? '<button class="copyBtn" style="width:auto; padding:8px 14px; font-size:12px; margin:6px 0 0 6px;" onclick="copyText(\''+(it.sense||'').replace(/\'/g,'')+'\')">COPY SENSE</button>' : '';
+    html+='<div class="feedPost"><div class="feedHead"><div class="feedAvatar">'+sellerPic+'</div><div style="flex:1; min-width:0;"><b>@'+it.seller+'</b><br><span style="font-size:11px; color:#888;">'+(it.time||'')+' • '+(it.cat||'')+'</span></div><span style="font-size:12px; color:#ff6a00; font-weight:bold;">'+it.price+'</span></div>'+mediaHtml+'<div class="feedBody"><button class="likeBtn '+liked+'" onclick="toggleLike('+it.id+',this)">'+heart+' '+(it.likes||0)+' Likes</button><button class="likeBtn" onclick="viewItem('+it.id+')">🛒 BUY</button>'+delBtn+copyBtn+'<h3 style="margin-top:10px;">'+it.title+'</h3><p class="feedDesc"><b>@'+it.seller+'</b> '+(it.desc||'')+(it.sense ? '<br><br><b>Sense:</b> '+it.sense : '')+'</p></div></div>';
   }
   area.innerHTML=html;
 }
@@ -338,86 +302,13 @@ function renderProfile(){
   var listHtml="";
   for(var j=0;j<list.length;j++){
     var it2=list[j];
-    var thumb = it2.media ? (it2.mediaType=='video' ? '<video src="'+it2.media+'"></video>' : '<img src="'+it2.media+'">') : '<div style="width:60px; height:60px; background:#eee; border-radius:10px; display:flex; align-items:center; justify-content:center;">📦</div>';
+    var thumb = it2.media ? (it2.mediaType=='video' ? '<video src="'+it2.media+'"></video>' : '<img src="'+it2.media+'">') : '<div style="width:60px; height:60px; background:#222; border-radius:10px; display:flex; align-items:center; justify-content:center;">📦</div>';
     listHtml+='<div class="myItem">'+thumb+'<div style="flex:1; min-width:0;"><b style="font-size:14px;">'+it2.title+'</b><br><span style="font-size:13px; color:#ff3d00; font-weight:bold;">'+it2.price+'</span><br><span style="font-size:12px; color:#888;">'+(it2.cat||'')+'</span></div><button class="logoutBtn" onclick="deleteListing('+it2.id+')">DELETE</button></div>';
   }
   if(list.length==0) listHtml='<p style="color:#888; font-size:13px;">No products yet. Press + SELL to post.</p>';
   document.getElementById('myPostsList').innerHTML=listHtml;
 }
-var lastSense="", lastOneTap="", lastHUD="";
-var step="start"; var userDevice="", userRam="", userStyle=""; var currentLang="en";
-function changeLang(){ currentLang=document.getElementById('lang').value; document.getElementById('langMsg').innerHTML="Language: "+currentLang+" - Full page changes!"; try{ localStorage.setItem('ff_lang', currentLang); }catch(e){} }
-var HELPER = {
-en:{fast:"Too FAST: Lower General by 10, Red Dot by 10. Did it work? YES or NO?",slow:"Too SLOW: Raise General by 10, Red Dot by 10. Did it work? YES or NO?",shake:"Shaking: Lower General by 15. Did it work? YES or NO?",lag:"Lag: Close apps, Clear cache, Graphics = Smooth, Restart phone.",head:"Headshot: Raise Red Dot by 5, drag UP slightly. Practice 100 drags.",onetap:"One-Tap: Use M1887. Sense: General 195-200, Red Dot 193-198. Aim at chest, drag UP fast in one flick.",hud:"Fingers / HUD: 2 = Beginner, 3 = Best for most, 4 = Claw Pro, 5 = Tournament. Use HUD Generator above!",hello:"Hey! Ask me ANYTHING - sense, one-tap, HUD, fingers, lag!",thanks:"You are welcome! Good luck!",ok:"Okay cool! Is your sense working now? Type YES or tell me what is still wrong.",works:"Lets gooo! Your sense is working!",neww:"Okay, I will make you a NEW sense. First: What is your DEVICE NAME?",askram:"How much RAM? Type: 2GB / 3GB / 4GB / 5GB / 6GB / 8GB",askstyle:"Play style? Type: Rush / Clash Squad / Sniper / Balanced",fallback:"Good question! Try: sense, one-tap, HUD, fingers, lag!"},
-ur:{fast:"Bohat TEZ hai! General 10 kam karo, Red Dot 10 kam karo. Kaam kiya? YES ya NO?",slow:"Bohat SLOW hai! General 10 barhao, Red Dot 10 barhao. Kaam kiya? YES ya NO?",shake:"Hil raha hai! General 15 kam karo. Kaam kiya? YES ya NO?",lag:"Lag: Apps band karo, Cache clear karo, Graphics = Smooth, Phone restart karo.",head:"Headshot: Red Dot 5 barhao, thora UP drag karo. 100 dafa practice karo.",onetap:"One-Tap: M1887 use karo. Sense: General 195-200, Red Dot 193-198. Chest pe aim karo, ek jhatke me UP drag karo.",hud:"Fingers / HUD: 2 = Beginner, 3 = Sab se best, 4 = Claw Pro, 5 = Tournament.",hello:"Hey! Kuch bhi poocho - sense, one-tap, HUD, fingers, lag!",thanks:"Welcome! Good luck!",ok:"Okay cool! Ab sense kaam kar raha hai? YES likho ya batao kya masla hai.",works:"Chal gaya! Tumhara sense kaam kar raha hai!",neww:"Okay, me naya sense banaunga. Pehle: Tumhara DEVICE NAME kya hai?",askram:"Kitni RAM hai? Likho: 2GB / 3GB / 4GB / 5GB / 6GB / 8GB",askstyle:"Style kya hai? Likho: Rush / Clash Squad / Sniper / Balanced",fallback:"Acha sawal! Try karo: sense, one-tap, HUD, fingers, lag!"}
-};
-function getH(key){ var lang=currentLang; if(!HELPER[lang]) lang="en"; if(!HELPER[lang][key]) lang="en"; return HELPER[lang][key]; }
-function copyText(txt){ if(navigator.clipboard){ navigator.clipboard.writeText(txt); alert("Copied!\n\n"+txt); } else { prompt("Copy:", txt); } }
-function copySense(){ if(lastSense) copyText(lastSense); }
-function copyOneTap(){ if(lastOneTap) copyText(lastOneTap); }
-function copyHUD(){ if(lastHUD) copyText(lastHUD); }
-function makeSense(){
-  var ram=document.getElementById('ram').value; var style=document.getElementById('style').value; var phone=document.getElementById('phone').value||"Your Phone";
-  var base=180; if(ram=="2GB")base=170; if(ram=="3GB")base=178; if(ram=="4GB")base=185; if(ram=="5GB")base=188; if(ram=="6GB")base=192; if(ram=="8GB+")base=198;
-  if(style=="Rush / Close Range")base+=8; if(style=="Sniper / Long Range")base-=12;
-  var general=base, red=base-5, two=base-10, four=base-15, sniper=base-25; if(style=="Sniper / Long Range") sniper=base+10;
-  var dpi=400; if(ram=="4GB")dpi=450; if(ram=="5GB")dpi=470; if(ram=="6GB")dpi=500; if(ram=="8GB+")dpi=550;
-  lastSense="CUSTOM SENSE for "+phone+" - General: "+general+", Red Dot: "+red+", 2x: "+two+", 4x: "+four+", Sniper: "+sniper+", DPI: "+dpi;
-  document.getElementById('result').style.display='block';
-  document.getElementById('resultValues').innerHTML="Phone: "+phone+"<br>General: "+general+"<br>Red Dot: "+red+"<br>2x: "+two+"<br>4x: "+four+"<br>Sniper: "+sniper+"<br>DPI: "+dpi;
-  document.getElementById('result').scrollIntoView();
-}
-function makeOneTap(){
-  var ram=document.getElementById('onetapRam').value; var base=195; if(ram=="2GB")base=185; if(ram=="3GB")base=190; if(ram=="4GB")base=195; if(ram=="5GB")base=198; if(ram=="6GB")base=200; if(ram=="8GB+")base=200;
-  lastOneTap="ONE-TAP SENSE ("+ram+") - General: "+base+", Red Dot: "+(base-2)+", 2x: "+(base-10)+", 4x: "+(base-15)+", Sniper: "+(base-30);
-  document.getElementById('onetapResult').style.display='block';
-  document.getElementById('onetapValues').innerHTML="One-Tap for "+ram+":<br>General: "+base+"<br>Red Dot: "+(base-2)+"<br>2x: "+(base-10)+"<br>4x: "+(base-15)+"<br>Sniper: "+(base-30);
-  document.getElementById('onetapResult').scrollIntoView();
-}
-function makeHUD(){
-  var f=document.getElementById('fingers').value; var visual="", txt="", tip="";
-  if(f.includes("2 Fingers")){ visual='<div class="phone"><div class="phoneBg"></div><div class="hudBtn btnJoy" style="left:15px; bottom:20px;">JOYSTICK</div><div class="hudBtn btnFire" style="right:15px; bottom:25px;">FIRE</div><div class="hudBtn btnJump" style="right:90px; bottom:80px;">JUMP</div><div class="hudBtn btnGloo" style="left:100px; bottom:30px;">GLOO</div></div>'; txt="2 FINGERS - Left Thumb = Joystick, Right Thumb = Fire + Aim + Jump + Gloo."; tip="Beginners."; }
-  else if(f.includes("3 Fingers")){ visual='<div class="phone"><div class="phoneBg"></div><div class="hudBtn btnJoy" style="left:15px; bottom:20px;">JOYSTICK</div><div class="hudBtn btnFire" style="right:10px; top:25px;">FIRE</div><div class="hudBtn btnAim" style="right:80px; bottom:30px;">AIM</div><div class="hudBtn btnJump" style="left:100px; bottom:80px;">JUMP</div><div class="hudBtn btnGloo" style="left:100px; bottom:20px;">GLOO</div></div>'; txt="3 FINGERS - Left Thumb = Joystick, Right Thumb = Aim, Right Index = FIRE (TOP RIGHT)."; tip="Best for most players!"; }
-  else if(f.includes("4 Fingers")){ visual='<div class="phone"><div class="phoneBg"></div><div class="hudBtn btnJoy" style="left:15px; bottom:20px;">JOYSTICK</div><div class="hudBtn btnJump" style="left:15px; top:25px;">JUMP</div><div class="hudBtn btnGloo" style="left:70px; top:25px;">GLOO</div><div class="hudBtn btnFire" style="right:10px; top:25px;">FIRE</div><div class="hudBtn btnScope" style="right:10px; top:100px;">SCOPE</div><div class="hudBtn btnAim" style="right:80px; bottom:30px;">AIM</div></div>'; txt="4 FINGERS CLAW - Left Thumb = Joystick, Left Index = Jump+Gloo (top left), Right Thumb = Aim, Right Index = Fire+Scope (top right)."; tip="Pro!"; }
-  else { visual='<div class="phone"><div class="phoneBg"></div><div class="hudBtn btnJoy" style="left:15px; bottom:20px;">JOYSTICK</div><div class="hudBtn btnJump" style="left:15px; top:25px;">JUMP</div><div class="hudBtn btnGloo" style="left:70px; top:25px;">GLOO</div><div class="hudBtn btnCrouch" style="left:15px; top:90px;">CROUCH</div><div class="hudBtn btnFire" style="right:10px; top:25px;">FIRE</div><div class="hudBtn btnScope" style="right:10px; top:100px;">SCOPE</div><div class="hudBtn btnAim" style="right:80px; bottom:30px;">AIM</div></div>'; txt="5 FINGERS - Left Thumb = Joystick, Left Index = Jump+Gloo, Left Middle = Crouch, Right Thumb = Aim, Right Index = Fire+Scope."; tip="Tournament!"; }
-  lastHUD="HUD - "+f+" - "+txt;
-  document.getElementById('hudResult').style.display='block';
-  document.getElementById('hudVisual').innerHTML=visual;
-  document.getElementById('hudValues').innerHTML=txt;
-  document.getElementById('hudTip').innerHTML=tip;
-  document.getElementById('hudResult').scrollIntoView();
-}
-function quickAsk(t){ document.getElementById('helpInput').value=t; askAI(); }
-function askAI(){
-  var raw=document.getElementById('helpInput').value.trim(); if(!raw) return;
-  var q=raw.toLowerCase(); var chat=document.getElementById('chatBox');
-  chat.innerHTML+='<div class="msg"><b>You:</b> '+raw+'</div>'; var ans="";
-  if(q.includes("mera sense")||q.includes("tez hai")||q.includes("mera")) currentLang="ur";
-  if(step=="ask_device"){ userDevice=raw; step="ask_ram"; ans=getH('askram'); }
-  else if(step=="ask_ram"){ userRam=raw; step="ask_style"; ans=getH('askstyle'); }
-  else if(step=="ask_style"){ userStyle=raw; step="start"; var base=185; if(userRam.includes("2"))base=170; if(userRam.includes("3"))base=178; if(userRam.includes("4"))base=185; if(userRam.includes("5"))base=188; if(userRam.includes("6"))base=192; if(userRam.includes("8"))base=198; if(userStyle.toLowerCase().includes("rush"))base+=8; if(userStyle.toLowerCase().includes("sniper"))base-=12; var general=base, red=base-5, two=base-10, four=base-15, sniper=base-25; ans="NEW Sense! Device: "+userDevice+" RAM: "+userRam+" Style: "+userStyle+" General: "+general+" Red Dot: "+red+" 2x: "+two+" 4x: "+four+" Sniper: "+sniper; }
-  else if(q.includes("gyro")){ ans="FF has NO Gyro. Only 5 settings: General, Red Dot, 2x, 4x, Sniper."; }
-  else if(q.includes("free look")){ ans="In normal FF, NO Free Look. Only 5 settings."; }
-  else if(q.includes("one tap")||q.includes("one-tap")){ ans=getH('onetap'); }
-  else if(q.includes("finger")||q.includes("hud")||q.includes("claw")||q.includes("control")||q.includes("button")){ ans=getH('hud'); }
-  else if(q.includes("tez")||q.includes("fast")){ ans=getH('fast'); }
-  else if(q.includes("slow")){ ans=getH('slow'); }
-  else if(q.includes("shake")||q.includes("hil")){ ans=getH('shake'); }
-  else if(q.includes("lag")){ ans=getH('lag'); }
-  else if(q.includes("headshot")||q.includes("head")){ ans=getH('head'); }
-  else if(q=="ok"||q=="okay"){ ans=getH('ok'); }
-  else if(q.includes("hi")||q.includes("hello")||q.includes("hey")||q.includes("salam")){ ans=getH('hello'); }
-  else if(q.includes("thank")||q.includes("shukria")){ ans=getH('thanks'); }
-  else if(q.includes("its working")||q.includes("it works")){ ans=getH('works'); }
-  else if(q.includes("still not")||q.includes("not working")){ step="ask_device"; ans=getH('neww'); }
-  else if(q=="yes"){ ans="Nice! Fix worked!"; }
-  else if(q=="no"){ step="ask_device"; ans=getH('neww'); }
-  else { ans=getH('fallback'); }
-  chat.innerHTML+='<div class="msg"><b>Helper:</b> '+ans+'</div>';
-  document.getElementById('helpInput').value=""; chat.scrollTop=chat.scrollHeight;
-}
-function reportInsta(){ window.open('https://www.instagram.com/hacksproxy/', '_blank'); }
-window.onload=function(){ try{ var saved=localStorage.getItem('ff_lang'); if(saved){ document.getElementById('lang').value=saved; changeLang(); } }catch(e){} updateAuthUI(); renderListings(); renderProfile(); };
+window.onload=function(){ updateAuthUI(); renderListings(); renderProfile(); };
 </script>
 </body>
 </html>
