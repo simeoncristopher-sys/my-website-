@@ -4,26 +4,25 @@
 <title>CUSTOM SENSE - FF</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body { background:#111; color:white; font-family:sans-serif; margin:0; padding:15px; text-align:center; }
-h1 { color:orange; font-size:32px; margin-bottom:5px; }
-.nav { display:flex; gap:10px; margin:10px 0; }
-.nav button { background:#333; color:white; border:2px solid #555; }
+*{box-sizing:border-box; word-break:break-word;}
+body { background:#0f0f0f; color:white; font-family:sans-serif; margin:0; padding:12px; text-align:center; }
+h1 { color:orange; font-size:32px; margin:5px 0; }
+.nav { display:flex; gap:8px; margin:10px 0; }
+.nav button { background:#222; color:white; border:2px solid #444; }
 .nav button.active { background:orange; color:black; border-color:orange; }
-.card { background:#222; border:2px solid #333; border-radius:15px; padding:15px; margin:15px 0; text-align:left; }
+.card { background:#1e1e1e; border:1px solid #333; border-radius:16px; padding:14px; margin:12px 0; text-align:left; }
 .card h2 { margin:0; color:#ffcc00; font-size:18px; }
-button { background:orange; color:black; border:none; padding:12px 20px; border-radius:10px; font-weight:bold; margin-top:10px; width:100%; font-size:15px; }
+button { background:orange; color:black; border:none; padding:12px 16px; border-radius:12px; font-weight:bold; margin-top:10px; width:100%; font-size:15px; }
 .copyBtn { background:#00ff00; color:black; }
 .instaBtn { background:#E1306C; color:white; }
-.logoutBtn { background:#333; color:white; border:1px solid #555; }
+.logoutBtn { background:#2a2a2a; color:white; border:1px solid #555; }
 .values { background:#111; padding:10px; border-radius:10px; margin-top:10px; font-size:14px; line-height:1.9; }
-input, select, textarea { width:90%; padding:12px; margin:10px 0; border-radius:10px; border:none; background:white; color:black; }
-#result, #hudResult, #onetapResult { display:none; background:#003300; border:2px solid #00ff00; border-radius:15px; padding:15px; margin:15px 0; text-align:left; }
-#chatBox { background:#111; height:280px; overflow:auto; padding:10px; border-radius:10px; text-align:left; font-size:14px; }
+input, select, textarea { width:100%; padding:12px; margin:8px 0; border-radius:10px; border:none; background:white; color:black; font-size:15px; }
+#result, #hudResult, #onetapResult { display:none; background:#003300; border:2px solid #00ff00; border-radius:15px; padding:14px; margin:12px 0; text-align:left; }
+#chatBox { background:#111; height:260px; overflow:auto; padding:10px; border-radius:10px; text-align:left; font-size:14px; }
 .msg { margin:8px 0; }
-.quick { background:#333; color:white; border:1px solid #555; padding:8px 12px; border-radius:20px; margin:4px; font-size:12px; width:auto; display:inline-block; }
-.langBar { background:#222; border:2px solid #ffcc00; border-radius:15px; padding:12px; margin:10px 0; }
-.sectionTitle { color:orange; font-size:20px; margin:25px 0 5px 0; }
-ul { line-height:1.9; font-size:14px; }
+.quick { background:#333; color:white; border:1px solid #555; padding:8px 10px; border-radius:20px; margin:4px; font-size:12px; width:auto; display:inline-block; }
+.langBar { background:#1e1e1e; border:2px solid #ffcc00; border-radius:15px; padding:12px; margin:10px 0; }
 .phone { position:relative; width:100%; height:260px; background:#000; border:3px solid #555; border-radius:20px; overflow:hidden; margin:10px 0; }
 .phoneBg { position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(135deg, #1a3a1a 0%, #2a2a2a 50%, #3a2a1a 100%); }
 .hudBtn { position:absolute; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:bold; text-align:center; border:2px solid white; color:white; }
@@ -34,183 +33,170 @@ ul { line-height:1.9; font-size:14px; }
 .btnScope { width:48px; height:48px; background:#aa00ff; }
 .btnJoy { width:70px; height:70px; background:rgba(255,255,255,0.2); border:2px dashed white; }
 .btnAim { width:55px; height:55px; background:rgba(255,255,255,0.15); border:2px dashed #ffcc00; color:#ffcc00; }
-.listing { background:#222; border:2px solid #333; border-radius:15px; padding:12px; margin:12px 0; text-align:left; }
-.listing img, .listing video { width:100%; border-radius:10px; margin-top:8px; }
-.priceTag { background:#00ff00; color:black; padding:4px 10px; border-radius:20px; font-weight:bold; font-size:13px; display:inline-block; }
-.sellerTag { background:#ffcc00; color:black; padding:3px 8px; border-radius:10px; font-size:12px; font-weight:bold; }
-.tabBtn { background:#333; color:white; border:1px solid #555; width:32%; display:inline-block; font-size:13px; padding:10px 5px; }
+/* MARKETPLACE */
+.searchBar { background:#1e1e1e; border:1px solid #333; border-radius:25px; padding:4px 12px; display:flex; align-items:center; gap:8px; }
+.searchBar input { background:transparent; color:white; margin:0; }
+.cats { display:flex; gap:8px; overflow-x:auto; padding:8px 0; }
+.cat { background:#222; color:white; border:1px solid #444; padding:8px 14px; border-radius:20px; font-size:13px; width:auto; white-space:nowrap; margin:0; }
+.cat.active { background:orange; color:black; border-color:orange; }
+.shopGrid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+.shopCard { background:#1e1e1e; border:1px solid #333; border-radius:14px; overflow:hidden; text-align:left; }
+.shopCard img, .shopCard video { width:100%; height:130px; object-fit:cover; display:block; background:#333; }
+.shopCard .info { padding:10px; }
+.shopCard h3 { margin:0; font-size:14px; line-height:1.3; height:36px; overflow:hidden; }
+.shopPrice { color:#00ff00; font-weight:bold; font-size:14px; margin:6px 0 2px 0; }
+.shopSeller { color:#aaa; font-size:12px; }
+.shopCard button { padding:9px; font-size:13px; margin-top:8px; }
+.tabBtn { background:#222; color:white; border:1px solid #444; width:32%; display:inline-block; font-size:13px; padding:11px 4px; }
 .tabBtn.active { background:orange; color:black; }
 .profileHead { display:flex; align-items:center; gap:12px; text-align:left; }
-.avatar { width:70px; height:70px; border-radius:50%; background:orange; color:black; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:bold; flex-shrink:0; border:3px solid #ffcc00; overflow:hidden; }
+.avatar { width:68px; height:68px; border-radius:50%; background:orange; color:black; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:bold; flex-shrink:0; border:3px solid #ffcc00; overflow:hidden; }
 .avatar img { width:100%; height:100%; object-fit:cover; }
-.grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; margin-top:10px; }
-.gridItem { aspect-ratio:1; background:#333; border-radius:8px; overflow:hidden; position:relative; }
-.gridItem img, .gridItem video { width:100%; height:100%; object-fit:cover; }
-.gridItem span { position:absolute; bottom:3px; left:3px; font-size:10px; background:rgba(0,0,0,0.7); padding:2px 6px; border-radius:10px; }
+.myItem { display:flex; gap:10px; align-items:center; background:#111; border:1px solid #333; border-radius:12px; padding:8px; margin:8px 0; text-align:left; }
+.myItem img, .myItem video { width:60px; height:60px; object-fit:cover; border-radius:10px; flex-shrink:0; }
+.myItem button { width:auto; padding:8px 12px; font-size:12px; margin:0; }
 </style>
 </head>
 <body>
-<h1 data-t="title">CUSTOM SENSE</h1>
-<p data-t="subtitle">FF Only! Sense + Visual HUD + Every Language!</p>
+<h1>CUSTOM SENSE</h1>
+<p style="color:#aaa; margin:0;">FF Only! Sense + Store</p>
 
 <div class="nav">
 <button id="btnHome" class="active" onclick="showPage('home')">HOME</button>
-<button id="btnStore" onclick="showPage('store')">STORE / SELL</button>
+<button id="btnStore" onclick="showPage('store')">STORE</button>
 </div>
 
-<!-- HOME - EVERYTHING SAME -->
+<!-- HOME - CLEAN, NO 13 ROWS -->
 <div id="page-home">
 <div class="langBar">
-<h2 style="color:#ffcc00; margin:0;" data-t="langTitle">Choose Language</h2>
+<h2 style="color:#ffcc00; margin:0;">Choose Language</h2>
 <select id="lang" onchange="changeLang()">
-<option value="en">English</option>
-<option value="ur">Urdu (Roman)</option>
-<option value="ur-pk">Urdu Script</option>
-<option value="hi">Hindi</option>
-<option value="hi-roman">Hinglish</option>
-<option value="ar">Arabic</option>
-<option value="bn">Bengali</option>
-<option value="id">Indonesian</option>
-<option value="pt">Portuguese</option>
-<option value="es">Spanish</option>
-<option value="fr">French</option>
-<option value="tr">Turkish</option>
-<option value="ne">Nepali</option>
-<option value="pa">Punjabi</option>
-<option value="ps">Pashto</option>
+<option value="en">English</option><option value="ur">Urdu (Roman)</option><option value="ur-pk">Urdu Script</option><option value="hi">Hindi</option><option value="hi-roman">Hinglish</option><option value="ar">Arabic</option><option value="bn">Bengali</option><option value="id">Indonesian</option><option value="pt">Portuguese</option><option value="es">Spanish</option><option value="fr">French</option><option value="tr">Turkish</option><option value="ne">Nepali</option><option value="pa">Punjabi</option><option value="ps">Pashto</option>
 </select>
-<p id="langMsg" style="font-size:13px; color:#00ff00;">Language: English - Full page will change!</p>
+<p id="langMsg" style="font-size:13px; color:#00ff00;">Language: English</p>
 </div>
 
 <div class="card" style="text-align:center; border-color:orange;">
-<h2 data-t="genTitle">1. Custom Sense Generator</h2>
+<h2>Custom Sense Generator</h2>
 <input id="phone" placeholder="Your Phone - e.g. A16"><br>
 <select id="ram"><option>2GB</option><option>3GB</option><option>4GB</option><option>5GB</option><option>6GB</option><option>8GB+</option></select><br>
 <select id="style"><option>Rush / Close Range</option><option>Clash Squad</option><option>Sniper / Long Range</option><option>Balanced</option></select><br>
-<button onclick="makeSense()" data-t="genBtn">GENERATE MY CUSTOM SENSE</button>
+<button onclick="makeSense()">GENERATE MY CUSTOM SENSE</button>
 </div>
-<div id="result"><h2 style="color:#00ff00;" data-t="readyTitle">YOUR CUSTOM SENSE IS READY!</h2><div id="resultValues" class="values"></div><button class="copyBtn" onclick="copySense()" data-t="copySense">COPY MY SENSE</button></div>
+<div id="result"><h2 style="color:#00ff00;">YOUR CUSTOM SENSE IS READY!</h2><div id="resultValues" class="values"></div><button class="copyBtn" onclick="copySense()">COPY MY SENSE</button></div>
 
 <div class="card" style="text-align:center; border-color:#ff0000;">
-<h2 data-t="onetapTitle">2. One-Tap Sense</h2>
+<h2>One-Tap Sense</h2>
 <select id="onetapRam"><option>2GB</option><option>3GB</option><option>4GB</option><option>5GB</option><option>6GB</option><option>8GB+</option></select><br>
-<button onclick="makeOneTap()" data-t="onetapBtn">GET MY ONE-TAP SENSE</button>
+<button onclick="makeOneTap()">GET MY ONE-TAP SENSE</button>
 </div>
-<div id="onetapResult"><h2 style="color:#00ff00;" data-t="onetapReady">YOUR ONE-TAP SENSE!</h2><div id="onetapValues" class="values"></div><button class="copyBtn" onclick="copyOneTap()" data-t="copyOnetap">COPY ONE-TAP SENSE</button></div>
+<div id="onetapResult"><h2 style="color:#00ff00;">YOUR ONE-TAP SENSE!</h2><div id="onetapValues" class="values"></div><button class="copyBtn" onclick="copyOneTap()">COPY ONE-TAP SENSE</button></div>
 
 <div class="card" style="text-align:center; border-color:#00ffff;">
-<h2 data-t="hudTitle">3. Custom HUD - SEE Where Buttons Go!</h2>
+<h2>Custom HUD - SEE Where Buttons Go!</h2>
 <select id="fingers"><option>2 Fingers - Thumb Only</option><option>3 Fingers - 2 Thumb + 1 Index</option><option>4 Fingers - Claw</option><option>5 Fingers - Full Claw Pro</option></select><br>
-<button onclick="makeHUD()" data-t="hudBtn">SHOW MY CONTROL PICTURE</button>
+<button onclick="makeHUD()">SHOW MY CONTROL PICTURE</button>
 </div>
-<div id="hudResult"><h2 style="color:#00ff00;" data-t="hudReady">YOUR CONTROL PICTURE!</h2><div id="hudVisual"></div><div id="hudValues" class="values"></div><p id="hudTip"></p><button class="copyBtn" onclick="copyHUD()" data-t="copyHud">COPY MY HUD</button></div>
+<div id="hudResult"><h2 style="color:#00ff00;">YOUR CONTROL PICTURE!</h2><div id="hudVisual"></div><div id="hudValues" class="values"></div><p id="hudTip"></p><button class="copyBtn" onclick="copyHUD()">COPY MY HUD</button></div>
 
 <div class="card">
-<h2 data-t="helpTitle">4. Sense Help - Ask Anything</h2>
-<p data-t="helpDesc">Ask about: sense, one-tap, HUD, fingers, lag, rank, and more!</p>
-<button class="quick" onclick="quickAsk('my sense is too fast')" data-t="q1">Sense fast?</button>
-<button class="quick" onclick="quickAsk('how to one tap')" data-t="q2">One-Tap?</button>
-<button class="quick" onclick="quickAsk('how many fingers should i play')" data-t="q3">Fingers?</button>
+<h2>Sense Help - Ask Anything</h2>
+<button class="quick" onclick="quickAsk('my sense is too fast')">Sense fast?</button>
+<button class="quick" onclick="quickAsk('how to one tap')">One-Tap?</button>
+<button class="quick" onclick="quickAsk('how many fingers should i play')">Fingers?</button>
 <button class="quick" onclick="quickAsk('my game is lagging')">Lag?</button>
-<div id="chatBox"><div class="msg" id="welcomeMsg"><b>Helper:</b> Hi! Ask me anything about FF - sense, one-tap, HUD, fingers, lag, rank, and more! In ANY language!</div></div>
-<input id="helpInput" placeholder="Ask ANYTHING in ANY language..."><br>
-<button onclick="askAI()" data-t="sendBtn">SEND</button>
-<p style="text-align:center; margin-top:15px;" data-t="stillNeed">Still need me?</p>
+<div id="chatBox"><div class="msg" id="welcomeMsg"><b>Helper:</b> Hi! Ask me anything about FF - sense, one-tap, HUD, fingers, lag!</div></div>
+<input id="helpInput" placeholder="Ask ANYTHING..."><br>
+<button onclick="askAI()">SEND</button>
+<p style="text-align:center;">Still need me?</p>
 <button class="instaBtn" onclick="reportInsta()">REPORT ON IG @hacksproxy</button>
 </div>
 
-<h2 class="sectionTitle" data-t="presetTitle">5. Presets</h2>
-<div class="card"><h2>Low-End - 2GB / 3GB</h2><div class="values">General: 180<br>Red Dot: 175<br>2x: 170<br>4x: 165<br>Sniper: 150</div><button class="copyBtn" onclick="copyText('General: 180, Red Dot: 175, 2x: 170, 4x: 165, Sniper: 150')">COPY</button></div>
-<div class="card"><h2>Mid - 4GB / 5GB</h2><div class="values">General: 190<br>Red Dot: 185<br>2x: 180<br>4x: 175<br>Sniper: 160</div><button class="copyBtn" onclick="copyText('General: 190, Red Dot: 185, 2x: 180, 4x: 175, Sniper: 160')">COPY</button></div>
-<div class="card"><h2>High - 6GB / 8GB+</h2><div class="values">General: 195<br>Red Dot: 190<br>2x: 185<br>4x: 180<br>Sniper: 165</div><button class="copyBtn" onclick="copyText('General: 195, Red Dot: 190, 2x: 185, 4x: 180, Sniper: 165')">COPY</button></div>
-<h2 class="sectionTitle" data-t="gunTitle">6. Best Guns</h2>
-<div class="card"><ul><li>Close: M1887 + MP40</li><li>Mid: AK47 + M4A1</li><li>Long: AWM + M82B</li></ul></div>
-<h2 class="sectionTitle" data-t="charTitle">7. Best Characters</h2>
-<div class="card"><ul><li> 【entity-Alok¦canonical_name=Alok】, Chrono, K, 【entity-Wukong¦canonical_name=Wukong】 - Combo: 【entity-Alok¦canonical_name=Alok】 + Kelly + Hayato + Moco</li></ul></div>
-<h2 class="sectionTitle" data-t="gfxTitle">8. Graphics</h2>
-<div class="card"><ul><li>Low: Smooth, FPS High, Shadow OFF</li><li>High: Ultra HD, FPS Ultra</li></ul></div>
-<h2 class="sectionTitle" data-t="bundleTitle">9. Bundles / Emotes</h2>
-<div class="card"><ul><li>Hip Hop, Sakura, Criminal, Bunny - Emotes: Throne, Dab, One-Tap Emote</li></ul></div>
-<h2 class="sectionTitle" data-t="topupTitle">10. Top-Up Prices</h2>
-<div class="card"><ul><li>100 Diamonds - Rs.160, 310 - Rs.480, 520 - Rs.800, 1060 - Rs.1600 - Buy ONLY in game!</li></ul></div>
-<h2 class="sectionTitle" data-t="roomTitle">11. Custom Room</h2>
-<div class="card"><ul><li>Mode - Custom Room - Create Room (need Card) - 1v1 = Practice!</li></ul></div>
-<h2 class="sectionTitle" data-t="recordTitle">12. Record for Short Videos</h2>
-<div class="card"><ul><li>Swipe down - Screen Record, 720p, 30 FPS, Use editor app to trim and add slow-mo</li></ul></div>
-<h2 class="sectionTitle">FAQ</h2>
-<div class="card"><ul><li><b>How many settings?</b> Only 5: General, Red Dot, 2x, 4x, Sniper. No Gyro, No Free Look in FF.</li><li><b>How to copy?</b> Press COPY button.</li><li><b>Is it free?</b> Yes, all FREE.</li></ul></div>
-<div class="card" style="text-align:center;"><button class="instaBtn" onclick="reportInsta()"> IG @hacksproxy</button></div>
+<div class="card"><h2>Quick Presets</h2><div class="values">Low 2GB/3GB: General 180, Red Dot 175, 2x 170, 4x 165, Sniper 150<br><br>Mid 4GB/5GB: General 190, Red Dot 185, 2x 180, 4x 175, Sniper 160<br><br>High 6GB/8GB+: General 195, Red Dot 190, 2x 185, 4x 180, Sniper 165</div><button class="copyBtn" onclick="copyText('Mid 4GB/5GB: General 190, Red Dot 185, 2x 180, 4x 175, Sniper 160')">COPY MID PRESET</button></div>
+<div class="card"><h2>Best Guns + Graphics</h2><div class="values">Close: M1887 + MP40<br>Mid: AK47 + M4A1<br>Long: AWM + M82B<br><br>Graphics Low: Smooth, FPS High, Shadow OFF<br>Graphics High: Ultra HD, FPS Ultra</div></div>
+<div class="card"><ul><li><b>How many settings?</b> Only 5: General, Red Dot, 2x, 4x, Sniper. No Gyro, No Free Look in FF.</li><li><b>Is it free?</b> Yes, all FREE.</li></ul></div>
 </div>
 
-<!-- STORE - NEW LIKE IG MARKETPLACE -->
+<!-- STORE - REAL MARKETPLACE -->
 <div id="page-store" style="display:none;">
-<h2 style="color:#ffcc00;">STORE - FF MARKETPLACE</h2>
-<p style="color:#aaa; font-size:13px;">Post anything - Sense, Gameplay, Bundles, Accounts, Anything about FF!</p>
+<h2 style="color:#ffcc00; margin:5px 0;">FF MARKETPLACE</h2>
+<p style="color:#aaa; font-size:13px; margin:0 0 10px 0;">Buy & Sell Anything about FF</p>
 
 <div id="authBox" class="card">
-<h2>My Account - Login / Sign Up</h2>
+<h2>My Account</h2>
 <div id="loginForm">
-<input id="authUser" placeholder="Username - e.g. proplayer123"><br>
+<input id="authUser" placeholder="Username"><br>
 <input id="authPass" type="password" placeholder="Password"><br>
-<button onclick="doSignup()">SIGN UP - MAKE NEW ACC</button>
-<button onclick="doLogin()" style="background:#00ff00;">LOGIN TO MY ACC</button>
+<button onclick="doSignup()">SIGN UP</button>
+<button onclick="doLogin()" style="background:#00ff00;">LOGIN</button>
 <p id="authMsg" style="font-size:13px; color:#ffcc00;"></p>
 </div>
 <div id="loggedInBox" style="display:none;">
 <div class="profileHead">
 <div class="avatar" id="myAvatar">?</div>
-<div><b id="myName" style="color:white; font-size:18px;"></b><br><span id="myBioShow" style="font-size:13px; color:#aaa;">No bio yet</span><br><span id="myStats" style="font-size:13px; color:#ffcc00;"></span></div>
+<div style="min-width:0;"><b id="myName" style="font-size:17px;"></b><br><span id="myBioShow" style="font-size:13px; color:#aaa;"></span><br><span id="myStats" style="font-size:13px; color:#ffcc00;"></span></div>
 </div>
-<button onclick="showStoreTab('profile')">VIEW MY PROFILE LIKE IG</button>
+<button onclick="showStoreTab('profile')">VIEW PROFILE</button>
 <button class="logoutBtn" onclick="doLogout()">LOG OUT</button>
 </div>
 </div>
 
 <div style="margin:10px 0;">
-<button class="tabBtn active" id="storeTab-feed" onclick="showStoreTab('feed')">FEED</button>
-<button class="tabBtn" id="storeTab-post" onclick="showStoreTab('post')">+ POST</button>
-<button class="tabBtn" id="storeTab-profile" onclick="showStoreTab('profile')">MY PROFILE</button>
+<button class="tabBtn active" id="storeTab-feed" onclick="showStoreTab('feed')">SHOP</button>
+<button class="tabBtn" id="storeTab-post" onclick="showStoreTab('post')">+ SELL</button>
+<button class="tabBtn" id="storeTab-profile" onclick="showStoreTab('profile')">PROFILE</button>
 </div>
 
+<!-- SHOP -->
 <div id="store-feed">
-<h2 style="color:orange; margin-top:10px;">ALL POSTS - FF MARKETPLACE</h2>
-<div id="listingsArea"></div>
+<div class="searchBar"><span>🔍</span><input id="searchInput" placeholder="Search sense, account, bundle..." oninput="renderListings()"></div>
+<div class="cats" id="catBar">
+<button class="cat active" onclick="setCat('All',this)">All</button>
+<button class="cat" onclick="setCat('Sense',this)">Sense</button>
+<button class="cat" onclick="setCat('Account',this)">Account</button>
+<button class="cat" onclick="setCat('Bundle',this)">Bundle</button>
+<button class="cat" onclick="setCat('Diamonds',this)">Diamonds</button>
+<button class="cat" onclick="setCat('Gameplay',this)">Gameplay</button>
+</div>
+<div id="listingsArea" class="shopGrid"></div>
+<p id="emptyShop" style="color:#aaa; font-size:13px; padding:20px;">No items yet. Be first to sell!</p>
 </div>
 
+<!-- SELL -->
 <div id="store-post" style="display:none;">
 <div class="card" style="border-color:#00ff00;">
-<h2>POST ANYTHING YOU WANT</h2>
-<p style="font-size:13px; color:#aaa;">1. Upload Pic / Video first<br>2. Then write anything below it - Caption, Price, Sense, anything!</p>
-<p style="font-size:13px; color:#ffcc00;">Upload Picture or Video:</p>
+<h2>Sell Anything</h2>
+<p style="font-size:13px; color:#aaa;">Upload pic / video, write anything below it, set price, post.</p>
 <input id="sellFile" type="file" accept="image/*,video/*" onchange="previewFile()"><br>
 <div id="filePreview"></div>
-<textarea id="sellDesc" rows="4" placeholder="Write anything here... e.g. My new sense is crazy! General 190... Or Selling my bundle account... Or Check my gameplay! Write whatever you want down here with the pic."></textarea><br>
-<input id="sellTitle" placeholder="Title - Optional - e.g. My Sense, My Gameplay, My Bundle"><br>
-<input id="sellPrice" placeholder="Price - Optional - e.g. 200 Rs / 500 Rs / Free / DM for price"><br>
-<textarea id="sellSense" rows="2" placeholder="Sense - Optional - Only if you want to sell sense"></textarea><br>
-<button onclick="postListing()" style="background:#00ff00;">POST IT</button>
+<select id="sellCat"><option>Sense</option><option>Account</option><option>Bundle</option><option>Diamonds</option><option>Gameplay</option><option>Other</option></select>
+<input id="sellTitle" placeholder="What are you selling? e.g. My Sense for 4GB"><br>
+<textarea id="sellDesc" rows="3" placeholder="Write description here... Write anything you want with the pic."></textarea><br>
+<input id="sellPrice" placeholder="Price - e.g. 200 Rs / Free / DM for price"><br>
+<textarea id="sellSense" rows="2" placeholder="Sense - Optional, only if selling sense"></textarea><br>
+<button onclick="postListing()" style="background:#00ff00;">POST FOR SALE</button>
 <p id="postMsg" style="font-size:13px; color:#00ff00;"></p>
-<p id="postLoginMsg" style="font-size:13px; color:#ffcc00; display:none;">Login first to post!</p>
+<p id="postLoginMsg" style="font-size:13px; color:#ffcc00; display:none;">Login first to sell!</p>
 </div>
 </div>
 
+<!-- PROFILE - MANAGE EVERYTHING -->
 <div id="store-profile" style="display:none;">
 <div class="card">
 <div class="profileHead">
 <div class="avatar" id="profileAvatar">?</div>
-<div><b id="profileName" style="font-size:20px;"></b><br><span id="profileBio" style="font-size:13px; color:#aaa;"></span><br><span id="profileStats" style="font-size:13px; color:#ffcc00;"></span></div>
+<div style="min-width:0;"><b id="profileName" style="font-size:19px;"></b><br><span id="profileBio" style="font-size:13px; color:#aaa;"></span><br><span id="profileStats" style="font-size:13px; color:#ffcc00;"></span></div>
 </div>
-<p style="font-size:13px; color:#aaa; margin-top:12px;">Manage Your Acc:</p>
-<input id="editBio" placeholder="Write your Bio - e.g. FF Player | Sense Seller | DM for deals"><br>
+<p style="font-size:13px; color:#aaa; margin-top:14px;">Manage Account:</p>
+<input id="editBio" placeholder="Your Bio"><br>
 <button onclick="saveBio()">SAVE BIO</button>
 <input id="editPic" type="file" accept="image/*" onchange="saveProfilePic()"><br>
-<p style="font-size:12px; color:#aaa;">Choose Profile Pic</p>
-<input id="newPass" type="password" placeholder="New Password - to change password"><br>
-<button onclick="changePass()" style="background:#333; color:white;">CHANGE PASSWORD</button>
+<p style="font-size:12px; color:#aaa;">Change Profile Pic</p>
+<input id="newPass" type="password" placeholder="New Password"><br>
+<button onclick="changePass()" style="background:#2a2a2a; color:white;">CHANGE PASSWORD</button>
 <button class="logoutBtn" onclick="doLogout()">LOG OUT</button>
-<button onclick="deleteMyAcc()" style="background:#ff0000;">DELETE MY ACC</button>
-<h3 style="color:#ffcc00; margin-top:20px;">MY POSTS - My All Marketplace</h3>
-<div id="myGrid" class="grid"></div>
+<button onclick="deleteMyAcc()" style="background:#ff0000;">DELETE MY ACCOUNT</button>
+<h3 style="color:#ffcc00; margin-top:18px;">My Items</h3>
 <div id="myPostsList"></div>
 </div>
 </div>
@@ -219,6 +205,8 @@ ul { line-height:1.9; font-size:14px; }
 </div>
 
 <script>
+var currentCat='All';
+function setCat(c,btn){ currentCat=c; var b=document.querySelectorAll('.cat'); for(var i=0;i<b.length;i++) b[i].className='cat'; btn.className='cat active'; renderListings(); }
 function showPage(p){
   document.getElementById('page-home').style.display = p=='home' ? 'block' : 'none';
   document.getElementById('page-store').style.display = p=='store' ? 'block' : 'none';
@@ -246,7 +234,7 @@ function doSignup(){
   var u=document.getElementById('authUser').value.trim(); var p=document.getElementById('authPass').value.trim();
   if(!u||!p){ document.getElementById('authMsg').innerHTML="Write username + password first!"; return; }
   var users=getUsers(); if(users[u]){ document.getElementById('authMsg').innerHTML="This username already exists! Try Login."; return; }
-  users[u]=p; saveUsers(users); setSession(u); updateAuthUI(); document.getElementById('authMsg').innerHTML="Acc created! Welcome "+u+" - You are logged in!";
+  users[u]=p; saveUsers(users); setSession(u); updateAuthUI(); document.getElementById('authMsg').innerHTML="Acc created! Welcome "+u;
 }
 function doLogin(){
   var u=document.getElementById('authUser').value.trim(); var p=document.getElementById('authPass').value.trim();
@@ -262,8 +250,8 @@ function updateAuthUI(){
     document.getElementById('loginForm').style.display='none';
     document.getElementById('loggedInBox').style.display='block';
     document.getElementById('myName').innerHTML="@"+s;
-    document.getElementById('myBioShow').innerHTML=bios[s]||"No bio yet - Add bio in My Profile";
-    document.getElementById('myStats').innerHTML=mine.length+" Posts | FF Marketplace";
+    document.getElementById('myBioShow').innerHTML=bios[s]||"No bio yet";
+    document.getElementById('myStats').innerHTML=mine.length+" Items | FF Marketplace";
     var av=document.getElementById('myAvatar'); if(pics[s]) av.innerHTML='<img src="'+pics[s]+'">'; else av.innerHTML=s.charAt(0).toUpperCase();
     document.getElementById('postLoginMsg').style.display='none';
   } else {
@@ -311,14 +299,15 @@ function saveListings(l){ localStorage.setItem('ff_listings', JSON.stringify(l))
 function postListing(){
   var s=getSession(); if(!s){ alert("Login first!"); return; }
   var desc=document.getElementById('sellDesc').value.trim();
-  var title=document.getElementById('sellTitle').value.trim()||"New Post";
-  var price=document.getElementById('sellPrice').value.trim();
+  var title=document.getElementById('sellTitle').value.trim()||"New Item";
+  var price=document.getElementById('sellPrice').value.trim()||"DM for price";
   var sense=document.getElementById('sellSense').value.trim();
+  var cat=document.getElementById('sellCat').value;
   if(!tempMedia && !desc){ alert("Upload a pic/video OR write something!"); return; }
   var list=getListings();
-  list.unshift({id:Date.now(), seller:s, title:title, price:price, sense:sense, desc:desc, media:tempMedia, mediaType:tempMediaType, time:new Date().toLocaleString()});
+  list.unshift({id:Date.now(), seller:s, title:title, price:price, sense:sense, desc:desc, cat:cat, media:tempMedia, mediaType:tempMediaType, time:new Date().toLocaleString()});
   saveListings(list);
-  document.getElementById('postMsg').innerHTML="Posted! Everyone can see it now!";
+  document.getElementById('postMsg').innerHTML="Posted! Everyone can see it in Shop!";
   document.getElementById('sellTitle').value=""; document.getElementById('sellPrice').value=""; document.getElementById('sellSense').value=""; document.getElementById('sellDesc').value=""; document.getElementById('sellFile').value=""; document.getElementById('filePreview').innerHTML=""; tempMedia=""; tempMediaType="";
   updateAuthUI(); renderListings(); showStoreTab('feed');
 }
@@ -328,76 +317,61 @@ function deleteListing(id){
   if(!confirm("Delete this post?")) return;
   saveListings(list.filter(function(x){ return x.id!=id; })); updateAuthUI(); renderListings(); renderProfile();
 }
-function buyListing(seller, title){
-  alert("To buy: "+title+"\nSeller: @"+seller+"\n\nDM seller or contact @hacksproxy!");
+function viewItem(id){
+  var list=getListings(); var it=list.find(function(x){ return x.id==id; }); if(!it) return;
+  alert(it.title+"\n\nSeller: @"+it.seller+"\nCategory: "+(it.cat||'')+"\nPrice: "+it.price+"\n\n"+(it.desc||'')+(it.sense ? "\n\nSense: "+it.sense : "")+"\n\nTo buy, DM seller or contact @hacksproxy");
 }
 function renderListings(){
   var list=getListings(); var s=getSession();
+  var q=(document.getElementById('searchInput') ? document.getElementById('searchInput').value.toLowerCase() : '');
+  if(currentCat!='All') list=list.filter(function(x){ return x.cat==currentCat; });
+  if(q) list=list.filter(function(x){ return (x.title+' '+x.desc+' '+x.seller).toLowerCase().indexOf(q)>=0; });
   var area=document.getElementById('listingsArea');
+  document.getElementById('emptyShop').style.display = list.length==0 ? 'block' : 'none';
   var html="";
   for(var i=0;i<list.length;i++){
     var it=list[i];
     var mediaHtml="";
-    if(it.media){ if(it.mediaType=='video') mediaHtml='<video controls src="'+it.media+'"></video>'; else mediaHtml='<img src="'+it.media+'">'; }
-    var priceHtml = it.price ? '<br><span class="priceTag">'+it.price+'</span>' : '';
-    var senseHtml = it.sense ? '<br><b>Sense:</b> '+it.sense : '';
-    var delBtn = (it.seller==s) ? '<button class="logoutBtn" onclick="deleteListing('+it.id+')">DELETE MY POST</button>' : '';
-    var copyBtn = it.sense ? '<button class="copyBtn" onclick="copyText(\''+(it.sense||'').replace(/'/g,'')+'\')">COPY SENSE</button>' : '';
-    html+='<div class="listing"><span class="sellerTag">@'+it.seller+'</span> <span style="font-size:11px; color:#aaa;">'+(it.time||'')+'</span><h3 style="margin:8px 0;">'+it.title+'</h3>'+mediaHtml+'<p style="font-size:14px; line-height:1.7; margin:10px 0; white-space:pre-wrap;">'+(it.desc||'')+senseHtml+'</p>'+priceHtml+'<br><button onclick="buyListing(\''+it.seller+'\', \''+it.title.replace(/'/g,'')+'\')">BUY / CONTACT SELLER</button>'+copyBtn+delBtn+'</div>';
+    if(it.media){ if(it.mediaType=='video') mediaHtml='<video src="'+it.media+'"></video>'; else mediaHtml='<img src="'+it.media+'">'; }
+    else mediaHtml='<div style="height:130px; background:#333; display:flex; align-items:center; justify-content:center; font-size:30px;">📦</div>';
+    html+='<div class="shopCard" onclick="viewItem('+it.id+')">'+mediaHtml+'<div class="info"><h3>'+it.title+'</h3><div class="shopPrice">'+it.price+'</div><div class="shopSeller">@'+it.seller+' • '+(it.cat||'')+'</div><button onclick="event.stopPropagation(); viewItem('+it.id+')">VIEW / BUY</button></div></div>';
   }
   area.innerHTML=html;
 }
 function renderProfile(){
   var s=getSession(); if(!s){
     document.getElementById('profileName').innerHTML="Login first!";
-    document.getElementById('profileBio').innerHTML="Make acc to see your profile like IG";
+    document.getElementById('profileBio').innerHTML="Make acc to see your profile";
     document.getElementById('profileStats').innerHTML="";
-    document.getElementById('myGrid').innerHTML="";
     document.getElementById('myPostsList').innerHTML="";
     document.getElementById('profileAvatar').innerHTML="?";
     return;
   }
   var bios=getBios(); var pics=getPics(); var list=getListings().filter(function(x){ return x.seller==s; });
   document.getElementById('profileName').innerHTML="@"+s;
-  document.getElementById('profileBio').innerHTML=bios[s]||"No bio yet - Write your bio below";
-  document.getElementById('profileStats').innerHTML=list.length+" Posts | FF Marketplace";
+  document.getElementById('profileBio').innerHTML=bios[s]||"No bio yet";
+  document.getElementById('profileStats').innerHTML=list.length+" Items | FF Marketplace";
   var av=document.getElementById('profileAvatar'); if(pics[s]) av.innerHTML='<img src="'+pics[s]+'">'; else av.innerHTML=s.charAt(0).toUpperCase();
   document.getElementById('editBio').value=bios[s]||"";
-  var gridHtml="";
-  for(var i=0;i<list.length;i++){
-    var it=list[i];
-    if(it.media){ if(it.mediaType=='video') gridHtml+='<div class="gridItem"><video src="'+it.media+'"></video><span>VIDEO</span></div>'; else gridHtml+='<div class="gridItem"><img src="'+it.media+'"><span>'+(it.price||'POST')+'</span></div>'; }
-    else gridHtml+='<div class="gridItem" style="display:flex; align-items:center; justify-content:center; padding:5px; font-size:11px; text-align:center;">'+(it.title||'POST')+'</div>';
-  }
-  document.getElementById('myGrid').innerHTML=gridHtml;
   var listHtml="";
   for(var j=0;j<list.length;j++){
     var it2=list[j];
-    listHtml+='<div class="listing"><b>'+it2.title+'</b><br><span style="font-size:12px; color:#aaa;">'+(it2.time||'')+'</span><p style="font-size:13px;">'+(it2.desc||'')+'</p><button class="logoutBtn" onclick="deleteListing('+it2.id+')">DELETE THIS POST</button></div>';
+    var thumb = it2.media ? (it2.mediaType=='video' ? '<video src="'+it2.media+'"></video>' : '<img src="'+it2.media+'">') : '<div style="width:60px; height:60px; background:#333; border-radius:10px; display:flex; align-items:center; justify-content:center;">📦</div>';
+    listHtml+='<div class="myItem">'+thumb+'<div style="flex:1; min-width:0;"><b style="font-size:14px;">'+it2.title+'</b><br><span style="font-size:12px; color:#00ff00;">'+it2.price+'</span><br><span style="font-size:12px; color:#aaa;">'+(it2.cat||'')+'</span></div><button class="logoutBtn" onclick="deleteListing('+it2.id+')">DELETE</button></div>';
   }
+  if(list.length==0) listHtml='<p style="color:#aaa; font-size:13px;">No items yet. Press + SELL to post.</p>';
   document.getElementById('myPostsList').innerHTML=listHtml;
 }
 var lastSense="", lastOneTap="", lastHUD="";
 var step="start"; var userDevice="", userRam="", userStyle=""; var currentLang="en";
-var T = {
-en:{title:"CUSTOM SENSE",subtitle:"FF Only! Sense + Visual HUD + Every Language!",langTitle:"Choose Language",genTitle:"1. Custom Sense Generator",genBtn:"GENERATE MY CUSTOM SENSE",readyTitle:"YOUR CUSTOM SENSE IS READY!",copySense:"COPY MY SENSE",onetapTitle:"2. One-Tap Sense",onetapBtn:"GET MY ONE-TAP SENSE",onetapReady:"YOUR ONE-TAP SENSE!",copyOnetap:"COPY ONE-TAP SENSE",hudTitle:"3. Custom HUD - SEE Where Buttons Go!",hudBtn:"SHOW MY CONTROL PICTURE",hudReady:"YOUR CONTROL PICTURE!",copyHud:"COPY MY HUD",helpTitle:"4. Sense Help - Ask Anything",helpDesc:"Ask about: sense, one-tap, HUD, fingers, lag, rank, and more!",q1:"Sense fast?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"SEND",stillNeed:"Still need me?",presetTitle:"5. Presets",gunTitle:"6. Best Guns",charTitle:"7. Best Characters",gfxTitle:"8. Graphics",bundleTitle:"9. Bundles / Emotes",topupTitle:"10. Top-Up Prices",roomTitle:"11. Custom Room",recordTitle:"12. Record for Short Videos"},
-ur:{title:"CUSTOM SENSE",subtitle:"FF Sirf! Sense + Visual HUD + Har Zuban!",langTitle:"Zuban Chuno",genTitle:"1. Custom Sense Banao",genBtn:"MERA CUSTOM SENSE BANAO",readyTitle:"TUMHARA CUSTOM SENSE TAYYAR HAI!",copySense:"MERA SENSE COPY KARO",onetapTitle:"2. One-Tap Sense",onetapBtn:"MERA ONE-TAP SENSE LO",onetapReady:"TUMHARA ONE-TAP SENSE!",copyOnetap:"ONE-TAP COPY KARO",hudTitle:"3. Custom HUD - Dekho Button Kahan Lagayen!",hudBtn:"MERI CONTROL PICTURE DIKHAO",hudReady:"TUMHARI CONTROL PICTURE!",copyHud:"MERA HUD COPY KARO",helpTitle:"4. Sense Help - Kuch Bhi Poocho",helpDesc:"Poocho: sense, one-tap, HUD, fingers, lag, rank, aur bhi!",q1:"Sense tez hai?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"BHEJO",stillNeed:"Abhi bhi chahiye?",presetTitle:"5. Presets",gunTitle:"6. Best Guns",charTitle:"7. Best Characters",gfxTitle:"8. Graphics",bundleTitle:"9. Bundles / Emotes",topupTitle:"10. Top-Up Prices",roomTitle:"11. Custom Room",recordTitle:"12. Short Videos Ke Liye Record"},
-"ur-pk":{title:"CUSTOM SENSE",subtitle:"FF Sirf! Sense + Visual HUD + Har Zuban!",langTitle:"Zuban Chuno",genTitle:"1. Custom Sense Banao",genBtn:"MERA CUSTOM SENSE BANAO",readyTitle:"TUMHARA CUSTOM SENSE TAYYAR HAI!",copySense:"MERA SENSE COPY KARO",onetapTitle:"2. One-Tap Sense",onetapBtn:"MERA ONE-TAP SENSE LO",onetapReady:"TUMHARA ONE-TAP SENSE!",copyOnetap:"ONE-TAP COPY KARO",hudTitle:"3. Custom HUD - Dekho Button Kahan Lagayen!",hudBtn:"MERI CONTROL PICTURE DIKHAO",hudReady:"TUMHARI CONTROL PICTURE!",copyHud:"MERA HUD COPY KARO",helpTitle:"4. Sense Help - Kuch Bhi Poocho",helpDesc:"Poocho: sense, one-tap, HUD, fingers, lag, rank, aur bhi!",q1:"Sense tez hai?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"BHEJO",stillNeed:"Abhi bhi chahiye?",presetTitle:"5. Presets",gunTitle:"6. Best Guns",charTitle:"7. Best Characters",gfxTitle:"8. Graphics",bundleTitle:"9. Bundles / Emotes",topupTitle:"10. Top-Up Prices",roomTitle:"11. Custom Room",recordTitle:"12. Short Videos Ke Liye Record"},
-hi:{title:"CUSTOM SENSE",subtitle:"FF Only! Sense + Visual HUD + Har Bhasha!",langTitle:"Bhasha Chuno",genTitle:"1. Custom Sense Banao",genBtn:"MERA CUSTOM SENSE BANAO",readyTitle:"TUMHARA CUSTOM SENSE READY HAI!",copySense:"MERA SENSE COPY KARO",onetapTitle:"2. One-Tap Sense",onetapBtn:"MERA ONE-TAP SENSE LO",onetapReady:"TUMHARA ONE-TAP SENSE!",copyOnetap:"ONE-TAP COPY KARO",hudTitle:"3. Custom HUD - Dekho Button Kahan Lagaye!",hudBtn:"MERI CONTROL PICTURE DIKHAO",hudReady:"TUMHARI CONTROL PICTURE!",copyHud:"MERA HUD COPY KARO",helpTitle:"4. Sense Help - Kuch Bhi Poocho",helpDesc:"Poocho: sense, one-tap, HUD, fingers, lag, rank, aur bhi!",q1:"Sense tez hai?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"BHEJO",stillNeed:"Abhi bhi chahiye?",presetTitle:"5. Presets",gunTitle:"6. Best Guns",charTitle:"7. Best Characters",gfxTitle:"8. Graphics",bundleTitle:"9. Bundles / Emotes",topupTitle:"10. Top-Up Prices",roomTitle:"11. Custom Room",recordTitle:"12. Short Videos Ke Liye Record"},
-"hi-roman":{title:"CUSTOM SENSE",subtitle:"FF Only! Sense + Visual HUD + Har Bhasha!",langTitle:"Bhasha Chuno",genTitle:"1. Custom Sense Banao",genBtn:"MERA CUSTOM SENSE BANAO",readyTitle:"TUMHARA CUSTOM SENSE READY HAI!",copySense:"MERA SENSE COPY KARO",onetapTitle:"2. One-Tap Sense",onetapBtn:"MERA ONE-TAP SENSE LO",onetapReady:"TUMHARA ONE-TAP SENSE!",copyOnetap:"ONE-TAP COPY KARO",hudTitle:"3. Custom HUD - Dekho Button Kahan Lagaye!",hudBtn:"MERI CONTROL PICTURE DIKHAO",hudReady:"TUMHARI CONTROL PICTURE!",copyHud:"MERA HUD COPY KARO",helpTitle:"4. Sense Help - Kuch Bhi Poocho",helpDesc:"Poocho: sense, one-tap, HUD, fingers, lag, rank, aur bhi!",q1:"Sense tez hai?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"BHEJO",stillNeed:"Abhi bhi chahiye?",presetTitle:"5. Presets",gunTitle:"6. Best Guns",charTitle:"7. Best Characters",gfxTitle:"8. Graphics",bundleTitle:"9. Bundles / Emotes",topupTitle:"10. Top-Up Prices",roomTitle:"11. Custom Room",recordTitle:"12. Short Videos Ke Liye Record"}
-};
-function getT(k){ var d=T[currentLang]||T.en; return d[k]||T.en[k]||k; }
 function changeLang(){
   currentLang=document.getElementById('lang').value;
-  var els=document.querySelectorAll('[data-t]');
-  for(var i=0;i<els.length;i++){ var k=els[i].getAttribute('data-t'); els[i].innerHTML=getT(k); }
-  document.getElementById('langMsg').innerHTML="Language: "+currentLang+" - FULL PAGE CHANGED!";
-  var w=document.getElementById('welcomeMsg'); if(w) w.innerHTML="<b>Helper:</b> "+getH('hello');
+  document.getElementById('langMsg').innerHTML="Language: "+currentLang;
   try{ localStorage.setItem('ff_lang', currentLang); }catch(e){}
 }
 var HELPER = {
-en:{fast:"Too FAST: Lower General by 10, Red Dot by 10. Did it work? YES or NO?",slow:"Too SLOW: Raise General by 10, Red Dot by 10. Did it work? YES or NO?",shake:"Shaking: Lower General by 15. Did it work? YES or NO?",lag:"Lag: Close apps, Clear cache, Graphics = Smooth, Restart phone.",head:"Headshot: Raise Red Dot by 5, drag UP slightly. Practice 100 drags.",onetap:"One-Tap: Use M1887. Sense: General 195-200, Red Dot 193-198. Aim at chest, drag UP fast in one flick.",hud:"Fingers / HUD: 2 = Beginner, 3 = Best for most, 4 = Claw Pro, 5 = Tournament. Use HUD Generator above - it SHOWS you a picture!",hello:"Hey! Ask me ANYTHING - sense, one-tap, HUD, fingers, lag, rank!",thanks:"You are welcome! Good luck!",ok:"Okay cool! Is your sense working now? Type YES or tell me what is still wrong.",works:"Lets gooo! Your sense is working!",neww:"Okay, I will make you a NEW sense. First: What is your DEVICE NAME?",askram:"How much RAM? Type: 2GB / 3GB / 4GB / 5GB / 6GB / 8GB",askstyle:"Play style? Type: Rush / Clash Squad / Sniper / Balanced",fallback:"Good question! Try: sense, one-tap, HUD, fingers, lag!"},
-ur:{fast:"Bohat TEZ hai! General 10 kam karo, Red Dot 10 kam karo. Kaam kiya? YES ya NO?",slow:"Bohat SLOW hai! General 10 barhao, Red Dot 10 barhao. Kaam kiya? YES ya NO?",shake:"Hil raha hai! General 15 kam karo. Kaam kiya? YES ya NO?",lag:"Lag: Apps band karo, Cache clear karo, Graphics = Smooth, Phone restart karo.",head:"Headshot: Red Dot 5 barhao, thora UP drag karo. 100 dafa practice karo.",onetap:"One-Tap: M1887 use karo. Sense: General 195-200, Red Dot 193-198. Chest pe aim karo, ek jhatke me UP drag karo.",hud:"Fingers / HUD: 2 = Beginner, 3 = Sab se best, 4 = Claw Pro, 5 = Tournament. Upar HUD Generator use karo - picture dikhayega!",hello:"Hey! Kuch bhi poocho - sense, one-tap, HUD, fingers, lag, rank!",thanks:"Welcome! Good luck!",ok:"Okay cool! Ab sense kaam kar raha hai? YES likho ya batao kya masla hai.",works:"Chal gaya! Tumhara sense kaam kar raha hai!",neww:"Okay, me naya sense banaunga. Pehle: Tumhara DEVICE NAME kya hai?",askram:"Kitni RAM hai? Likho: 2GB / 3GB / 4GB / 5GB / 6GB / 8GB",askstyle:"Style kya hai? Likho: Rush / Clash Squad / Sniper / Balanced",fallback:"Acha sawal! Try karo: sense, one-tap, HUD, fingers, lag!"}
+en:{fast:"Too FAST: Lower General by 10, Red Dot by 10. Did it work? YES or NO?",slow:"Too SLOW: Raise General by 10, Red Dot by 10. Did it work? YES or NO?",shake:"Shaking: Lower General by 15. Did it work? YES or NO?",lag:"Lag: Close apps, Clear cache, Graphics = Smooth, Restart phone.",head:"Headshot: Raise Red Dot by 5, drag UP slightly. Practice 100 drags.",onetap:"One-Tap: Use M1887. Sense: General 195-200, Red Dot 193-198. Aim at chest, drag UP fast in one flick.",hud:"Fingers / HUD: 2 = Beginner, 3 = Best for most, 4 = Claw Pro, 5 = Tournament. Use HUD Generator above!",hello:"Hey! Ask me ANYTHING - sense, one-tap, HUD, fingers, lag!",thanks:"You are welcome! Good luck!",ok:"Okay cool! Is your sense working now? Type YES or tell me what is still wrong.",works:"Lets gooo! Your sense is working!",neww:"Okay, I will make you a NEW sense. First: What is your DEVICE NAME?",askram:"How much RAM? Type: 2GB / 3GB / 4GB / 5GB / 6GB / 8GB",askstyle:"Play style? Type: Rush / Clash Squad / Sniper / Balanced",fallback:"Good question! Try: sense, one-tap, HUD, fingers, lag!"},
+ur:{fast:"Bohat TEZ hai! General 10 kam karo, Red Dot 10 kam karo. Kaam kiya? YES ya NO?",slow:"Bohat SLOW hai! General 10 barhao, Red Dot 10 barhao. Kaam kiya? YES ya NO?",shake:"Hil raha hai! General 15 kam karo. Kaam kiya? YES ya NO?",lag:"Lag: Apps band karo, Cache clear karo, Graphics = Smooth, Phone restart karo.",head:"Headshot: Red Dot 5 barhao, thora UP drag karo. 100 dafa practice karo.",onetap:"One-Tap: M1887 use karo. Sense: General 195-200, Red Dot 193-198. Chest pe aim karo, ek jhatke me UP drag karo.",hud:"Fingers / HUD: 2 = Beginner, 3 = Sab se best, 4 = Claw Pro, 5 = Tournament.",hello:"Hey! Kuch bhi poocho - sense, one-tap, HUD, fingers, lag!",thanks:"Welcome! Good luck!",ok:"Okay cool! Ab sense kaam kar raha hai? YES likho ya batao kya masla hai.",works:"Chal gaya! Tumhara sense kaam kar raha hai!",neww:"Okay, me naya sense banaunga. Pehle: Tumhara DEVICE NAME kya hai?",askram:"Kitni RAM hai? Likho: 2GB / 3GB / 4GB / 5GB / 6GB / 8GB",askstyle:"Style kya hai? Likho: Rush / Clash Squad / Sniper / Balanced",fallback:"Acha sawal! Try karo: sense, one-tap, HUD, fingers, lag!"}
 };
 function getH(key){ var lang=currentLang; if(!HELPER[lang]) lang="en"; if(!HELPER[lang][key]) lang="en"; return HELPER[lang][key]; }
 function copyText(txt){ if(navigator.clipboard){ navigator.clipboard.writeText(txt); alert("Copied!\n\n"+txt); } else { prompt("Copy:", txt); } }
