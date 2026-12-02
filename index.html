@@ -38,8 +38,15 @@ ul { line-height:1.9; font-size:14px; }
 .listing img, .listing video { width:100%; border-radius:10px; margin-top:8px; }
 .priceTag { background:#00ff00; color:black; padding:4px 10px; border-radius:20px; font-weight:bold; font-size:13px; display:inline-block; }
 .sellerTag { background:#ffcc00; color:black; padding:3px 8px; border-radius:10px; font-size:12px; font-weight:bold; }
-.tabBtn { background:#333; color:white; border:1px solid #555; width:49%; display:inline-block; }
+.tabBtn { background:#333; color:white; border:1px solid #555; width:32%; display:inline-block; font-size:13px; padding:10px 5px; }
 .tabBtn.active { background:orange; color:black; }
+.profileHead { display:flex; align-items:center; gap:12px; text-align:left; }
+.avatar { width:70px; height:70px; border-radius:50%; background:orange; color:black; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:bold; flex-shrink:0; border:3px solid #ffcc00; overflow:hidden; }
+.avatar img { width:100%; height:100%; object-fit:cover; }
+.grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; margin-top:10px; }
+.gridItem { aspect-ratio:1; background:#333; border-radius:8px; overflow:hidden; position:relative; }
+.gridItem img, .gridItem video { width:100%; height:100%; object-fit:cover; }
+.gridItem span { position:absolute; bottom:3px; left:3px; font-size:10px; background:rgba(0,0,0,0.7); padding:2px 6px; border-radius:10px; }
 </style>
 </head>
 <body>
@@ -51,7 +58,7 @@ ul { line-height:1.9; font-size:14px; }
 <button id="btnStore" onclick="showPage('store')">STORE / SELL</button>
 </div>
 
-<!-- HOME -->
+<!-- HOME - EVERYTHING SAME -->
 <div id="page-home">
 <div class="langBar">
 <h2 style="color:#ffcc00; margin:0;" data-t="langTitle">Choose Language</h2>
@@ -109,7 +116,7 @@ ul { line-height:1.9; font-size:14px; }
 <input id="helpInput" placeholder="Ask ANYTHING in ANY language..."><br>
 <button onclick="askAI()" data-t="sendBtn">SEND</button>
 <p style="text-align:center; margin-top:15px;" data-t="stillNeed">Still need me?</p>
-<button class="instaBtn" onclick="reportInsta()">REPORT ON 【entity-IG¦canonical_name=IG】 @hacksproxy</button>
+<button class="instaBtn" onclick="reportInsta()">REPORT ON IG @hacksproxy</button>
 </div>
 
 <h2 class="sectionTitle" data-t="presetTitle">5. Presets</h2>
@@ -119,7 +126,7 @@ ul { line-height:1.9; font-size:14px; }
 <h2 class="sectionTitle" data-t="gunTitle">6. Best Guns</h2>
 <div class="card"><ul><li>Close: M1887 + MP40</li><li>Mid: AK47 + M4A1</li><li>Long: AWM + M82B</li></ul></div>
 <h2 class="sectionTitle" data-t="charTitle">7. Best Characters</h2>
-<div class="card"><ul><li>【entity-Alok¦canonical_name=Alok】, Chrono, K, 【entity-Wukong¦canonical_name=Wukong】 - Combo: 【entity-Alok¦canonical_name=Alok】 + Kelly + Hayato + Moco</li></ul></div>
+<div class="card"><ul><li> 【entity-Alok¦canonical_name=Alok】, Chrono, K, 【entity-Wukong¦canonical_name=Wukong】 - Combo: 【entity-Alok¦canonical_name=Alok】 + Kelly + Hayato + Moco</li></ul></div>
 <h2 class="sectionTitle" data-t="gfxTitle">8. Graphics</h2>
 <div class="card"><ul><li>Low: Smooth, FPS High, Shadow OFF</li><li>High: Ultra HD, FPS Ultra</li></ul></div>
 <h2 class="sectionTitle" data-t="bundleTitle">9. Bundles / Emotes</h2>
@@ -132,13 +139,14 @@ ul { line-height:1.9; font-size:14px; }
 <div class="card"><ul><li>Swipe down - Screen Record, 720p, 30 FPS, Use editor app to trim and add slow-mo</li></ul></div>
 <h2 class="sectionTitle">FAQ</h2>
 <div class="card"><ul><li><b>How many settings?</b> Only 5: General, Red Dot, 2x, 4x, Sniper. No Gyro, No Free Look in FF.</li><li><b>How to copy?</b> Press COPY button.</li><li><b>Is it free?</b> Yes, all FREE.</li></ul></div>
-<div class="card" style="text-align:center;"><button class="instaBtn" onclick="reportInsta()">IG @hacksproxy</button></div>
+<div class="card" style="text-align:center;"><button class="instaBtn" onclick="reportInsta()"> IG @hacksproxy</button></div>
 </div>
 
-<!-- STORE -->
+<!-- STORE - NEW LIKE IG MARKETPLACE -->
 <div id="page-store" style="display:none;">
-<h2 style="color:#ffcc00;">STORE - BUY & SELL SENSE</h2>
-<p style="color:#aaa; font-size:13px;">Make your acc, login anytime, post your sense with picture / video and sell it!</p>
+<h2 style="color:#ffcc00;">STORE - FF MARKETPLACE</h2>
+<p style="color:#aaa; font-size:13px;">Post anything - Sense, Gameplay, Bundles, Accounts, Anything about FF!</p>
+
 <div id="authBox" class="card">
 <h2>My Account - Login / Sign Up</h2>
 <div id="loginForm">
@@ -149,34 +157,64 @@ ul { line-height:1.9; font-size:14px; }
 <p id="authMsg" style="font-size:13px; color:#ffcc00;"></p>
 </div>
 <div id="loggedInBox" style="display:none;">
-<p>Logged in as: <b id="myName" style="color:#00ff00;"></b></p>
-<p id="myStats" style="font-size:13px; color:#aaa;"></p>
+<div class="profileHead">
+<div class="avatar" id="myAvatar">?</div>
+<div><b id="myName" style="color:white; font-size:18px;"></b><br><span id="myBioShow" style="font-size:13px; color:#aaa;">No bio yet</span><br><span id="myStats" style="font-size:13px; color:#ffcc00;"></span></div>
+</div>
+<button onclick="showStoreTab('profile')">VIEW MY PROFILE LIKE IG</button>
 <button class="logoutBtn" onclick="doLogout()">LOG OUT</button>
 </div>
 </div>
-<div id="sellBox" class="card" style="display:none; border-color:#00ff00;">
-<h2>SELL YOUR SENSE - Post Picture / Video</h2>
-<input id="sellTitle" placeholder="Title - e.g. My Sense for 4GB"><br>
-<input id="sellPrice" placeholder="Price - e.g. 200 Rs / 500 Rs / Free"><br>
-<textarea id="sellSense" rows="3" placeholder="Your Sense - e.g. General: 190, Red Dot: 185, 2x: 180, 4x: 175, Sniper: 160"></textarea><br>
-<textarea id="sellDesc" rows="2" placeholder="Description - e.g. Best for Rush, A16, tested in Clash Squad"></textarea><br>
-<p style="font-size:13px; color:#aaa;">Add Picture or Video of your gameplay / sense:</p>
+
+<div style="margin:10px 0;">
+<button class="tabBtn active" id="storeTab-feed" onclick="showStoreTab('feed')">FEED</button>
+<button class="tabBtn" id="storeTab-post" onclick="showStoreTab('post')">+ POST</button>
+<button class="tabBtn" id="storeTab-profile" onclick="showStoreTab('profile')">MY PROFILE</button>
+</div>
+
+<div id="store-feed">
+<h2 style="color:orange; margin-top:10px;">ALL POSTS - FF MARKETPLACE</h2>
+<div id="listingsArea"></div>
+</div>
+
+<div id="store-post" style="display:none;">
+<div class="card" style="border-color:#00ff00;">
+<h2>POST ANYTHING YOU WANT</h2>
+<p style="font-size:13px; color:#aaa;">1. Upload Pic / Video first<br>2. Then write anything below it - Caption, Price, Sense, anything!</p>
+<p style="font-size:13px; color:#ffcc00;">Upload Picture or Video:</p>
 <input id="sellFile" type="file" accept="image/*,video/*" onchange="previewFile()"><br>
 <div id="filePreview"></div>
-<button onclick="postListing()" style="background:#00ff00;">POST MY SENSE FOR SALE</button>
+<textarea id="sellDesc" rows="4" placeholder="Write anything here... e.g. My new sense is crazy! General 190... Or Selling my bundle account... Or Check my gameplay! Write whatever you want down here with the pic."></textarea><br>
+<input id="sellTitle" placeholder="Title - Optional - e.g. My Sense, My Gameplay, My Bundle"><br>
+<input id="sellPrice" placeholder="Price - Optional - e.g. 200 Rs / 500 Rs / Free / DM for price"><br>
+<textarea id="sellSense" rows="2" placeholder="Sense - Optional - Only if you want to sell sense"></textarea><br>
+<button onclick="postListing()" style="background:#00ff00;">POST IT</button>
 <p id="postMsg" style="font-size:13px; color:#00ff00;"></p>
+<p id="postLoginMsg" style="font-size:13px; color:#ffcc00; display:none;">Login first to post!</p>
 </div>
-<div id="notLoggedMsg" class="card" style="text-align:center;">
-<p>Login first to sell your sense!</p>
-<p style="font-size:13px; color:#aaa;">Make acc above, then you can post picture / video + price.</p>
 </div>
-<h2 style="color:orange; margin-top:20px;">ALL SENSE FOR SALE</h2>
-<div style="margin:10px 0;">
-<button class="tabBtn active" id="tabAll" onclick="filterList('all')">ALL</button>
-<button class="tabBtn" id="tabMine" onclick="filterList('mine')">MY POSTS</button>
+
+<div id="store-profile" style="display:none;">
+<div class="card">
+<div class="profileHead">
+<div class="avatar" id="profileAvatar">?</div>
+<div><b id="profileName" style="font-size:20px;"></b><br><span id="profileBio" style="font-size:13px; color:#aaa;"></span><br><span id="profileStats" style="font-size:13px; color:#ffcc00;"></span></div>
 </div>
-<div id="listingsArea"></div>
-<div id="noListings" class="card" style="text-align:center;"><p>No sense for sale yet. Be the first to post!</p></div>
+<p style="font-size:13px; color:#aaa; margin-top:12px;">Manage Your Acc:</p>
+<input id="editBio" placeholder="Write your Bio - e.g. FF Player | Sense Seller | DM for deals"><br>
+<button onclick="saveBio()">SAVE BIO</button>
+<input id="editPic" type="file" accept="image/*" onchange="saveProfilePic()"><br>
+<p style="font-size:12px; color:#aaa;">Choose Profile Pic</p>
+<input id="newPass" type="password" placeholder="New Password - to change password"><br>
+<button onclick="changePass()" style="background:#333; color:white;">CHANGE PASSWORD</button>
+<button class="logoutBtn" onclick="doLogout()">LOG OUT</button>
+<button onclick="deleteMyAcc()" style="background:#ff0000;">DELETE MY ACC</button>
+<h3 style="color:#ffcc00; margin-top:20px;">MY POSTS - My All Marketplace</h3>
+<div id="myGrid" class="grid"></div>
+<div id="myPostsList"></div>
+</div>
+</div>
+
 <button class="instaBtn" onclick="reportInsta()">IG @hacksproxy</button>
 </div>
 
@@ -186,12 +224,24 @@ function showPage(p){
   document.getElementById('page-store').style.display = p=='store' ? 'block' : 'none';
   document.getElementById('btnHome').className = p=='home' ? 'active' : '';
   document.getElementById('btnStore').className = p=='store' ? 'active' : '';
-  if(p=='store') renderListings();
+  if(p=='store'){ renderListings(); renderProfile(); }
+}
+function showStoreTab(t){
+  document.getElementById('store-feed').style.display = t=='feed' ? 'block' : 'none';
+  document.getElementById('store-post').style.display = t=='post' ? 'block' : 'none';
+  document.getElementById('store-profile').style.display = t=='profile' ? 'block' : 'none';
+  document.getElementById('storeTab-feed').className = 'tabBtn '+(t=='feed'?'active':'');
+  document.getElementById('storeTab-post').className = 'tabBtn '+(t=='post'?'active':'');
+  document.getElementById('storeTab-profile').className = 'tabBtn '+(t=='profile'?'active':'');
+  if(t=='profile') renderProfile();
+  if(t=='feed') renderListings();
 }
 function getUsers(){ try{ return JSON.parse(localStorage.getItem('ff_users')||'{}'); }catch(e){ return {}; } }
 function saveUsers(u){ localStorage.setItem('ff_users', JSON.stringify(u)); }
 function getSession(){ try{ return localStorage.getItem('ff_session')||''; }catch(e){ return ''; } }
 function setSession(u){ localStorage.setItem('ff_session', u); }
+function getBios(){ try{ return JSON.parse(localStorage.getItem('ff_bios')||'{}'); }catch(e){ return {}; } }
+function getPics(){ try{ return JSON.parse(localStorage.getItem('ff_pics')||'{}'); }catch(e){ return {}; } }
 function doSignup(){
   var u=document.getElementById('authUser').value.trim(); var p=document.getElementById('authPass').value.trim();
   if(!u||!p){ document.getElementById('authMsg').innerHTML="Write username + password first!"; return; }
@@ -207,19 +257,43 @@ function doLogout(){ localStorage.removeItem('ff_session'); updateAuthUI(); docu
 function updateAuthUI(){
   var s=getSession();
   var listings=getListings(); var mine=listings.filter(function(x){ return x.seller==s; });
+  var bios=getBios(); var pics=getPics();
   if(s){
     document.getElementById('loginForm').style.display='none';
     document.getElementById('loggedInBox').style.display='block';
-    document.getElementById('myName').innerHTML=s;
-    document.getElementById('myStats').innerHTML="Your posts: "+mine.length+" | Login anytime with your username + password";
-    document.getElementById('sellBox').style.display='block';
-    document.getElementById('notLoggedMsg').style.display='none';
+    document.getElementById('myName').innerHTML="@"+s;
+    document.getElementById('myBioShow').innerHTML=bios[s]||"No bio yet - Add bio in My Profile";
+    document.getElementById('myStats').innerHTML=mine.length+" Posts | FF Marketplace";
+    var av=document.getElementById('myAvatar'); if(pics[s]) av.innerHTML='<img src="'+pics[s]+'">'; else av.innerHTML=s.charAt(0).toUpperCase();
+    document.getElementById('postLoginMsg').style.display='none';
   } else {
     document.getElementById('loginForm').style.display='block';
     document.getElementById('loggedInBox').style.display='none';
-    document.getElementById('sellBox').style.display='none';
-    document.getElementById('notLoggedMsg').style.display='block';
+    document.getElementById('postLoginMsg').style.display='block';
   }
+  renderProfile();
+}
+function saveBio(){
+  var s=getSession(); if(!s){ alert("Login first!"); return; }
+  var bios=getBios(); bios[s]=document.getElementById('editBio').value.trim(); localStorage.setItem('ff_bios', JSON.stringify(bios)); alert("Bio saved!"); updateAuthUI(); renderProfile();
+}
+function saveProfilePic(){
+  var s=getSession(); if(!s){ alert("Login first!"); return; }
+  var f=document.getElementById('editPic').files[0]; if(!f) return;
+  var r=new FileReader(); r.onload=function(e){ var pics=getPics(); pics[s]=e.target.result; localStorage.setItem('ff_pics', JSON.stringify(pics)); updateAuthUI(); renderProfile(); alert("Profile pic saved!"); }; r.readAsDataURL(f);
+}
+function changePass(){
+  var s=getSession(); if(!s){ alert("Login first!"); return; }
+  var np=document.getElementById('newPass').value.trim(); if(!np){ alert("Write new password!"); return; }
+  var users=getUsers(); users[s]=np; saveUsers(users); alert("Password changed!"); document.getElementById('newPass').value="";
+}
+function deleteMyAcc(){
+  var s=getSession(); if(!s) return; if(!confirm("Delete your acc + all your posts?")) return;
+  var users=getUsers(); delete users[s]; saveUsers(users);
+  var bios=getBios(); delete bios[s]; localStorage.setItem('ff_bios', JSON.stringify(bios));
+  var pics=getPics(); delete pics[s]; localStorage.setItem('ff_pics', JSON.stringify(pics));
+  saveListings(getListings().filter(function(x){ return x.seller!=s; }));
+  localStorage.removeItem('ff_session'); updateAuthUI(); renderListings(); alert("Acc deleted!");
 }
 var tempMedia="", tempMediaType="";
 function previewFile(){
@@ -234,50 +308,74 @@ function previewFile(){
 }
 function getListings(){ try{ return JSON.parse(localStorage.getItem('ff_listings')||'[]'); }catch(e){ return []; } }
 function saveListings(l){ localStorage.setItem('ff_listings', JSON.stringify(l)); }
-var currentFilter='all';
-function filterList(f){
-  currentFilter=f;
-  document.getElementById('tabAll').className='tabBtn '+(f=='all'?'active':'');
-  document.getElementById('tabMine').className='tabBtn '+(f=='mine'?'active':'');
-  renderListings();
-}
 function postListing(){
   var s=getSession(); if(!s){ alert("Login first!"); return; }
-  var title=document.getElementById('sellTitle').value.trim();
-  var price=document.getElementById('sellPrice').value.trim()||"Free";
-  var sense=document.getElementById('sellSense').value.trim();
   var desc=document.getElementById('sellDesc').value.trim();
-  if(!title){ alert("Write Title first!"); return; }
+  var title=document.getElementById('sellTitle').value.trim()||"New Post";
+  var price=document.getElementById('sellPrice').value.trim();
+  var sense=document.getElementById('sellSense').value.trim();
+  if(!tempMedia && !desc){ alert("Upload a pic/video OR write something!"); return; }
   var list=getListings();
   list.unshift({id:Date.now(), seller:s, title:title, price:price, sense:sense, desc:desc, media:tempMedia, mediaType:tempMediaType, time:new Date().toLocaleString()});
   saveListings(list);
-  document.getElementById('postMsg').innerHTML="Posted! Your sense is now for sale!";
+  document.getElementById('postMsg').innerHTML="Posted! Everyone can see it now!";
   document.getElementById('sellTitle').value=""; document.getElementById('sellPrice').value=""; document.getElementById('sellSense').value=""; document.getElementById('sellDesc').value=""; document.getElementById('sellFile').value=""; document.getElementById('filePreview').innerHTML=""; tempMedia=""; tempMediaType="";
-  updateAuthUI(); renderListings();
+  updateAuthUI(); renderListings(); showStoreTab('feed');
 }
 function deleteListing(id){
   var s=getSession(); var list=getListings(); var item=list.find(function(x){ return x.id==id; });
   if(!item || item.seller!=s){ alert("Only seller can delete!"); return; }
   if(!confirm("Delete this post?")) return;
-  saveListings(list.filter(function(x){ return x.id!=id; })); updateAuthUI(); renderListings();
+  saveListings(list.filter(function(x){ return x.id!=id; })); updateAuthUI(); renderListings(); renderProfile();
 }
 function buyListing(seller, title){
-  alert("To buy: "+title+"\nSeller: "+seller+"\n\nDM seller on IG or contact @hacksproxy to buy!");
+  alert("To buy: "+title+"\nSeller: @"+seller+"\n\nDM seller or contact @hacksproxy!");
 }
 function renderListings(){
   var list=getListings(); var s=getSession();
-  if(currentFilter=='mine') list=list.filter(function(x){ return x.seller==s; });
   var area=document.getElementById('listingsArea');
-  document.getElementById('noListings').style.display = list.length==0 ? 'block' : 'none';
   var html="";
   for(var i=0;i<list.length;i++){
     var it=list[i];
     var mediaHtml="";
     if(it.media){ if(it.mediaType=='video') mediaHtml='<video controls src="'+it.media+'"></video>'; else mediaHtml='<img src="'+it.media+'">'; }
+    var priceHtml = it.price ? '<br><span class="priceTag">'+it.price+'</span>' : '';
+    var senseHtml = it.sense ? '<br><b>Sense:</b> '+it.sense : '';
     var delBtn = (it.seller==s) ? '<button class="logoutBtn" onclick="deleteListing('+it.id+')">DELETE MY POST</button>' : '';
-    html+='<div class="listing"><span class="sellerTag">@'+it.seller+'</span> <span style="font-size:11px; color:#aaa;">'+(it.time||'')+'</span><h3 style="margin:8px 0;">'+it.title+'</h3><span class="priceTag">'+it.price+'</span><p style="font-size:13px; line-height:1.7; margin:8px 0;"><b>Sense:</b> '+(it.sense||'Ask seller')+'<br>'+(it.desc||'')+'</p>'+mediaHtml+'<button onclick="buyListing(\''+it.seller+'\', \''+it.title.replace(/'/g,'')+'\')">BUY THIS SENSE - CONTACT SELLER</button><button class="copyBtn" onclick="copyText(\''+(it.sense||'').replace(/'/g,'')+'\')">COPY SENSE</button>'+delBtn+'</div>';
+    var copyBtn = it.sense ? '<button class="copyBtn" onclick="copyText(\''+(it.sense||'').replace(/'/g,'')+'\')">COPY SENSE</button>' : '';
+    html+='<div class="listing"><span class="sellerTag">@'+it.seller+'</span> <span style="font-size:11px; color:#aaa;">'+(it.time||'')+'</span><h3 style="margin:8px 0;">'+it.title+'</h3>'+mediaHtml+'<p style="font-size:14px; line-height:1.7; margin:10px 0; white-space:pre-wrap;">'+(it.desc||'')+senseHtml+'</p>'+priceHtml+'<br><button onclick="buyListing(\''+it.seller+'\', \''+it.title.replace(/'/g,'')+'\')">BUY / CONTACT SELLER</button>'+copyBtn+delBtn+'</div>';
   }
   area.innerHTML=html;
+}
+function renderProfile(){
+  var s=getSession(); if(!s){
+    document.getElementById('profileName').innerHTML="Login first!";
+    document.getElementById('profileBio').innerHTML="Make acc to see your profile like IG";
+    document.getElementById('profileStats').innerHTML="";
+    document.getElementById('myGrid').innerHTML="";
+    document.getElementById('myPostsList').innerHTML="";
+    document.getElementById('profileAvatar').innerHTML="?";
+    return;
+  }
+  var bios=getBios(); var pics=getPics(); var list=getListings().filter(function(x){ return x.seller==s; });
+  document.getElementById('profileName').innerHTML="@"+s;
+  document.getElementById('profileBio').innerHTML=bios[s]||"No bio yet - Write your bio below";
+  document.getElementById('profileStats').innerHTML=list.length+" Posts | FF Marketplace";
+  var av=document.getElementById('profileAvatar'); if(pics[s]) av.innerHTML='<img src="'+pics[s]+'">'; else av.innerHTML=s.charAt(0).toUpperCase();
+  document.getElementById('editBio').value=bios[s]||"";
+  var gridHtml="";
+  for(var i=0;i<list.length;i++){
+    var it=list[i];
+    if(it.media){ if(it.mediaType=='video') gridHtml+='<div class="gridItem"><video src="'+it.media+'"></video><span>VIDEO</span></div>'; else gridHtml+='<div class="gridItem"><img src="'+it.media+'"><span>'+(it.price||'POST')+'</span></div>'; }
+    else gridHtml+='<div class="gridItem" style="display:flex; align-items:center; justify-content:center; padding:5px; font-size:11px; text-align:center;">'+(it.title||'POST')+'</div>';
+  }
+  document.getElementById('myGrid').innerHTML=gridHtml;
+  var listHtml="";
+  for(var j=0;j<list.length;j++){
+    var it2=list[j];
+    listHtml+='<div class="listing"><b>'+it2.title+'</b><br><span style="font-size:12px; color:#aaa;">'+(it2.time||'')+'</span><p style="font-size:13px;">'+(it2.desc||'')+'</p><button class="logoutBtn" onclick="deleteListing('+it2.id+')">DELETE THIS POST</button></div>';
+  }
+  document.getElementById('myPostsList').innerHTML=listHtml;
 }
 var lastSense="", lastOneTap="", lastHUD="";
 var step="start"; var userDevice="", userRam="", userStyle=""; var currentLang="en";
@@ -367,7 +465,7 @@ function askAI(){
   document.getElementById('helpInput').value=""; chat.scrollTop=chat.scrollHeight;
 }
 function reportInsta(){ window.open('https://www.instagram.com/hacksproxy/', '_blank'); }
-window.onload=function(){ try{ var saved=localStorage.getItem('ff_lang'); if(saved){ document.getElementById('lang').value=saved; changeLang(); } }catch(e){} updateAuthUI(); renderListings(); };
+window.onload=function(){ try{ var saved=localStorage.getItem('ff_lang'); if(saved){ document.getElementById('lang').value=saved; changeLang(); } }catch(e){} updateAuthUI(); renderListings(); renderProfile(); };
 </script>
 </body>
 </html>
