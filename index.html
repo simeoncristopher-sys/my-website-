@@ -13,17 +13,18 @@ button { background:orange; color:black; border:none; padding:12px 20px; border-
 .values { background:#111; padding:10px; border-radius:10px; margin-top:10px; font-size:14px; line-height:1.8; }
 input, select { width:90%; padding:12px; margin:10px 0; border-radius:10px; border:none; }
 #result { display:none; background:#003300; border:2px solid #00ff00; border-radius:15px; padding:15px; margin:15px 0; text-align:left; }
-#chatBox { background:#111; height:240px; overflow:auto; padding:10px; border-radius:10px; text-align:left; font-size:14px; }
+#chatBox { background:#111; height:280px; overflow:auto; padding:10px; border-radius:10px; text-align:left; font-size:14px; }
 .msg { margin:8px 0; }
+.quick { background:#333; color:white; border:1px solid #555; padding:8px 12px; border-radius:20px; margin:4px; font-size:12px; width:auto; display:inline-block; }
 </style>
 </head>
 <body>
 <h1>🔥 CUSTOM SENSE</h1>
-<p>Get Custom Sense For YOUR Phone!</p>
+<p>Get Custom Sense For YOUR Phone! Ask Anything About Free Fire!</p>
 
 <div class="card" style="text-align:center; border-color:orange;">
 <h2>🎯 Custom Sense Generator</h2>
-<input id="phone" placeholder="Your Phone - e.g. 【entity-Samsung¦canonical_name=Samsung】 A16"><br>
+<input id="phone" placeholder="Your Phone - e.g. Samsung A16"><br>
 <select id="ram"><option>2GB</option><option>3GB</option><option>4GB</option><option>6GB</option><option>8GB+</option></select><br>
 <select id="gyro"><option>Yes - Full Gyro</option><option>No Gyro</option></select><br>
 <select id="style"><option>Rush / Close Range</option><option>Clash Squad</option><option>Sniper / Long Range</option><option>Balanced</option></select><br>
@@ -33,13 +34,19 @@ input, select { width:90%; padding:12px; margin:10px 0; border-radius:10px; bord
 <div id="result"><h2 style="color:#00ff00;">✅ YOUR CUSTOM SENSE IS READY!</h2><div id="resultValues" class="values"></div><p id="resultTip"></p></div>
 
 <div class="card">
-<h2>🆘 Sense Help</h2>
-<p>AI will help you first, then ask your device if needed:</p>
-<div id="chatBox"><div class="msg"><b>Helper:</b> Hi! Tell me what's wrong with your sense. Example: too fast, too slow, shaking, not working.</div></div>
-<input id="helpInput" placeholder="Type here... e.g. not working"><br>
+<h2>🆘 Ask Anything - Free Fire + Sense Helper</h2>
+<p>Tap a quick question or type your own:</p>
+<button class="quick" onclick="quickAsk('my sense is too fast')">Sense too fast?</button>
+<button class="quick" onclick="quickAsk('best gun in free fire')">Best Gun?</button>
+<button class="quick" onclick="quickAsk('how to get diamonds')">Free Diamonds?</button>
+<button class="quick" onclick="quickAsk('how to get headshots')">Headshots?</button>
+<button class="quick" onclick="quickAsk('my game is lagging')">Lag?</button>
+<button class="quick" onclick="quickAsk('best character')">Best Character?</button>
+<div id="chatBox"><div class="msg"><b>Helper:</b> Hi! I know Free Fire + Custom Sense! Ask me anything - sense, guns, characters, diamonds, lag, rank, events, redeem codes, account, and more!</div></div>
+<input id="helpInput" placeholder="Ask anything about Free Fire..."><br>
 <button onclick="askAI()">SEND</button>
-<p style="text-align:center; margin-top:15px;">Still need me? </p>
-<button class="instaBtn" onclick="reportInsta()">📸 REPORT ON INSTAGRAM</button>
+<p style="text-align:center; margin-top:15px;">Still need me?</p>
+<button class="instaBtn" onclick="reportInsta()">📸 REPORT ON 【entity-INSTAGRAM¦canonical_name=Instagram】 @hacksproxy</button>
 </div>
 
 <div class="card"><h2>📱 Low-End Phone</h2><div class="values">General: 180<br>Red Dot: 175<br>2x: 170<br>4x: 165<br>Sniper: 150<br>DPI: 400</div></div>
@@ -47,9 +54,9 @@ input, select { width:90%; padding:12px; margin:10px 0; border-radius:10px; bord
 <div class="card"><h2>🍎 iPhone</h2><div class="values">General: 200<br>Red Dot: 195<br>2x: 190<br>4x: 185<br>Sniper: 175<br>DPI: 550</div></div>
 
 <script>
-var step = "start";
-var userDevice = "", userRam = "", userGyro = "", userStyle = "";
-var triedFix = false;
+var step="start";
+var userDevice="", userRam="", userGyro="", userStyle="";
+var triedFix=false;
 
 function makeSense(){
   var ram=document.getElementById('ram').value;
@@ -65,6 +72,7 @@ function makeSense(){
   document.getElementById('resultTip').innerHTML="Tip: Try in Training 10 mins. Too fast? Lower General by 5. Too slow? Raise by 5.";
   document.getElementById('result').scrollIntoView();
 }
+function quickAsk(t){ document.getElementById('helpInput').value=t; askAI(); }
 
 function askAI(){
   var raw=document.getElementById('helpInput').value.trim();
@@ -74,96 +82,58 @@ function askAI(){
   chat.innerHTML+='<div class="msg"><b>You:</b> '+raw+'</div>';
   var ans="";
 
-  // STEP FLOW: If we are waiting for device info, handle it first
-  if(step=="ask_device"){
-    userDevice=raw;
-    step="ask_ram";
-    ans="Okay, your device is "+userDevice+". Now tell me - How much RAM does it have? Type like: 2GB / 3GB / 4GB / 6GB / 8GB";
-  }
-  else if(step=="ask_ram"){
-    userRam=raw;
-    step="ask_gyro";
-    ans="Got it, "+userRam+" RAM. Now - Do you use Gyro? Type: Yes or No";
-  }
-  else if(step=="ask_gyro"){
-    userGyro=raw;
-    step="ask_style";
-    ans="Perfect. Last question - What's your play style? Type: Rush / Clash Squad / Sniper / Balanced";
-  }
+  if(step=="ask_device"){ userDevice=raw; step="ask_ram"; ans="Okay, device is "+userDevice+". How much RAM? Type: 2GB / 3GB / 4GB / 6GB / 8GB"; }
+  else if(step=="ask_ram"){ userRam=raw; step="ask_gyro"; ans="Got it, "+userRam+" RAM. Do you use Gyro? Type Yes or No"; }
+  else if(step=="ask_gyro"){ userGyro=raw; step="ask_style"; ans="Perfect. Play style? Type: Rush / Clash Squad / Sniper / Balanced"; }
   else if(step=="ask_style"){
-    userStyle=raw;
-    step="done";
-    var base=185;
-    if(userRam.includes("2")) base=170;
-    if(userRam.includes("3")) base=178;
-    if(userRam.includes("4")) base=185;
-    if(userRam.includes("6")) base=192;
-    if(userRam.includes("8")) base=198;
-    if(userStyle.toLowerCase().includes("rush")) base+=8;
-    if(userStyle.toLowerCase().includes("sniper")) base-=12;
+    userStyle=raw; step="start"; triedFix=false;
+    var base=185; if(userRam.includes("2"))base=170; if(userRam.includes("3"))base=178; if(userRam.includes("4"))base=185; if(userRam.includes("6"))base=192; if(userRam.includes("8"))base=198;
+    if(userStyle.toLowerCase().includes("rush"))base+=8; if(userStyle.toLowerCase().includes("sniper"))base-=12;
     var general=base, red=base-5, two=base-10, four=base-15, sniper=base-25;
-    ans="Perfect! I made a NEW Custom Sense just for you! 🔥<br><br><b>Device:</b> "+userDevice+"<br><b>RAM:</b> "+userRam+"<br><b>Gyro:</b> "+userGyro+"<br><b>Style:</b> "+userStyle+"<br><br><b>YOUR NEW SENSE:</b><br>General: "+general+"<br>Red Dot: "+red+"<br>2x: "+two+"<br>4x: "+four+"<br>Sniper: "+sniper+"<br><br>Go to 【entity-Free Fire¦canonical_name=Free Fire】 > Settings > Sensitivity and put these numbers. Test in Training. If it still has a problem, type 'still not working' and I will make another one!";
-    step="start";
-    triedFix=false;
+    ans="Perfect! NEW Custom Sense for you! 🔥<br><br>Device: "+userDevice+"<br>RAM: "+userRam+"<br>Gyro: "+userGyro+"<br>Style: "+userStyle+"<br><br><b>YOUR NEW SENSE:</b><br>General: "+general+"<br>Red Dot: "+red+"<br>2x: "+two+"<br>4x: "+four+"<br>Sniper: "+sniper+"<br><br>Put these in Free Fire > Settings > Sensitivity. Test in Training!";
   }
-  // NORMAL HELP FIRST
-  else if(q.includes("hi")||q.includes("hello")||q.includes("hey")||q.includes("salam")){
-    ans="Hey! 👋 Tell me what's wrong with your sense. Example: too fast, too slow, shaking, not working.";
-  }
-  else if(q.includes("thank")||q.includes("shukria")){
-    ans="You're welcome! ❤️ Enjoy your Custom Sense!";
-  }
-  else if(q.includes("its working")||q.includes("it's working")||q.includes("it works")||q.includes("good now")||q.includes("perfect")||q.includes("great")){
-    ans="Let's gooo! 🔥 That means your Custom Sense is working! Keep practicing in Training and your headshots will get better!";
-  }
+  else if(q=="ok"||q=="okay"||q=="oke"){ ans="Okay cool! 👍 Is your sense working now? Type YES if good, or tell me what's still wrong."; }
+  else if(q.includes("hi")||q.includes("hello")||q.includes("hey")||q.includes("salam")){ ans="Hey! 👋 I know Free Fire + Custom Sense! Ask me anything - sense, guns, characters, diamonds, rank, lag, events. What do you want to know?"; }
+  else if(q.includes("thank")){ ans="You're welcome! ❤️ Good luck, get those Booyahs!"; }
+  else if(q.includes("its working")||q.includes("it's working")||q.includes("it works")||q.includes("good now")||q.includes("perfect")||q.includes("great")){ ans="Let's gooo! 🔥 Your sense is working! Keep practicing in Training 15 mins daily!"; }
   else if(q.includes("still not")||q.includes("not working")||q.includes("doesnt work")||q.includes("doesn't work")||q.includes("bad sense")){
-    if(!triedFix){
-      triedFix=true;
-      ans="Okay, let me help you FIRST. Try this quick fix: Lower General by 5 and Red Dot by 5, then test in Training for 5 mins.<br><br>Did that fix it? Type YES if it works now, or type NO if it still doesn't work. If you type NO, I will ask your device name and make you a brand new sense!";
-    } else {
-      step="ask_device";
-      ans="Okay, the quick fix didn't work, so I will make you a NEW sense. Let's do it step by step.<br><br><b>First question:</b> What is your DEVICE NAME? Example: 【entity-Samsung¦canonical_name=Samsung】 A16, iPhone 11, 【entity-Redmi¦canonical_name=Redmi】 Note 13, Infinix Hot 40. Type your device name now.";
-    }
+    if(!triedFix){ triedFix=true; ans="Let me help you FIRST. Quick fix: Lower General by 5 and Red Dot by 5, test in Training 5 mins.<br><br>Did it work? Type YES or NO. If NO, I will ask your device name and make a new sense!"; }
+    else { step="ask_device"; ans="Okay, quick fix didn't work. I will make you a NEW sense.<br><br><b>First:</b> What is your DEVICE NAME? Example: Samsung A16. Type it now."; }
   }
-  else if(q=="yes"||q=="yeah"||q=="yep"){
-    ans="Nice! 🔥 So the fix worked! Keep using that sense. If it breaks again, just tell me!";
-    triedFix=false;
-  }
-  else if(q=="no"||q=="nope"){
-    step="ask_device";
-    ans="Okay, no problem. I will make you a NEW sense.<br><br><b>First question:</b> What is your DEVICE NAME? Type it now, example: 【entity-Samsung¦canonical_name=Samsung】 A16";
-  }
-  else if(q.includes("fast")){
-    triedFix=true;
-    ans="Too FAST fix: Lower General by 10, Red Dot by 10. Test 5 mins. Did it work? Type YES or NO. If NO, I will ask your device name and make a new sense.";
-  }
-  else if(q.includes("slow")){
-    triedFix=true;
-    ans="Too SLOW fix: Raise General by 10, Red Dot by 10. Test 5 mins. Did it work? Type YES or NO. If NO, I will ask your device name and make a new sense.";
-  }
-  else if(q.includes("shake")||q.includes("shaking")){
-    triedFix=true;
-    ans="Shaking fix: Lower General by 15, Turn Gyro OFF if you don't use it. Test 5 mins. Did it work? Type YES or NO. If NO, I will ask your device name.";
-  }
-  else if(q.includes("lag")){
-    ans="Lag fix: Close other apps, Clear 【entity-Free Fire¦canonical_name=Free Fire】 cache, Set Graphics to Smooth, Restart phone. Lag is not sense, it's phone. Try this and tell me if it feels smooth now.";
-  }
-  else if(q.includes("headshot")){
-    ans="Headshot fix: Raise Red Dot by 5, drag UP slightly when shooting. Practice 100 drags in Training. Did it help? Type YES or NO.";
-  }
-  else if(q.includes("recoil")){
-    ans="Recoil fix: Pull DOWN while shooting, Lower 4x by 5. Use Foregrip. Did it help? Type YES or NO.";
-  }
-  else if(q.includes("gyro")){
-    ans="Gyro fix: If you use gyro, set to 150-180. If not, turn OFF. Did it help? Type YES or NO.";
-  }
-  else if(q.includes("how to use")||q.includes("how to apply")){
-    ans="How to use: Copy numbers > Open Free Fire > Settings > Sensitivity > Type numbers > Save > Training. That's it!";
-  }
-  else {
-    ans="I understand: '"+raw+"'. Let me help you FIRST: Try Lower General by 5 and test in Training.<br><br>Did it work? Type YES or NO. If NO, I will ask your DEVICE NAME and make you a new sense!";
-    triedFix=true;
-  }
+  else if(q=="yes"||q=="yeah"){ ans="Nice! 🔥 Fix worked! Keep using that sense."; triedFix=false; }
+  else if(q=="no"||q=="nope"){ step="ask_device"; ans="Okay. I will make a NEW sense.<br><br><b>First:</b> What is your DEVICE NAME? Type it now."; }
+  // SENSE
+  else if(q.includes("fast")){ triedFix=true; ans="Too FAST: Lower General by 10, Red Dot by 10. Test 5 mins. Did it work? YES or NO?"; }
+  else if(q.includes("slow")){ triedFix=true; ans="Too SLOW: Raise General by 10, Red Dot by 10. Test 5 mins. Did it work? YES or NO?"; }
+  else if(q.includes("shake")){ triedFix=true; ans="Shaking: Lower General by 15, Turn Gyro OFF if you don't use it. Did it work? YES or NO?"; }
+  else if(q.includes("lag")||q.includes("fps")||q.includes("freeze")||q.includes("stuck")){ ans="Lag Fix: 1) Close other apps 2) Clear Free Fire cache 3) Graphics = Smooth, FPS = High 4) Free 2GB storage 5) Restart phone. Try this - lag is phone, not sense."; }
+  else if(q.includes("headshot")||q.includes("head")){ ans="Headshot Tips: Raise Red Dot by 5, drag UP slightly when shooting. Use M1887 / MP40 close range. Practice 100 drags in Training daily. Don't rush - aim for neck, drag up to head."; }
+  else if(q.includes("recoil")){ ans="Recoil Fix: Pull DOWN while shooting, Lower 4x by 5, Use Foregrip + Compensator. Burst fire at long range, don't full spray."; }
+  else if(q.includes("gyro")){ ans="Gyro: If you use gyro, set 150-180. If you don't, turn OFF completely. Mixed gyro causes shaking."; }
+  else if(q.includes("sniper")||q.includes("awm")||q.includes("kar98")){ ans="Sniper: Lower General by 10, Raise Sniper Scope to 170-180. Crouch, don't move while shooting. Best snipers: AWM (most damage), Kar98 (fast), M82B (breaks gloo)."; }
+  else if(q.includes("dpi")){ ans="DPI: Low phone 2GB = 400, Mid 4GB = 450, High 6GB+ = 500-550. Change in Phone Settings > Developer Options. If unsure, use 450, it's safe."; }
+  // FREE FIRE GENERAL
+  else if(q.includes("best gun")||q.includes("best weapon")){ ans="Best Guns in Free Fire (2026): Close: M1887 + MP40, Mid: AK47 + M4A1, Long: AWM + SVD. For beginners: MP40 is easiest, low recoil, fast. For Clash Squad: M1887 + Desert Eagle."; }
+  else if(q.includes("best character")||q.includes("character")){ ans="Best Characters: 1) Chrono - shield, best for rush 2) 【entity-Alok¦canonical_name=Alok】 - heal + speed, best all-round 3) K - EP to HP, best for long games 4) Wukong - turn into bush, best for sneaky. Combo: 【entity-Alok¦canonical_name=Alok】 + Kelly + Hayato + Moco is very strong for beginners."; }
+  else if(q.includes("diamond")||q.includes("top up")||q.includes("topup")){ ans="Diamonds: Buy ONLY inside 【entity-Free Fire¦canonical_name=Free Fire】 > Top Up, or official top-up site. Never buy from random sellers - they steal accounts. Cheapest safe way: Weekly Membership gives you diamonds over 7 days, Monthly gives more. Never use hack diamond sites, they ban you."; }
+  else if(q.includes("free diamond")||q.includes("【entity-free fire¦canonical_name=Free Fire】 max")){ ans="Free Diamonds (Legit): 1) Events - complete daily missions 2) Booyah App - watch and win 3) Giveaways from official Garena 4) Guild rewards. No website can give you free diamonds instantly - those are scams."; }
+  else if(q.includes("redeem")||q.includes("code")){ ans="Redeem Codes: Go to reward.ff.garena.com, login with your 【entity-Free Fire¦canonical_name=Free Fire】 account, enter 12-digit code, claim in game Mail. Codes expire fast, use official Garena pages only. If code says 'expired', it's already used."; }
+  else if(q.includes("rank")||q.includes("push")||q.includes("grandmaster")||q.includes("heroic")){ ans="Rank Push Tips: 1) Play with full squad, don't solo 2) Land safe, survive to top 10 = + points 3) Don't rush early 4) Use Chrono + 【entity-Alok¦canonical_name=Alok】 5) Play Clash Squad for faster rank in CS mode. Play 3-4 hours daily, don't play when tilted."; }
+  else if(q.includes("clash")||q.includes("cs")){ ans="Clash Squad Tips: Use M1887 + MP40, Rush with team, Don't go alone, Buy Gloo Walls every round, Save money Round 1-2, buy full in Round 3+. Best CS sense: General 195, Red Dot 190."; }
+  else if(q.includes("battle royale")||q.includes("br")||q.includes("booyah")){ ans="BR Tips for Booyah: Land at Peak / Factory if you are pro, or Pochinok / Mars if safe. Loot fast 2 mins, rotate early to zone. Always carry Gloo Walls + Medkits. End game: stay high ground, use sniper."; }
+  else if(q.includes("event")||q.includes("booyah pass")||q.includes("elite")){ ans="Events: Check 【entity-Free Fire¦canonical_name=Free Fire】 > Events tab daily. Booyah Pass gives you rewards for playing. Complete daily missions to level up pass. New events come every Friday + OB Update. Follow official Garena Instagram for leaks."; }
+  else if(q.includes("account")||q.includes("banned")||q.includes("ban")){ ans="Account Banned? If you used hacks / mods / third-party apps, Garena bans permanently. You can't unban with a trick. If you think it's a mistake, contact Garena Support in game > Settings > Support. Never pay someone to unban you - it's a scam."; }
+  else if(q.includes("login")||q.includes("【entity-facebook¦canonical_name=Facebook】")||q.includes("google")||q.includes("lost account")||q.includes("hack")){ ans="Login / Hacked Account: 1) Try login with Google / 【entity-Facebook¦canonical_name=Facebook】 / VK you linked 2) If hacked, go to 【entity-Free Fire¦canonical_name=Free Fire】 Support, give your UID + first top-up receipt 3) Never share OTP / password. Link your account to Google + 【entity-Facebook¦canonical_name=Facebook】 NOW so you never lose it."; }
+  else if(q.includes("pet")||q.includes("falco")||q.includes("dino")){ ans="Best Pets: Falco - land faster, best for BR. Mr. Waggor - gives Gloo Walls. Robo - gloo wall extra HP. Beaston - throw farther. For beginners: Falco is best."; }
+  else if(q.includes("gloo")||q.includes("wall")){ ans="Gloo Wall Tips: Always carry 3-5. Place in front when healing. In end zone, use 2 walls in V shape. Practice quick gloo in Training - set Gloo button near fire button."; }
+  else if(q.includes("emulator")||q.includes("pc")){ ans="PC / Emulator: Use BlueStacks / LDPlayer. Set DPI 500, General 180. PC players get matched with PC players, not mobile. If you play on PC, use keyboard + mouse, don't use mobile sense."; }
+  else if(q.includes("update")||q.includes("download")||q.includes("ob")){ ans="Update Problem: 1) Free 3GB storage 2) Use WiFi 3) Clear 【entity-Play Store¦canonical_name=Play Store】 cache 4) Update from 【entity-Play Store¦canonical_name=Play Store】 / App Store, not APK sites. OB Updates come every 2 months, size is big, use WiFi."; }
+  else if(q.includes("voice")||q.includes("mic")||q.includes("sound")){ ans="Voice / Sound Fix: Check 【entity-Free Fire¦canonical_name=Free Fire】 > Settings > Sound > Voice Chat ON. Check phone mic permission for 【entity-Free Fire¦canonical_name=Free Fire】. Restart game. If still no sound, use headphones."; }
+  else if(q.includes("friend")||q.includes("guild")||q.includes("squad")){ ans="Friends / Guild: Add by UID in Friends > Search. Join a Guild for daily rewards + custom rooms. Best guilds do daily customs. If you want a guild, DM me on Instagram @hacksproxy!"; }
+  else if(q.includes("price")||q.includes("cost")){ ans="This Custom Sense is FREE! All senses here are free. If you want a personal sense made just for you, DM me on Instagram @hacksproxy."; }
+  else if(q.includes("how to use")||q.includes("how to apply")){ ans="How to use: Copy numbers > Open Free Fire > Settings > Sensitivity > Type numbers > Save > Training. That's it!"; }
+  else if(q.includes("bye")||q.includes("allah hafiz")){ ans="Allah Hafiz! 👋 Good luck, get those Booyahs!"; }
+  else { ans="Good question! I know a lot about Free Fire - try asking about: sense, guns, characters, diamonds, rank, headshots, lag, redeem codes, events, pets, gloo walls. Or tell me: Is it too fast / too slow / shaking? I will give you the exact fix. If I can't fix it, tap REPORT ON INSTAGRAM and I will reply personally."; }
 
   chat.innerHTML+='<div class="msg"><b>Helper:</b> '+ans+'</div>';
   document.getElementById('helpInput').value="";
