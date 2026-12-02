@@ -24,14 +24,25 @@ body{background:#000; color:#fff; font-family:Arial; margin:0; padding:0; text-a
 .cat.active{background:orange; color:#000; border-color:orange;}
 input, select, textarea{width:100%; padding:12px; margin:8px 0; border-radius:10px; border:1px solid #333; background:#1a1a1a; color:#fff; font-size:15px; box-sizing:border-box;}
 button.mainBtn{background:orange; color:#000; border:none; padding:12px 16px; border-radius:12px; font-weight:bold; width:100%; font-size:15px; cursor:pointer;}
+button.postBtn{background:#00c853; color:#fff; border:none; padding:13px 16px; border-radius:12px; font-weight:bold; width:100%; font-size:15px; cursor:pointer;}
 button.copyBtn{background:#00c853; color:#fff; border:none; padding:12px 16px; border-radius:12px; font-weight:bold; width:100%; font-size:15px; cursor:pointer;}
+button.likeBtn{background:#1a1a1a; border:1px solid #333; color:#fff; width:auto; padding:9px 15px; border-radius:20px; font-size:13px; margin:6px 6px 0 0; cursor:pointer;}
+button.delBtn{background:#222; border:1px solid #333; color:#fff; width:auto; padding:8px 14px; border-radius:10px; font-size:12px; margin:6px 0 0 6px; cursor:pointer;}
+button.editBtn{background:orange; color:#000; border:none; padding:8px 14px; border-radius:10px; font-size:12px; font-weight:bold; margin:6px 0 0 6px; cursor:pointer;}
 .senseRow{display:flex; justify-content:space-between; background:#1a1a1a; border:1px solid #222; padding:12px; border-radius:10px; margin:8px 0;}
 .senseRow b{color:orange; font-size:18px;}
 .feedPost{background:#111; border:1px solid #222; border-radius:16px; overflow:hidden; margin:14px 0; text-align:left;}
 .feedHead{display:flex; align-items:center; gap:10px; padding:12px;}
-.feedAvatar{width:44px; height:44px; border-radius:50%; background:orange; color:#000; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:18px;}
+.feedAvatar{width:44px; height:44px; border-radius:50%; background:orange; color:#000; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:18px; overflow:hidden;}
+.feedAvatar img{width:100%; height:100%; object-fit:cover;}
 .feedPost img.mainImg, .feedPost video.mainImg{width:100%; max-height:520px; object-fit:cover; display:block; background:#222;}
 .feedBody{padding:14px;}
+.profileHead{display:flex; align-items:center; gap:12px; text-align:left;}
+.avatar{width:68px; height:68px; border-radius:50%; background:orange; color:#000; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:bold; border:3px solid orange; overflow:hidden; flex-shrink:0;}
+.avatar img{width:100%; height:100%; object-fit:cover;}
+.myItem{display:flex; gap:10px; align-items:center; background:#1a1a1a; border:1px solid #222; border-radius:12px; padding:8px; margin:8px 0; text-align:left;}
+.myItem img, .myItem video{width:60px; height:60px; object-fit:cover; border-radius:10px; flex-shrink:0;}
+.myItem button{width:auto; padding:8px 12px; font-size:12px; margin:0;}
 </style>
 </head>
 <body>
@@ -71,20 +82,9 @@ button.copyBtn{background:#00c853; color:#fff; border:none; padding:12px 16px; b
 <h2 style="text-align:center;">⚙️ Custom Sense Generator</h2>
 <p style="color:#aaa; font-size:13px; text-align:center;">Pick your RAM, get your 5 FF settings.</p>
 <label style="font-size:13px; color:#aaa;">Your Phone RAM</label>
-<select id="ramSelect">
-<option value="2">2GB RAM</option>
-<option value="3">3GB RAM</option>
-<option value="4" selected>4GB RAM</option>
-<option value="5">5GB RAM</option>
-<option value="6">6GB RAM</option>
-<option value="8">8GB+ RAM</option>
-</select>
+<select id="ramSelect"><option value="2">2GB RAM</option><option value="3">3GB RAM</option><option value="4" selected>4GB RAM</option><option value="5">5GB RAM</option><option value="6">6GB RAM</option><option value="8">8GB+ RAM</option></select>
 <label style="font-size:13px; color:#aaa;">Play Style</label>
-<select id="styleSelect">
-<option value="balanced">Balanced - Headshot + Control</option>
-<option value="headshot">Full Headshot</option>
-<option value="smooth">Smooth / No Shake</option>
-</select>
+<select id="styleSelect"><option value="balanced">Balanced - Headshot + Control</option><option value="headshot">Full Headshot</option><option value="smooth">Smooth / No Shake</option></select>
 <button type="button" class="mainBtn" onclick="generateSense()">GENERATE MY SENSE</button>
 <div id="senseResult" style="display:none; margin-top:14px;">
 <div class="senseRow"><span>General</span><b id="vGeneral">0</b></div>
@@ -97,14 +97,53 @@ button.copyBtn{background:#00c853; color:#fff; border:none; padding:12px 16px; b
 </div>
 </div>
 
-<div id="store-post" class="box" style="display:none;"><h2 style="text-align:center;">+ SELL</h2><p style="color:#aaa; text-align:center;">Sell form coming next.</p></div>
-<div id="store-profile" class="box" style="display:none;"><h2 style="text-align:center;">PROFILE</h2><p style="color:#aaa; text-align:center;">Login + Profile coming next.</p></div>
+<div id="store-post" class="box" style="display:none; border-color:#00c853;">
+<h2 style="text-align:center;">+ SELL - Post Your Product</h2>
+<p id="postLoginMsg" style="font-size:13px; color:#ff6a00; text-align:center; display:none;">Login first to sell! Go to Profile.</p>
+<input id="sellFile" type="file" accept="image/*,video/*">
+<div id="filePreview"></div>
+<select id="sellCat"><option>Sense</option><option>Account</option></select>
+<input id="sellTitle" placeholder="Title - e.g. My Sense for 4GB">
+<textarea id="sellDesc" rows="3" placeholder="Description - Write anything you want with the pic..."></textarea>
+<input id="sellPrice" placeholder="Price - e.g. 200 Rs / Free / DM for price">
+<textarea id="sellSense" rows="2" placeholder="Sense - Optional, only if selling sense"></textarea>
+<button type="button" class="postBtn" onclick="postListing()">POST FOR SALE</button>
+<p id="postMsg" style="font-size:13px; color:#00e676; text-align:center;"></p>
+</div>
+
+<div id="store-profile" class="box" style="display:none;">
+<div id="loginForm">
+<h2 style="text-align:center;">My Account - Login / Sign Up</h2>
+<p style="color:#aaa; font-size:13px; text-align:center;">Make an account to sell like a seller.</p>
+<input id="authUser" placeholder="Username">
+<input id="authPass" type="password" placeholder="Password">
+<button type="button" class="mainBtn" onclick="doSignup()">SIGN UP</button>
+<button type="button" class="postBtn" style="margin-top:8px;" onclick="doLogin()">LOGIN</button>
+<p id="authMsg" style="font-size:13px; color:#ff6a00; text-align:center;"></p>
+</div>
+<div id="loggedInBox" style="display:none;">
+<div class="profileHead"><div class="avatar" id="profileAvatar">?</div><div><b id="profileName" style="font-size:19px;"></b><br><span id="profileBio" style="font-size:13px; color:#aaa;"></span><br><span id="profileStats" style="font-size:13px; color:#ff6a00;"></span></div></div>
+<p style="font-size:13px; color:#aaa; margin-top:14px;">Edit Your Account:</p>
+<input id="editBio" placeholder="Your Bio">
+<button type="button" class="mainBtn" onclick="saveBio()">SAVE BIO</button>
+<input id="editPic" type="file" accept="image/*">
+<p style="font-size:12px; color:#888;">Change Profile Pic</p>
+<input id="newPass" type="password" placeholder="New Password">
+<button type="button" class="mainBtn" style="background:#222; color:#fff;" onclick="changePass()">CHANGE PASSWORD</button>
+<button type="button" class="mainBtn" style="background:#222; color:#fff; margin-top:8px;" onclick="doLogout()">LOG OUT</button>
+<button type="button" class="mainBtn" style="background:#ff3d00; color:#fff; margin-top:8px;" onclick="deleteMyAcc()">DELETE MY ACCOUNT</button>
+<h3 style="color:#ff6a00; margin-top:18px;">My Products - You Can Edit / Delete</h3>
+<div id="myPostsList"></div>
+</div>
+</div>
 
 <script>
 var SITE_NAME = "Free fire store";
 document.getElementById('siteName').textContent = SITE_NAME.toUpperCase();
 document.title = SITE_NAME + " - FF Marketplace";
 var currentCat = 'All';
+var tempMedia = "";
+var tempMediaType = "";
 var lastSenseText = "";
 function goTab(t){
   document.getElementById('store-feed').style.display = (t=='feed' ? 'block' : 'none');
@@ -117,6 +156,8 @@ function goTab(t){
   document.getElementById('btn-profile').className = (t=='profile' ? 'active' : '');
   var topBtn = document.getElementById('btn-sense-top');
   if(topBtn) topBtn.style.outline = (t=='sense' ? '3px solid #fff' : 'none');
+  if(t=='profile') renderProfile();
+  if(t=='feed') renderListings();
   window.scrollTo(0,0);
 }
 function setCat(c, el){
@@ -126,10 +167,109 @@ function setCat(c, el){
   if(el) el.className = 'cat active';
   renderListings();
 }
+function getUsers(){ try{ return JSON.parse(localStorage.getItem('ff_users')||'{}'); }catch(e){ return {}; } }
+function saveUsers(u){ localStorage.setItem('ff_users', JSON.stringify(u)); }
+function getSession(){ try{ return localStorage.getItem('ff_session')||''; }catch(e){ return ''; } }
+function setSession(u){ localStorage.setItem('ff_session', u); }
+function getBios(){ try{ return JSON.parse(localStorage.getItem('ff_bios')||'{}'); }catch(e){ return {}; } }
+function getPics(){ try{ return JSON.parse(localStorage.getItem('ff_pics')||'{}'); }catch(e){ return {}; } }
 function getListings(){ try{ return JSON.parse(localStorage.getItem('ff_listings')||'[]'); }catch(e){ return []; } }
+function saveListings(l){ localStorage.setItem('ff_listings', JSON.stringify(l)); }
 function parsePrice(p){ var n = parseInt((p||"").replace(/[^0-9]/g,'')); return isNaN(n)?999999:n; }
-function renderListings(){
+function doSignup(){
+  var u = document.getElementById('authUser').value.trim();
+  var p = document.getElementById('authPass').value.trim();
+  var msg = document.getElementById('authMsg');
+  if(!u || !p){ msg.textContent = "Write username + password first!"; return; }
+  var users = getUsers();
+  if(users[u]){ msg.textContent = "This username already exists! Try Login."; return; }
+  users[u] = p; saveUsers(users); setSession(u); updateAuthUI();
+  msg.textContent = "Account created! Welcome @" + u;
+}
+function doLogin(){
+  var u = document.getElementById('authUser').value.trim();
+  var p = document.getElementById('authPass').value.trim();
+  var msg = document.getElementById('authMsg');
+  var users = getUsers();
+  if(users[u] && users[u]==p){ setSession(u); updateAuthUI(); msg.textContent = "Welcome back @" + u + "!"; }
+  else { msg.textContent = "Wrong username or password! If new, press SIGN UP."; }
+}
+function doLogout(){ localStorage.removeItem('ff_session'); updateAuthUI(); var m=document.getElementById('authMsg'); if(m) m.textContent="Logged out. Login anytime!"; }
+function updateAuthUI(){
+  var s = getSession();
+  var loginForm = document.getElementById('loginForm');
+  var loggedBox = document.getElementById('loggedInBox');
+  var plm = document.getElementById('postLoginMsg');
+  if(s){ if(loginForm) loginForm.style.display='none'; if(loggedBox) loggedBox.style.display='block'; if(plm) plm.style.display='none'; }
+  else { if(loginForm) loginForm.style.display='block'; if(loggedBox) loggedBox.style.display='none'; if(plm) plm.style.display='block'; }
+  renderProfile();
+}
+function saveBio(){
+  var s=getSession(); if(!s){ alert("Login first!"); return; }
+  var bios=getBios(); bios[s]=document.getElementById('editBio').value.trim();
+  localStorage.setItem('ff_bios', JSON.stringify(bios)); alert("Bio saved!"); updateAuthUI();
+}
+function changePass(){
+  var s=getSession(); if(!s){ alert("Login first!"); return; }
+  var np=document.getElementById('newPass').value.trim(); if(!np){ alert("Write new password!"); return; }
+  var users=getUsers(); users[s]=np; saveUsers(users); alert("Password changed!"); document.getElementById('newPass').value="";
+}
+function deleteMyAcc(){
+  var s=getSession(); if(!s) return; if(!confirm("Delete your account + all your products?")) return;
+  var users=getUsers(); delete users[s]; saveUsers(users);
+  var bios=getBios(); delete bios[s]; localStorage.setItem('ff_bios', JSON.stringify(bios));
+  var pics=getPics(); delete pics[s]; localStorage.setItem('ff_pics', JSON.stringify(pics));
+  var kept=[]; var all=getListings(); for(var i=0;i<all.length;i++){ if(all[i].seller!=s) kept.push(all[i]); }
+  saveListings(kept); localStorage.removeItem('ff_session'); updateAuthUI(); renderListings(); alert("Account deleted!");
+}
+function postListing(){
+  var s=getSession(); if(!s){ alert("Login first! Go to Profile and Sign Up."); goTab('profile'); return; }
+  var desc=document.getElementById('sellDesc').value.trim();
+  var title=document.getElementById('sellTitle').value.trim()||"New Product";
+  var price=document.getElementById('sellPrice').value.trim()||"DM for price";
+  var sense=document.getElementById('sellSense').value.trim();
+  var cat=document.getElementById('sellCat').value;
+  if(!tempMedia && !desc){ alert("Upload a pic/video OR write something!"); return; }
   var list=getListings();
+  list.unshift({id:Date.now(), seller:s, title:title, price:price, sense:sense, desc:desc, cat:cat, media:tempMedia, mediaType:tempMediaType, time:new Date().toLocaleString(), likes:0});
+  saveListings(list);
+  document.getElementById('postMsg').textContent="Posted! Going to Feed...";
+  document.getElementById('sellTitle').value=""; document.getElementById('sellPrice').value=""; document.getElementById('sellSense').value=""; document.getElementById('sellDesc').value=""; document.getElementById('sellFile').value=""; document.getElementById('filePreview').innerHTML=""; tempMedia=""; tempMediaType="";
+  setTimeout(function(){ document.getElementById('postMsg').textContent=""; goTab('feed'); }, 500);
+}
+function deleteListing(id){
+  var s=getSession(); var list=getListings(); var item=null;
+  for(var i=0;i<list.length;i++){ if(list[i].id==id) item=list[i]; }
+  if(!item || item.seller!=s){ alert("Only seller can delete!"); return; }
+  if(!confirm("Delete this post?")) return;
+  var kept=[]; for(var j=0;j<list.length;j++){ if(list[j].id!=id) kept.push(list[j]); }
+  saveListings(kept); updateAuthUI(); renderListings(); renderProfile();
+}
+function editListing(id){
+  var s=getSession(); var list=getListings(); var item=null;
+  for(var i=0;i<list.length;i++){ if(list[i].id==id) item=list[i]; }
+  if(!item || item.seller!=s){ alert("Only seller can edit!"); return; }
+  var newTitle = prompt("Edit Title:", item.title); if(newTitle===null) return;
+  var newPrice = prompt("Edit Price:", item.price); if(newPrice===null) return;
+  var newDesc = prompt("Edit Description:", item.desc); if(newDesc===null) return;
+  var newSense = prompt("Edit Sense (optional):", item.sense||""); if(newSense===null) return;
+  item.title=newTitle; item.price=newPrice; item.desc=newDesc; item.sense=newSense;
+  saveListings(list); alert("Post updated!"); updateAuthUI(); renderListings(); renderProfile();
+}
+function toggleLike(id){
+  var list=getListings(); var it=null;
+  for(var i=0;i<list.length;i++){ if(list[i].id==id) it=list[i]; }
+  if(!it) return; it.likes=(it.likes||0)+1; saveListings(list); renderListings();
+}
+function viewItem(id){
+  var list=getListings(); var it=null;
+  for(var i=0;i<list.length;i++){ if(list[i].id==id) it=list[i]; }
+  if(!it) return;
+  alert(it.title+"\n\nSeller: @"+it.seller+"\nCategory: "+(it.cat||'')+"\nPrice: "+it.price+"\n\n"+(it.desc||'')+(it.sense ? "\n\nSense: "+it.sense : "")+"\n\nTo buy, DM seller");
+}
+function copyText(txt){ if(navigator.clipboard){ navigator.clipboard.writeText(txt); alert("Copied!\n\n"+txt); } else { prompt("Copy:", txt); } }
+function renderListings(){
+  var list=getListings(); var s=getSession();
   var q = document.getElementById('webSearchInput').value.toLowerCase();
   var sort = document.getElementById('sortSelect').value;
   var filtered=[];
@@ -144,14 +284,46 @@ function renderListings(){
   var area=document.getElementById('listingsArea');
   var emptyEl=document.getElementById('emptyShop');
   if(emptyEl) emptyEl.style.display = filtered.length==0 ? 'block' : 'none';
+  var pics=getPics();
   var html="";
   for(var k=0;k<filtered.length;k++){
     var it=filtered[k];
+    var sellerPic = pics[it.seller] ? '<img src="'+pics[it.seller]+'">' : it.seller.charAt(0).toUpperCase();
     var mediaHtml="";
     if(it.media){ if(it.mediaType=='video') mediaHtml='<video class="mainImg" controls src="'+it.media+'"></video>'; else mediaHtml='<img class="mainImg" src="'+it.media+'">'; }
-    html+='<div class="feedPost"><div class="feedHead"><div class="feedAvatar">'+it.seller.charAt(0).toUpperCase()+'</div><div><b>@'+it.seller+'</b><br><span style="font-size:11px; color:#888;">'+(it.time||'')+' • '+(it.cat||'')+'</span></div></div>'+mediaHtml+'<div class="feedBody"><h3 style="margin:0;">'+it.title+'</h3><p style="color:#ff3d00; font-weight:bold;">'+it.price+'</p><p style="font-size:14px; line-height:1.6;">'+(it.desc||'')+'</p></div></div>';
+    else mediaHtml='<div style="height:200px; background:#222; display:flex; align-items:center; justify-content:center; font-size:40px;">📦</div>';
+    var sellerBtns = (it.seller==s) ? '<button type="button" class="editBtn" onclick="editListing('+it.id+')">EDIT</button><button type="button" class="delBtn" onclick="deleteListing('+it.id+')">DELETE MY POST</button>' : '';
+    var copyBtn = it.sense ? '<button type="button" class="likeBtn" style="background:#00c853; color:#fff;" onclick="copyText(\''+it.sense.replace(/'/g,"")+'\')">COPY SENSE</button>' : '';
+    html+='<div class="feedPost"><div class="feedHead"><div class="feedAvatar">'+sellerPic+'</div><div style="flex:1;"><b>@'+it.seller+'</b><br><span style="font-size:11px; color:#888;">'+(it.time||'')+' • '+(it.cat||'')+'</span></div><span style="font-size:12px; color:#ff6a00; font-weight:bold;">'+it.price+'</span></div>'+mediaHtml+'<div class="feedBody"><button type="button" class="likeBtn" onclick="toggleLike('+it.id+')">🤍 '+(it.likes||0)+' Likes</button><button type="button" class="likeBtn" onclick="viewItem('+it.id+')">🛒 BUY</button>'+sellerBtns+copyBtn+'<h3 style="margin-top:10px;">'+it.title+'</h3><p style="font-size:14px; line-height:1.6;"><b>@'+it.seller+'</b> '+(it.desc||'')+(it.sense ? '<br><br><b>Sense:</b> '+it.sense : '')+'</p></div></div>';
   }
   if(area) area.innerHTML=html;
+}
+function renderProfile(){
+  var s=getSession();
+  var nameEl=document.getElementById('profileName');
+  var bioEl=document.getElementById('profileBio');
+  var statsEl=document.getElementById('profileStats');
+  var postsEl=document.getElementById('myPostsList');
+  var avEl=document.getElementById('profileAvatar');
+  if(!s){
+    if(nameEl) nameEl.textContent=""; if(bioEl) bioEl.textContent=""; if(statsEl) statsEl.textContent=""; if(postsEl) postsEl.innerHTML=""; if(avEl) avEl.innerHTML="?";
+    return;
+  }
+  var bios=getBios(); var pics=getPics(); var all=getListings(); var list=[];
+  for(var i=0;i<all.length;i++){ if(all[i].seller==s) list.push(all[i]); }
+  if(nameEl) nameEl.textContent="@"+s;
+  if(bioEl) bioEl.textContent=bios[s]||"No bio yet";
+  if(statsEl) statsEl.textContent=list.length+" Products | Seller";
+  if(avEl){ if(pics[s]) avEl.innerHTML='<img src="'+pics[s]+'">'; else avEl.textContent=s.charAt(0).toUpperCase(); }
+  var editBio=document.getElementById('editBio'); if(editBio) editBio.value=bios[s]||"";
+  var listHtml="";
+  for(var j=0;j<list.length;j++){
+    var it2=list[j];
+    var thumb = it2.media ? (it2.mediaType=='video' ? '<video src="'+it2.media+'"></video>' : '<img src="'+it2.media+'">') : '<div style="width:60px; height:60px; background:#222; border-radius:10px; display:flex; align-items:center; justify-content:center;">📦</div>';
+    listHtml+='<div class="myItem">'+thumb+'<div style="flex:1; min-width:0;"><b style="font-size:14px;">'+it2.title+'</b><br><span style="font-size:13px; color:#ff3d00; font-weight:bold;">'+it2.price+'</span><br><span style="font-size:12px; color:#888;">'+(it2.cat||'')+'</span></div><button type="button" class="editBtn" onclick="editListing('+it2.id+')">EDIT</button><button type="button" class="delBtn" onclick="deleteListing('+it2.id+')">DELETE</button></div>';
+  }
+  if(list.length==0) listHtml='<p style="color:#888; font-size:13px;">No products yet. Press + SELL to post!</p>';
+  if(postsEl) postsEl.innerHTML=listHtml;
 }
 function generateSense(){
   var ram = document.getElementById('ramSelect').value;
@@ -174,8 +346,28 @@ function copySense(){
   if(navigator.clipboard){ navigator.clipboard.writeText(lastSenseText); document.getElementById('copyMsg').textContent = "Copied! Paste in FF."; }
   else { prompt("Copy:", lastSenseText); }
 }
+document.getElementById('sellFile').addEventListener('change', function(e){
+  var f=e.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(ev){
+    tempMedia=ev.target.result;
+    tempMediaType = f.type.indexOf('video')>=0 ? 'video' : 'image';
+    var prev=document.getElementById('filePreview');
+    if(tempMediaType=='video') prev.innerHTML='<video src="'+tempMedia+'" controls style="width:100%; max-height:250px; border-radius:12px; margin-top:8px;"></video>';
+    else prev.innerHTML='<img src="'+tempMedia+'" style="width:100%; max-height:250px; object-fit:cover; border-radius:12px; margin-top:8px;">';
+  };
+  r.readAsDataURL(f);
+});
+document.getElementById('editPic').addEventListener('change', function(e){
+  var s=getSession(); if(!s){ alert("Login first!"); return; }
+  var f=e.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(ev){ var pics=getPics(); pics[s]=ev.target.result; localStorage.setItem('ff_pics', JSON.stringify(pics)); alert("Profile pic changed!"); updateAuthUI(); renderProfile(); };
+  r.readAsDataURL(f);
+});
 document.getElementById('webSearchInput').addEventListener('input', renderListings);
 document.getElementById('sortSelect').addEventListener('change', renderListings);
+updateAuthUI();
 renderListings();
 </script>
 </body>
