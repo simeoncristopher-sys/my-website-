@@ -6,17 +6,22 @@
 <style>
 body { background:#111; color:white; font-family:sans-serif; margin:0; padding:15px; text-align:center; }
 h1 { color:orange; font-size:32px; margin-bottom:5px; }
+.nav { display:flex; gap:10px; margin:10px 0; }
+.nav button { background:#333; color:white; border:2px solid #555; }
+.nav button.active { background:orange; color:black; border-color:orange; }
 .card { background:#222; border:2px solid #333; border-radius:15px; padding:15px; margin:15px 0; text-align:left; }
 .card h2 { margin:0; color:#ffcc00; font-size:18px; }
 button { background:orange; color:black; border:none; padding:12px 20px; border-radius:10px; font-weight:bold; margin-top:10px; width:100%; font-size:15px; }
 .copyBtn { background:#00ff00; color:black; }
 .instaBtn { background:#E1306C; color:white; }
+.logoutBtn { background:#333; color:white; border:1px solid #555; }
 .values { background:#111; padding:10px; border-radius:10px; margin-top:10px; font-size:14px; line-height:1.9; }
-input, select { width:90%; padding:12px; margin:10px 0; border-radius:10px; border:none; }
+input, select, textarea { width:90%; padding:12px; margin:10px 0; border-radius:10px; border:none; background:white; color:black; }
 #result, #hudResult, #onetapResult { display:none; background:#003300; border:2px solid #00ff00; border-radius:15px; padding:15px; margin:15px 0; text-align:left; }
 #chatBox { background:#111; height:280px; overflow:auto; padding:10px; border-radius:10px; text-align:left; font-size:14px; }
 .msg { margin:8px 0; }
 .quick { background:#333; color:white; border:1px solid #555; padding:8px 12px; border-radius:20px; margin:4px; font-size:12px; width:auto; display:inline-block; }
+.langBar { background:#222; border:2px solid #ffcc00; border-radius:15px; padding:12px; margin:10px 0; }
 .sectionTitle { color:orange; font-size:20px; margin:25px 0 5px 0; }
 ul { line-height:1.9; font-size:14px; }
 .phone { position:relative; width:100%; height:260px; background:#000; border:3px solid #555; border-radius:20px; overflow:hidden; margin:10px 0; }
@@ -29,132 +34,275 @@ ul { line-height:1.9; font-size:14px; }
 .btnScope { width:48px; height:48px; background:#aa00ff; }
 .btnJoy { width:70px; height:70px; background:rgba(255,255,255,0.2); border:2px dashed white; }
 .btnAim { width:55px; height:55px; background:rgba(255,255,255,0.15); border:2px dashed #ffcc00; color:#ffcc00; }
-.langBar { background:#222; border:2px solid #ffcc00; border-radius:15px; padding:12px; margin:10px 0; }
+.listing { background:#222; border:2px solid #333; border-radius:15px; padding:12px; margin:12px 0; text-align:left; }
+.listing img, .listing video { width:100%; border-radius:10px; margin-top:8px; }
+.priceTag { background:#00ff00; color:black; padding:4px 10px; border-radius:20px; font-weight:bold; font-size:13px; display:inline-block; }
+.sellerTag { background:#ffcc00; color:black; padding:3px 8px; border-radius:10px; font-size:12px; font-weight:bold; }
+.tabBtn { background:#333; color:white; border:1px solid #555; width:49%; display:inline-block; }
+.tabBtn.active { background:orange; color:black; }
 </style>
 </head>
 <body>
-<h1 data-t="title">🔥 CUSTOM SENSE</h1>
+<h1 data-t="title">CUSTOM SENSE</h1>
 <p data-t="subtitle">FF Only! Sense + Visual HUD + Every Language!</p>
 
+<div class="nav">
+<button id="btnHome" class="active" onclick="showPage('home')">HOME</button>
+<button id="btnStore" onclick="showPage('store')">STORE / SELL</button>
+</div>
+
+<!-- HOME -->
+<div id="page-home">
 <div class="langBar">
-<h2 style="color:#ffcc00; margin:0;" data-t="langTitle">🌍 Choose Language</h2>
+<h2 style="color:#ffcc00; margin:0;" data-t="langTitle">Choose Language</h2>
 <select id="lang" onchange="changeLang()">
-<option value="en">🇺🇸 English</option>
-<option value="ur">🇵🇰 Urdu (Roman)</option>
-<option value="ur-pk">🇵🇰 اردو</option>
-<option value="hi">🇮🇳 Hindi</option>
-<option value="hi-roman">🇮🇳 Hinglish</option>
-<option value="ar">🇸🇦 Arabic</option>
-<option value="bn">🇧🇩 Bengali</option>
-<option value="id">🇮🇩 Indonesian</option>
-<option value="pt">🇧🇷 Portuguese</option>
-<option value="es">🇪🇸 Spanish</option>
-<option value="fr">🇫🇷 French</option>
-<option value="tr">🇹🇷 Turkish</option>
-<option value="ne">🇳🇵 Nepali</option>
-<option value="pa">🇵🇰 Punjabi</option>
-<option value="ps">🇦🇫 Pashto</option>
+<option value="en">English</option>
+<option value="ur">Urdu (Roman)</option>
+<option value="ur-pk">Urdu Script</option>
+<option value="hi">Hindi</option>
+<option value="hi-roman">Hinglish</option>
+<option value="ar">Arabic</option>
+<option value="bn">Bengali</option>
+<option value="id">Indonesian</option>
+<option value="pt">Portuguese</option>
+<option value="es">Spanish</option>
+<option value="fr">French</option>
+<option value="tr">Turkish</option>
+<option value="ne">Nepali</option>
+<option value="pa">Punjabi</option>
+<option value="ps">Pashto</option>
 </select>
-<p id="langMsg" style="font-size:13px; color:#00ff00;">Language: English - Full page changed!</p>
+<p id="langMsg" style="font-size:13px; color:#00ff00;">Language: English - Full page will change!</p>
 </div>
 
 <div class="card" style="text-align:center; border-color:orange;">
-<h2 data-t="genTitle">🎯 1. Custom Sense Generator</h2>
+<h2 data-t="genTitle">1. Custom Sense Generator</h2>
 <input id="phone" placeholder="Your Phone - e.g. A16"><br>
 <select id="ram"><option>2GB</option><option>3GB</option><option>4GB</option><option>5GB</option><option>6GB</option><option>8GB+</option></select><br>
 <select id="style"><option>Rush / Close Range</option><option>Clash Squad</option><option>Sniper / Long Range</option><option>Balanced</option></select><br>
 <button onclick="makeSense()" data-t="genBtn">GENERATE MY CUSTOM SENSE</button>
 </div>
-<div id="result"><h2 style="color:#00ff00;" data-t="readyTitle">✅ YOUR CUSTOM SENSE IS READY!</h2><div id="resultValues" class="values"></div><button class="copyBtn" onclick="copySense()" data-t="copySense">📋 COPY MY SENSE</button></div>
+<div id="result"><h2 style="color:#00ff00;" data-t="readyTitle">YOUR CUSTOM SENSE IS READY!</h2><div id="resultValues" class="values"></div><button class="copyBtn" onclick="copySense()" data-t="copySense">COPY MY SENSE</button></div>
 
 <div class="card" style="text-align:center; border-color:#ff0000;">
-<h2 data-t="onetapTitle">🔥 2. One-Tap Sense</h2>
+<h2 data-t="onetapTitle">2. One-Tap Sense</h2>
 <select id="onetapRam"><option>2GB</option><option>3GB</option><option>4GB</option><option>5GB</option><option>6GB</option><option>8GB+</option></select><br>
 <button onclick="makeOneTap()" data-t="onetapBtn">GET MY ONE-TAP SENSE</button>
 </div>
-<div id="onetapResult"><h2 style="color:#00ff00;" data-t="onetapReady">🔥 YOUR ONE-TAP SENSE!</h2><div id="onetapValues" class="values"></div><button class="copyBtn" onclick="copyOneTap()" data-t="copyOnetap">📋 COPY ONE-TAP SENSE</button></div>
+<div id="onetapResult"><h2 style="color:#00ff00;" data-t="onetapReady">YOUR ONE-TAP SENSE!</h2><div id="onetapValues" class="values"></div><button class="copyBtn" onclick="copyOneTap()" data-t="copyOnetap">COPY ONE-TAP SENSE</button></div>
 
 <div class="card" style="text-align:center; border-color:#00ffff;">
-<h2 data-t="hudTitle">🎮 3. Custom HUD - SEE Where Buttons Go!</h2>
+<h2 data-t="hudTitle">3. Custom HUD - SEE Where Buttons Go!</h2>
 <select id="fingers"><option>2 Fingers - Thumb Only</option><option>3 Fingers - 2 Thumb + 1 Index</option><option>4 Fingers - Claw</option><option>5 Fingers - Full Claw Pro</option></select><br>
 <button onclick="makeHUD()" data-t="hudBtn">SHOW MY CONTROL PICTURE</button>
 </div>
-<div id="hudResult"><h2 style="color:#00ff00;" data-t="hudReady">🎮 YOUR CONTROL PICTURE!</h2><div id="hudVisual"></div><div id="hudValues" class="values"></div><p id="hudTip"></p><button class="copyBtn" onclick="copyHUD()" data-t="copyHud">📋 COPY MY HUD</button></div>
+<div id="hudResult"><h2 style="color:#00ff00;" data-t="hudReady">YOUR CONTROL PICTURE!</h2><div id="hudVisual"></div><div id="hudValues" class="values"></div><p id="hudTip"></p><button class="copyBtn" onclick="copyHUD()" data-t="copyHud">COPY MY HUD</button></div>
 
 <div class="card">
-<h2 data-t="helpTitle">🆘 4. Sense Help - Ask Anything</h2>
-<p data-t="helpDesc">Ask about: sense, one-tap, HUD, fingers, guns, characters, diamonds, top-up, bundles, custom room, recording, lag, rank, graphics, redeem, and more!</p>
+<h2 data-t="helpTitle">4. Sense Help - Ask Anything</h2>
+<p data-t="helpDesc">Ask about: sense, one-tap, HUD, fingers, lag, rank, and more!</p>
 <button class="quick" onclick="quickAsk('my sense is too fast')" data-t="q1">Sense fast?</button>
 <button class="quick" onclick="quickAsk('how to one tap')" data-t="q2">One-Tap?</button>
 <button class="quick" onclick="quickAsk('how many fingers should i play')" data-t="q3">Fingers?</button>
-<button class="quick" onclick="quickAsk('best gun')">Best Gun?</button>
-<button class="quick" onclick="quickAsk('how to get diamonds')">Diamonds?</button>
 <button class="quick" onclick="quickAsk('my game is lagging')">Lag?</button>
-<div id="chatBox"><div class="msg" id="welcomeMsg"><b>Helper:</b> Hi! Ask me anything about FF - sense, one-tap, HUD, fingers, guns, characters, diamonds, lag, rank, graphics, and more! In ANY language!</div></div>
+<div id="chatBox"><div class="msg" id="welcomeMsg"><b>Helper:</b> Hi! Ask me anything about FF - sense, one-tap, HUD, fingers, lag, rank, and more! In ANY language!</div></div>
 <input id="helpInput" placeholder="Ask ANYTHING in ANY language..."><br>
 <button onclick="askAI()" data-t="sendBtn">SEND</button>
 <p style="text-align:center; margin-top:15px;" data-t="stillNeed">Still need me?</p>
-<button class="instaBtn" onclick="reportInsta()">📸 REPORT ON 【entity-IG¦canonical_name=IG】 @hacksproxy</button>
+<button class="instaBtn" onclick="reportInsta()">REPORT ON 【entity-IG¦canonical_name=IG】 @hacksproxy</button>
 </div>
 
-<h2 class="sectionTitle" data-t="presetTitle">📱 5. Presets</h2>
-<div class="card"><h2>Low-End - 2GB / 3GB</h2><div class="values">General: 180<br>Red Dot: 175<br>2x: 170<br>4x: 165<br>Sniper: 150</div><button class="copyBtn" onclick="copyText('General: 180, Red Dot: 175, 2x: 170, 4x: 165, Sniper: 150')">📋 COPY</button></div>
-<div class="card"><h2>Mid - 4GB / 5GB</h2><div class="values">General: 190<br>Red Dot: 185<br>2x: 180<br>4x: 175<br>Sniper: 160</div><button class="copyBtn" onclick="copyText('General: 190, Red Dot: 185, 2x: 180, 4x: 175, Sniper: 160')">📋 COPY</button></div>
-<div class="card"><h2>High - 6GB / 8GB+</h2><div class="values">General: 195<br>Red Dot: 190<br>2x: 185<br>4x: 180<br>Sniper: 165</div><button class="copyBtn" onclick="copyText('General: 195, Red Dot: 190, 2x: 185, 4x: 180, Sniper: 165')">📋 COPY</button></div>
-<h2 class="sectionTitle" data-t="gunTitle">🔫 6. Best Guns</h2>
+<h2 class="sectionTitle" data-t="presetTitle">5. Presets</h2>
+<div class="card"><h2>Low-End - 2GB / 3GB</h2><div class="values">General: 180<br>Red Dot: 175<br>2x: 170<br>4x: 165<br>Sniper: 150</div><button class="copyBtn" onclick="copyText('General: 180, Red Dot: 175, 2x: 170, 4x: 165, Sniper: 150')">COPY</button></div>
+<div class="card"><h2>Mid - 4GB / 5GB</h2><div class="values">General: 190<br>Red Dot: 185<br>2x: 180<br>4x: 175<br>Sniper: 160</div><button class="copyBtn" onclick="copyText('General: 190, Red Dot: 185, 2x: 180, 4x: 175, Sniper: 160')">COPY</button></div>
+<div class="card"><h2>High - 6GB / 8GB+</h2><div class="values">General: 195<br>Red Dot: 190<br>2x: 185<br>4x: 180<br>Sniper: 165</div><button class="copyBtn" onclick="copyText('General: 195, Red Dot: 190, 2x: 185, 4x: 180, Sniper: 165')">COPY</button></div>
+<h2 class="sectionTitle" data-t="gunTitle">6. Best Guns</h2>
 <div class="card"><ul><li>Close: M1887 + MP40</li><li>Mid: AK47 + M4A1</li><li>Long: AWM + M82B</li></ul></div>
-<h2 class="sectionTitle" data-t="charTitle">👤 7. Best Characters</h2>
+<h2 class="sectionTitle" data-t="charTitle">7. Best Characters</h2>
 <div class="card"><ul><li>【entity-Alok¦canonical_name=Alok】, Chrono, K, 【entity-Wukong¦canonical_name=Wukong】 - Combo: 【entity-Alok¦canonical_name=Alok】 + Kelly + Hayato + Moco</li></ul></div>
-<h2 class="sectionTitle" data-t="gfxTitle">🎮 8. Graphics</h2>
+<h2 class="sectionTitle" data-t="gfxTitle">8. Graphics</h2>
 <div class="card"><ul><li>Low: Smooth, FPS High, Shadow OFF</li><li>High: Ultra HD, FPS Ultra</li></ul></div>
-<h2 class="sectionTitle" data-t="bundleTitle">👕 9. Bundles / Emotes</h2>
+<h2 class="sectionTitle" data-t="bundleTitle">9. Bundles / Emotes</h2>
 <div class="card"><ul><li>Hip Hop, Sakura, Criminal, Bunny - Emotes: Throne, Dab, One-Tap Emote</li></ul></div>
-<h2 class="sectionTitle" data-t="topupTitle">💎 10. Top-Up Prices</h2>
-<div class="card"><ul><li>100 Diamonds ~ Rs.160, 310 ~ Rs.480, 520 ~ Rs.800, 1060 ~ Rs.1600 - Buy ONLY in game!</li></ul></div>
-<h2 class="sectionTitle" data-t="roomTitle">🏠 11. Custom Room</h2>
-<div class="card"><ul><li>Mode > Custom Room > Create Room (need Card) - 1v1 = One-Tap Practice!</li></ul></div>
-<h2 class="sectionTitle" data-t="recordTitle">📹 12. Record for TikTok</h2>
-<div class="card"><ul><li>Swipe down > Screen Record, 720p, 30 FPS, Use 【entity-CapCut¦canonical_name=CapCut】</li></ul></div>
-<h2 class="sectionTitle">❓ FAQ</h2>
-<div class="card"><ul><li><b>Does this work on A16?</b> Yes, use 4GB preset.</li><li><b>How many settings?</b> Only 5: General, Red Dot, 2x, 4x, Sniper. No Gyro, No Free Look in FF.</li><li><b>How to copy?</b> Press COPY button.</li></ul></div>
-<div class="card" style="text-align:center;"><button class="instaBtn" onclick="reportInsta()">📸 @hacksproxy</button></div>
+<h2 class="sectionTitle" data-t="topupTitle">10. Top-Up Prices</h2>
+<div class="card"><ul><li>100 Diamonds - Rs.160, 310 - Rs.480, 520 - Rs.800, 1060 - Rs.1600 - Buy ONLY in game!</li></ul></div>
+<h2 class="sectionTitle" data-t="roomTitle">11. Custom Room</h2>
+<div class="card"><ul><li>Mode - Custom Room - Create Room (need Card) - 1v1 = Practice!</li></ul></div>
+<h2 class="sectionTitle" data-t="recordTitle">12. Record for Short Videos</h2>
+<div class="card"><ul><li>Swipe down - Screen Record, 720p, 30 FPS, Use editor app to trim and add slow-mo</li></ul></div>
+<h2 class="sectionTitle">FAQ</h2>
+<div class="card"><ul><li><b>How many settings?</b> Only 5: General, Red Dot, 2x, 4x, Sniper. No Gyro, No Free Look in FF.</li><li><b>How to copy?</b> Press COPY button.</li><li><b>Is it free?</b> Yes, all FREE.</li></ul></div>
+<div class="card" style="text-align:center;"><button class="instaBtn" onclick="reportInsta()">IG @hacksproxy</button></div>
+</div>
+
+<!-- STORE -->
+<div id="page-store" style="display:none;">
+<h2 style="color:#ffcc00;">STORE - BUY & SELL SENSE</h2>
+<p style="color:#aaa; font-size:13px;">Make your acc, login anytime, post your sense with picture / video and sell it!</p>
+<div id="authBox" class="card">
+<h2>My Account - Login / Sign Up</h2>
+<div id="loginForm">
+<input id="authUser" placeholder="Username - e.g. proplayer123"><br>
+<input id="authPass" type="password" placeholder="Password"><br>
+<button onclick="doSignup()">SIGN UP - MAKE NEW ACC</button>
+<button onclick="doLogin()" style="background:#00ff00;">LOGIN TO MY ACC</button>
+<p id="authMsg" style="font-size:13px; color:#ffcc00;"></p>
+</div>
+<div id="loggedInBox" style="display:none;">
+<p>Logged in as: <b id="myName" style="color:#00ff00;"></b></p>
+<p id="myStats" style="font-size:13px; color:#aaa;"></p>
+<button class="logoutBtn" onclick="doLogout()">LOG OUT</button>
+</div>
+</div>
+<div id="sellBox" class="card" style="display:none; border-color:#00ff00;">
+<h2>SELL YOUR SENSE - Post Picture / Video</h2>
+<input id="sellTitle" placeholder="Title - e.g. My Sense for 4GB"><br>
+<input id="sellPrice" placeholder="Price - e.g. 200 Rs / 500 Rs / Free"><br>
+<textarea id="sellSense" rows="3" placeholder="Your Sense - e.g. General: 190, Red Dot: 185, 2x: 180, 4x: 175, Sniper: 160"></textarea><br>
+<textarea id="sellDesc" rows="2" placeholder="Description - e.g. Best for Rush, A16, tested in Clash Squad"></textarea><br>
+<p style="font-size:13px; color:#aaa;">Add Picture or Video of your gameplay / sense:</p>
+<input id="sellFile" type="file" accept="image/*,video/*" onchange="previewFile()"><br>
+<div id="filePreview"></div>
+<button onclick="postListing()" style="background:#00ff00;">POST MY SENSE FOR SALE</button>
+<p id="postMsg" style="font-size:13px; color:#00ff00;"></p>
+</div>
+<div id="notLoggedMsg" class="card" style="text-align:center;">
+<p>Login first to sell your sense!</p>
+<p style="font-size:13px; color:#aaa;">Make acc above, then you can post picture / video + price.</p>
+</div>
+<h2 style="color:orange; margin-top:20px;">ALL SENSE FOR SALE</h2>
+<div style="margin:10px 0;">
+<button class="tabBtn active" id="tabAll" onclick="filterList('all')">ALL</button>
+<button class="tabBtn" id="tabMine" onclick="filterList('mine')">MY POSTS</button>
+</div>
+<div id="listingsArea"></div>
+<div id="noListings" class="card" style="text-align:center;"><p>No sense for sale yet. Be the first to post!</p></div>
+<button class="instaBtn" onclick="reportInsta()">IG @hacksproxy</button>
+</div>
 
 <script>
+function showPage(p){
+  document.getElementById('page-home').style.display = p=='home' ? 'block' : 'none';
+  document.getElementById('page-store').style.display = p=='store' ? 'block' : 'none';
+  document.getElementById('btnHome').className = p=='home' ? 'active' : '';
+  document.getElementById('btnStore').className = p=='store' ? 'active' : '';
+  if(p=='store') renderListings();
+}
+function getUsers(){ try{ return JSON.parse(localStorage.getItem('ff_users')||'{}'); }catch(e){ return {}; } }
+function saveUsers(u){ localStorage.setItem('ff_users', JSON.stringify(u)); }
+function getSession(){ try{ return localStorage.getItem('ff_session')||''; }catch(e){ return ''; } }
+function setSession(u){ localStorage.setItem('ff_session', u); }
+function doSignup(){
+  var u=document.getElementById('authUser').value.trim(); var p=document.getElementById('authPass').value.trim();
+  if(!u||!p){ document.getElementById('authMsg').innerHTML="Write username + password first!"; return; }
+  var users=getUsers(); if(users[u]){ document.getElementById('authMsg').innerHTML="This username already exists! Try Login."; return; }
+  users[u]=p; saveUsers(users); setSession(u); updateAuthUI(); document.getElementById('authMsg').innerHTML="Acc created! Welcome "+u+" - You are logged in!";
+}
+function doLogin(){
+  var u=document.getElementById('authUser').value.trim(); var p=document.getElementById('authPass').value.trim();
+  var users=getUsers(); if(users[u] && users[u]==p){ setSession(u); updateAuthUI(); document.getElementById('authMsg').innerHTML="Welcome back "+u+"!"; }
+  else { document.getElementById('authMsg').innerHTML="Wrong username or password! If new, press SIGN UP."; }
+}
+function doLogout(){ localStorage.removeItem('ff_session'); updateAuthUI(); document.getElementById('authMsg').innerHTML="Logged out. Login anytime!"; }
+function updateAuthUI(){
+  var s=getSession();
+  var listings=getListings(); var mine=listings.filter(function(x){ return x.seller==s; });
+  if(s){
+    document.getElementById('loginForm').style.display='none';
+    document.getElementById('loggedInBox').style.display='block';
+    document.getElementById('myName').innerHTML=s;
+    document.getElementById('myStats').innerHTML="Your posts: "+mine.length+" | Login anytime with your username + password";
+    document.getElementById('sellBox').style.display='block';
+    document.getElementById('notLoggedMsg').style.display='none';
+  } else {
+    document.getElementById('loginForm').style.display='block';
+    document.getElementById('loggedInBox').style.display='none';
+    document.getElementById('sellBox').style.display='none';
+    document.getElementById('notLoggedMsg').style.display='block';
+  }
+}
+var tempMedia="", tempMediaType="";
+function previewFile(){
+  var f=document.getElementById('sellFile').files[0]; if(!f) return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    tempMedia=e.target.result; tempMediaType=f.type.indexOf('video')>=0 ? 'video' : 'image';
+    if(tempMediaType=='video') document.getElementById('filePreview').innerHTML='<video controls src="'+tempMedia+'" style="width:100%; border-radius:10px;"></video>';
+    else document.getElementById('filePreview').innerHTML='<img src="'+tempMedia+'" style="width:100%; border-radius:10px;">';
+  };
+  reader.readAsDataURL(f);
+}
+function getListings(){ try{ return JSON.parse(localStorage.getItem('ff_listings')||'[]'); }catch(e){ return []; } }
+function saveListings(l){ localStorage.setItem('ff_listings', JSON.stringify(l)); }
+var currentFilter='all';
+function filterList(f){
+  currentFilter=f;
+  document.getElementById('tabAll').className='tabBtn '+(f=='all'?'active':'');
+  document.getElementById('tabMine').className='tabBtn '+(f=='mine'?'active':'');
+  renderListings();
+}
+function postListing(){
+  var s=getSession(); if(!s){ alert("Login first!"); return; }
+  var title=document.getElementById('sellTitle').value.trim();
+  var price=document.getElementById('sellPrice').value.trim()||"Free";
+  var sense=document.getElementById('sellSense').value.trim();
+  var desc=document.getElementById('sellDesc').value.trim();
+  if(!title){ alert("Write Title first!"); return; }
+  var list=getListings();
+  list.unshift({id:Date.now(), seller:s, title:title, price:price, sense:sense, desc:desc, media:tempMedia, mediaType:tempMediaType, time:new Date().toLocaleString()});
+  saveListings(list);
+  document.getElementById('postMsg').innerHTML="Posted! Your sense is now for sale!";
+  document.getElementById('sellTitle').value=""; document.getElementById('sellPrice').value=""; document.getElementById('sellSense').value=""; document.getElementById('sellDesc').value=""; document.getElementById('sellFile').value=""; document.getElementById('filePreview').innerHTML=""; tempMedia=""; tempMediaType="";
+  updateAuthUI(); renderListings();
+}
+function deleteListing(id){
+  var s=getSession(); var list=getListings(); var item=list.find(function(x){ return x.id==id; });
+  if(!item || item.seller!=s){ alert("Only seller can delete!"); return; }
+  if(!confirm("Delete this post?")) return;
+  saveListings(list.filter(function(x){ return x.id!=id; })); updateAuthUI(); renderListings();
+}
+function buyListing(seller, title){
+  alert("To buy: "+title+"\nSeller: "+seller+"\n\nDM seller on IG or contact @hacksproxy to buy!");
+}
+function renderListings(){
+  var list=getListings(); var s=getSession();
+  if(currentFilter=='mine') list=list.filter(function(x){ return x.seller==s; });
+  var area=document.getElementById('listingsArea');
+  document.getElementById('noListings').style.display = list.length==0 ? 'block' : 'none';
+  var html="";
+  for(var i=0;i<list.length;i++){
+    var it=list[i];
+    var mediaHtml="";
+    if(it.media){ if(it.mediaType=='video') mediaHtml='<video controls src="'+it.media+'"></video>'; else mediaHtml='<img src="'+it.media+'">'; }
+    var delBtn = (it.seller==s) ? '<button class="logoutBtn" onclick="deleteListing('+it.id+')">DELETE MY POST</button>' : '';
+    html+='<div class="listing"><span class="sellerTag">@'+it.seller+'</span> <span style="font-size:11px; color:#aaa;">'+(it.time||'')+'</span><h3 style="margin:8px 0;">'+it.title+'</h3><span class="priceTag">'+it.price+'</span><p style="font-size:13px; line-height:1.7; margin:8px 0;"><b>Sense:</b> '+(it.sense||'Ask seller')+'<br>'+(it.desc||'')+'</p>'+mediaHtml+'<button onclick="buyListing(\''+it.seller+'\', \''+it.title.replace(/'/g,'')+'\')">BUY THIS SENSE - CONTACT SELLER</button><button class="copyBtn" onclick="copyText(\''+(it.sense||'').replace(/'/g,'')+'\')">COPY SENSE</button>'+delBtn+'</div>';
+  }
+  area.innerHTML=html;
+}
 var lastSense="", lastOneTap="", lastHUD="";
 var step="start"; var userDevice="", userRam="", userStyle=""; var currentLang="en";
 var T = {
-en:{title:"🔥 CUSTOM SENSE",subtitle:"FF Only! Sense + Visual HUD + Every Language!",langTitle:"🌍 Choose Language",genTitle:"🎯 1. Custom Sense Generator",genBtn:"GENERATE MY CUSTOM SENSE",readyTitle:"✅ YOUR CUSTOM SENSE IS READY!",copySense:"📋 COPY MY SENSE",onetapTitle:"🔥 2. One-Tap Sense",onetapBtn:"GET MY ONE-TAP SENSE",onetapReady:"🔥 YOUR ONE-TAP SENSE!",copyOnetap:"📋 COPY ONE-TAP SENSE",hudTitle:"🎮 3. Custom HUD - SEE Where Buttons Go!",hudBtn:"SHOW MY CONTROL PICTURE",hudReady:"🎮 YOUR CONTROL PICTURE!",copyHud:"📋 COPY MY HUD",helpTitle:"🆘 4. Sense Help - Ask Anything",helpDesc:"Ask about: sense, one-tap, HUD, fingers, guns, characters, diamonds, top-up, bundles, custom room, recording, lag, rank, graphics, redeem, and more!",q1:"Sense fast?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"SEND",stillNeed:"Still need me?",presetTitle:"📱 5. Presets",gunTitle:"🔫 6. Best Guns",charTitle:"👤 7. Best Characters",gfxTitle:"🎮 8. Graphics",bundleTitle:"👕 9. Bundles / Emotes",topupTitle:"💎 10. Top-Up Prices",roomTitle:"🏠 11. Custom Room",recordTitle:"📹 12. Record for TikTok"},
-ur:{title:"🔥 CUSTOM SENSE",subtitle:"FF Sirf! Sense + Visual HUD + Har Zuban!",langTitle:"🌍 Zuban Chuno",genTitle:"🎯 1. Custom Sense Banao",genBtn:"MERA CUSTOM SENSE BANAO",readyTitle:"✅ TUMHARA CUSTOM SENSE TAYYAR HAI!",copySense:"📋 MERA SENSE COPY KARO",onetapTitle:"🔥 2. One-Tap Sense",onetapBtn:"MERA ONE-TAP SENSE LO",onetapReady:"🔥 TUMHARA ONE-TAP SENSE!",copyOnetap:"📋 ONE-TAP COPY KARO",hudTitle:"🎮 3. Custom HUD - Dekho Button Kahan Lagayen!",hudBtn:"MERI CONTROL PICTURE DIKHAO",hudReady:"🎮 TUMHARI CONTROL PICTURE!",copyHud:"📋 MERA HUD COPY KARO",helpTitle:"🆘 4. Sense Help - Kuch Bhi Poocho",helpDesc:"Poocho: sense, one-tap, HUD, fingers, guns, characters, diamonds, top-up, bundles, custom room, recording, lag, rank, graphics, redeem, aur bhi!",q1:"Sense tez hai?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"BHEJO",stillNeed:"Abhi bhi chahiye?",presetTitle:"📱 5. Presets",gunTitle:"🔫 6. Best Guns",charTitle:"👤 7. Best Characters",gfxTitle:"🎮 8. Graphics",bundleTitle:"👕 9. Bundles / Emotes",topupTitle:"💎 10. Top-Up Prices",roomTitle:"🏠 11. Custom Room",recordTitle:"📹 12. TikTok Ke Liye Record"},
-"ur-pk":{title:"🔥 کسٹم سینس",subtitle:"ایف ایف صرف! سینس + ویژول ایچ یو ڈی + ہر زبان!",langTitle:"🌍 زبان چنو",genTitle:"🎯 1. کسٹم سینس بناؤ",genBtn:"میرا کسٹم سینس بناؤ",readyTitle:"✅ تمہارا کسٹم سینس تیار ہے!",copySense:"📋 میرا سینس کاپی کرو",onetapTitle:"🔥 2. ون ٹیپ سینس",onetapBtn:"میرا ون ٹیپ سینس لو",onetapReady:"🔥 تمہارا ون ٹیپ سینس!",copyOnetap:"📋 ون ٹیپ کاپی کرو",hudTitle:"🎮 3. کسٹم ایچ یو ڈی - دیکھو بٹن کہاں لگائیں!",hudBtn:"میری کنٹرول پکچر دکھاؤ",hudReady:"🎮 تمہاری کنٹرول پکچر!",copyHud:"📋 میرا ایچ یو ڈی کاپی کرو",helpTitle:"🆘 4. سینس ہیلپ - کچھ بھی پوچھو",helpDesc:"پوچھو: سینس، ون ٹیپ، ایچ یو ڈی، فنگرز، گنز، کریکٹرز، ڈائمنڈز، ٹاپ اپ، بنڈلز، کسٹم روم، ریکارڈنگ، لیگ، رینک، گرافکس!",q1:"سینس تیز ہے؟",q2:"ون ٹیپ؟",q3:"فنگرز؟",sendBtn:"بھیجو",stillNeed:"ابھی بھی چاہیے؟",presetTitle:"📱 5. پری سیٹس",gunTitle:"🔫 6. بیسٹ گنز",charTitle:"👤 7. بیسٹ کریکٹرز",gfxTitle:"🎮 8. گرافکس",bundleTitle:"👕 9. بنڈلز / ایموٹس",topupTitle:"💎 10. ٹاپ اپ پرائس",roomTitle:"🏠 11. کسٹم روم",recordTitle:"📹 12. ٹک ٹاک کے لیے ریکارڈ"},
-hi:{title:"🔥 CUSTOM SENSE",subtitle:"FF Only! Sense + Visual HUD + Har Bhasha!",langTitle:"🌍 Bhasha Chuno",genTitle:"🎯 1. Custom Sense Banao",genBtn:"MERA CUSTOM SENSE BANAO",readyTitle:"✅ TUMHARA CUSTOM SENSE READY HAI!",copySense:"📋 MERA SENSE COPY KARO",onetapTitle:"🔥 2. One-Tap Sense",onetapBtn:"MERA ONE-TAP SENSE LO",onetapReady:"🔥 TUMHARA ONE-TAP SENSE!",copyOnetap:"📋 ONE-TAP COPY KARO",hudTitle:"🎮 3. Custom HUD - Dekho Button Kahan Lagaye!",hudBtn:"MERI CONTROL PICTURE DIKHAO",hudReady:"🎮 TUMHARI CONTROL PICTURE!",copyHud:"📋 MERA HUD COPY KARO",helpTitle:"🆘 4. Sense Help - Kuch Bhi Poocho",helpDesc:"Poocho: sense, one-tap, HUD, fingers, guns, characters, diamonds, top-up, bundles, custom room, recording, lag, rank, graphics!",q1:"Sense tez hai?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"BHEJO",stillNeed:"Abhi bhi chahiye?",presetTitle:"📱 5. Presets",gunTitle:"🔫 6. Best Guns",charTitle:"👤 7. Best Characters",gfxTitle:"🎮 8. Graphics",bundleTitle:"👕 9. Bundles / Emotes",topupTitle:"💎 10. Top-Up Prices",roomTitle:"🏠 11. Custom Room",recordTitle:"📹 12. TikTok Ke Liye Record"},
-"hi-roman":{title:"🔥 CUSTOM SENSE",subtitle:"FF Only! Sense + Visual HUD + Har Bhasha!",langTitle:"🌍 Bhasha Chuno",genTitle:"🎯 1. Custom Sense Banao",genBtn:"MERA CUSTOM SENSE BANAO",readyTitle:"✅ TUMHARA CUSTOM SENSE READY HAI!",copySense:"📋 MERA SENSE COPY KARO",onetapTitle:"🔥 2. One-Tap Sense",onetapBtn:"MERA ONE-TAP SENSE LO",onetapReady:"🔥 TUMHARA ONE-TAP SENSE!",copyOnetap:"📋 ONE-TAP COPY KARO",hudTitle:"🎮 3. Custom HUD - Dekho Button Kahan Lagaye!",hudBtn:"MERI CONTROL PICTURE DIKHAO",hudReady:"🎮 TUMHARI CONTROL PICTURE!",copyHud:"📋 MERA HUD COPY KARO",helpTitle:"🆘 4. Sense Help - Kuch Bhi Poocho",helpDesc:"Poocho: sense, one-tap, HUD, fingers, guns, characters, diamonds, top-up, bundles, custom room, recording, lag, rank, graphics!",q1:"Sense tez hai?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"BHEJO",stillNeed:"Abhi bhi chahiye?",presetTitle:"📱 5. Presets",gunTitle:"🔫 6. Best Guns",charTitle:"👤 7. Best Characters",gfxTitle:"🎮 8. Graphics",bundleTitle:"👕 9. Bundles / Emotes",topupTitle:"💎 10. Top-Up Prices",roomTitle:"🏠 11. Custom Room",recordTitle:"📹 12. TikTok Ke Liye Record"},
-ar:{title:"🔥 CUSTOM SENSE",subtitle:"FF فقط! حساسية + HUD مرئي + كل اللغات!",langTitle:"🌍 اختر اللغة",genTitle:"🎯 1. مولد الحساسية",genBtn:"اصنع حساسيتي",readyTitle:"✅ حساسيتك جاهزة!",copySense:"📋 انسخ حساسيتي",onetapTitle:"🔥 2. حساسية ون تاب",onetapBtn:"احصل على ون تاب",onetapReady:"🔥 حساسية ون تاب!",copyOnetap:"📋 انسخ ون تاب",hudTitle:"🎮 3. HUD مخصص - شاهد مكان الأزرار!",hudBtn:"أظهر صورة التحكم",hudReady:"🎮 صورة التحكم!",copyHud:"📋 انسخ HUD",helpTitle:"🆘 4. مساعدة الحساسية - اسأل أي شيء",helpDesc:"اسأل عن: الحساسية، ون تاب، HUD، الأصابع، الأسلحة، الشخصيات، الجواهر، الشحن، الحزم، الغرفة، التسجيل، اللاق، الرانك، الجرافيك!",q1:"الحساسية سريعة؟",q2:"ون تاب؟",q3:"أصابع؟",sendBtn:"إرسال",stillNeed:"ما زلت تحتاجني؟",presetTitle:"📱 5. إعدادات جاهزة",gunTitle:"🔫 6. أفضل الأسلحة",charTitle:"👤 7. أفضل الشخصيات",gfxTitle:"🎮 8. الجرافيك",bundleTitle:"👕 9. الحزم / الرقصات",topupTitle:"💎 10. أسعار الشحن",roomTitle:"🏠 11. غرفة مخصصة",recordTitle:"📹 12. تسجيل لتيك توك"},
-bn:{title:"🔥 CUSTOM SENSE",subtitle:"FF Only! Sense + Visual HUD + Sob Bhasha!",langTitle:"🌍 Bhasha Chuno",genTitle:"🎯 1. Custom Sense Banao",genBtn:"AMAR CUSTOM SENSE BANAO",readyTitle:"✅ TOMAR CUSTOM SENSE READY!",copySense:"📋 AMAR SENSE COPY KORO",onetapTitle:"🔥 2. One-Tap Sense",onetapBtn:"AMAR ONE-TAP SENSE NAO",onetapReady:"🔥 TOMAR ONE-TAP SENSE!",copyOnetap:"📋 ONE-TAP COPY KORO",hudTitle:"🎮 3. Custom HUD - Dekho Button Kothay!",hudBtn:"AMAR CONTROL PICTURE DEKHAO",hudReady:"🎮 TOMAR CONTROL PICTURE!",copyHud:"📋 AMAR HUD COPY KORO",helpTitle:"🆘 4. Sense Help - Jekono Kichu Jiggesh Koro",helpDesc:"Jiggesh koro: sense, one-tap, HUD, fingers, guns, characters, diamonds, top-up, bundles, custom room, recording, lag, rank, graphics!",q1:"Sense druto?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"PATHAO",stillNeed:"Aro lagbe?",presetTitle:"📱 5. Presets",gunTitle:"🔫 6. Best Guns",charTitle:"👤 7. Best Characters",gfxTitle:"🎮 8. Graphics",bundleTitle:"👕 9. Bundles / Emotes",topupTitle:"💎 10. Top-Up Prices",roomTitle:"🏠 11. Custom Room",recordTitle:"📹 12. TikTok Er Jonno Record"},
-id:{title:"🔥 CUSTOM SENSE",subtitle:"FF Saja! Sense + HUD Visual + Semua Bahasa!",langTitle:"🌍 Pilih Bahasa",genTitle:"🎯 1. Generator Sense Kustom",genBtn:"BUAT SENSE KUSTOM SAYA",readyTitle:"✅ SENSE KUSTOM KAMU SIAP!",copySense:"📋 SALIN SENSE SAYA",onetapTitle:"🔥 2. Sense One-Tap",onetapBtn:"DAPATKAN SENSE ONE-TAP SAYA",onetapReady:"🔥 SENSE ONE-TAP KAMU!",copyOnetap:"📋 SALIN ONE-TAP",hudTitle:"🎮 3. HUD Kustom - LIHAT Tombol Di Mana!",hudBtn:"TAMPILKAN GAMBAR KONTROL SAYA",hudReady:"🎮 GAMBAR KONTROL KAMU!",copyHud:"📋 SALIN HUD SAYA",helpTitle:"🆘 4. Bantuan Sense - Tanya Apa Saja",helpDesc:"Tanya: sense, one-tap, HUD, jari, senjata, karakter, diamond, top-up, bundle, custom room, rekam, lag, rank, grafik!",q1:"Sense terlalu cepat?",q2:"One-Tap?",q3:"Jari?",sendBtn:"KIRIM",stillNeed:"Masih butuh saya?",presetTitle:"📱 5. Preset",gunTitle:"🔫 6. Senjata Terbaik",charTitle:"👤 7. Karakter Terbaik",gfxTitle:"🎮 8. Grafik",bundleTitle:"👕 9. Bundle / Emote",topupTitle:"💎 10. Harga Top-Up",roomTitle:"🏠 11. Custom Room",recordTitle:"📹 12. Rekam Untuk TikTok"},
-pt:{title:"🔥 CUSTOM SENSE",subtitle:"Só FF! Sense + HUD Visual + Todos Idiomas!",langTitle:"🌍 Escolha o Idioma",genTitle:"🎯 1. Gerador de Sense",genBtn:"GERAR MEU SENSE",readyTitle:"✅ SEU SENSE ESTÁ PRONTO!",copySense:"📋 COPIAR MEU SENSE",onetapTitle:"🔥 2. Sense One-Tap",onetapBtn:"PEGAR MEU ONE-TAP",onetapReady:"🔥 SEU ONE-TAP!",copyOnetap:"📋 COPIAR ONE-TAP",hudTitle:"🎮 3. HUD Custom - VEJA Onde Vão os Botões!",hudBtn:"MOSTRAR MINHA IMAGEM",hudReady:"🎮 SUA IMAGEM!",copyHud:"📋 COPIAR MEU HUD",helpTitle:"🆘 4. Ajuda Sense - Pergunte Qualquer Coisa",helpDesc:"Pergunte: sense, one-tap, HUD, dedos, armas, personagens, diamantes, recarga, pacotes, sala, gravar, lag, rank, gráficos!",q1:"Sense rápido?",q2:"One-Tap?",q3:"Dedos?",sendBtn:"ENVIAR",stillNeed:"Ainda precisa de mim?",presetTitle:"📱 5. Presets",gunTitle:"🔫 6. Melhores Armas",charTitle:"👤 7. Melhores Personagens",gfxTitle:"🎮 8. Gráficos",bundleTitle:"👕 9. Pacotes / Emotes",topupTitle:"💎 10. Preços Top-Up",roomTitle:"🏠 11. Sala Custom",recordTitle:"📹 12. Gravar pro TikTok"},
-es:{title:"🔥 CUSTOM SENSE",subtitle:"¡Solo FF! Sense + HUD Visual + Todos los Idiomas!",langTitle:"🌍 Elige Idioma",genTitle:"🎯 1. Generador de Sense",genBtn:"GENERAR MI SENSE",readyTitle:"✅ ¡TU SENSE ESTÁ LISTO!",copySense:"📋 COPIAR MI SENSE",onetapTitle:"🔥 2. Sense One-Tap",onetapBtn:"CONSEGUIR MI ONE-TAP",onetapReady:"🔥 ¡TU ONE-TAP!",copyOnetap:"📋 COPIAR ONE-TAP",hudTitle:"🎮 3. HUD Custom - ¡MIRA Dónde Van los Botones!",hudBtn:"MOSTRAR MI IMAGEN",hudReady:"🎮 ¡TU IMAGEN!",copyHud:"📋 COPIAR MI HUD",helpTitle:"🆘 4. Ayuda Sense - Pregunta Lo Que Sea",helpDesc:"Pregunta: sense, one-tap, HUD, dedos, armas, personajes, diamantes, recarga, paquetes, sala, grabar, lag, rank, gráficos!",q1:"¿Sense rápido?",q2:"¿One-Tap?",q3:"¿Dedos?",sendBtn:"ENVIAR",stillNeed:"¿Aún me necesitas?",presetTitle:"📱 5. Presets",gunTitle:"🔫 6. Mejores Armas",charTitle:"👤 7. Mejores Personajes",gfxTitle:"🎮 8. Gráficos",bundleTitle:"👕 9. Paquetes / Emotes",topupTitle:"💎 10. Precios Top-Up",roomTitle:"🏠 11. Sala Custom",recordTitle:"📹 12. Grabar para TikTok"},
-fr:{title:"🔥 CUSTOM SENSE",subtitle:"FF Seulement! Sense + HUD Visuel + Toutes Langues!",langTitle:"🌍 Choisir Langue",genTitle:"🎯 1. Générateur Sense",genBtn:"GÉNÉRER MON SENSE",readyTitle:"✅ TON SENSE EST PRÊT!",copySense:"📋 COPIER MON SENSE",onetapTitle:"🔥 2. Sense One-Tap",onetapBtn:"OBTENIR MON ONE-TAP",onetapReady:"🔥 TON ONE-TAP!",copyOnetap:"📋 COPIER ONE-TAP",hudTitle:"🎮 3. HUD Custom - VOIS Où Vont les Boutons!",hudBtn:"MONTRER MON IMAGE",hudReady:"🎮 TON IMAGE!",copyHud:"📋 COPIER MON HUD",helpTitle:"🆘 4. Aide Sense - Demande Tout",helpDesc:"Demande: sense, one-tap, HUD, doigts, armes, persos, diamants, recharge, packs, salle, enregistrer, lag, rank, graphiques!",q1:"Sense trop rapide?",q2:"One-Tap?",q3:"Doigts?",sendBtn:"ENVOYER",stillNeed:"Toujours besoin de moi?",presetTitle:"📱 5. Presets",gunTitle:"🔫 6. Meilleures Armes",charTitle:"👤 7. Meilleurs Persos",gfxTitle:"🎮 8. Graphiques",bundleTitle:"👕 9. Packs / Emotes",topupTitle:"💎 10. Prix Top-Up",roomTitle:"🏠 11. Salle Custom",recordTitle:"📹 12. Enregistrer pour TikTok"},
-tr:{title:"🔥 CUSTOM SENSE",subtitle:"Sadece FF! Sense + Görsel HUD + Her Dil!",langTitle:"🌍 Dil Seç",genTitle:"🎯 1. Özel Sense Oluşturucu",genBtn:"SENSEİMİ OLUŞTUR",readyTitle:"✅ SENSEİN HAZIR!",copySense:"📋 SENSEİMİ KOPYALA",onetapTitle:"🔥 2. One-Tap Sense",onetapBtn:"ONE-TAP SENSEİMİ AL",onetapReady:"🔥 ONE-TAP SENSEİN!",copyOnetap:"📋 ONE-TAP KOPYALA",hudTitle:"🎮 3. Özel HUD - Düğmeler Nereye GÖR!",hudBtn:"KONTROL RESMİMİ GÖSTER",hudReady:"🎮 KONTROL RESMİN!",copyHud:"📋 HUDIMI KOPYALA",helpTitle:"🆘 4. Sense Yardım - Her Şeyi Sor",helpDesc:"Sor: sense, one-tap, HUD, parmak, silah, karakter, elmas, yükleme, paket, oda, kayıt, lag, rank, grafik!",q1:"Sense hızlı mı?",q2:"One-Tap?",q3:"Parmak?",sendBtn:"GÖNDER",stillNeed:"Hala lazım mıyım?",presetTitle:"📱 5. Hazır Ayarlar",gunTitle:"🔫 6. En İyi Silahlar",charTitle:"👤 7. En İyi Karakterler",gfxTitle:"🎮 8. Grafik",bundleTitle:"👕 9. Paket / İfade",topupTitle:"💎 10. Yükleme Fiyatları",roomTitle:"🏠 11. Özel Oda",recordTitle:"📹 12. TikTok İçin Kayıt"},
-ne:{title:"🔥 CUSTOM SENSE",subtitle:"FF Matra! Sense + Visual HUD + Sabai Bhasha!",langTitle:"🌍 Bhasha Channuhos",genTitle:"🎯 1. Custom Sense Banaune",genBtn:"MERO CUSTOM SENSE BANAUNUHOS",readyTitle:"✅ TAPAIKO CUSTOM SENSE TAYAR CHA!",copySense:"📋 MERO SENSE COPY GARNUHOS",onetapTitle:"🔥 2. One-Tap Sense",onetapBtn:"MERO ONE-TAP SENSE LINUHOS",onetapReady:"🔥 TAPAIKO ONE-TAP SENSE!",copyOnetap:"📋 ONE-TAP COPY GARNUHOS",hudTitle:"🎮 3. Custom HUD - Button Kaha Heruhos!",hudBtn:"MERO CONTROL PICTURE DEKHAUNUHOS",hudReady:"🎮 TAPAIKO CONTROL PICTURE!",copyHud:"📋 MERO HUD COPY GARNUHOS",helpTitle:"🆘 4. Sense Help - Je Pani Sodhnuhos",helpDesc:"Sodhnuhos: sense, one-tap, HUD, fingers, guns, characters, diamonds, top-up, bundles, custom room, recording, lag, rank, graphics!",q1:"Sense chito?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"PATHAUNUHOS",stillNeed:"Ajhai chahinchha?",presetTitle:"📱 5. Presets",gunTitle:"🔫 6. Best Guns",charTitle:"👤 7. Best Characters",gfxTitle:"🎮 8. Graphics",bundleTitle:"👕 9. Bundles / Emotes",topupTitle:"💎 10. Top-Up Prices",roomTitle:"🏠 11. Custom Room",recordTitle:"📹 12. TikTok Lagi Record"},
-pa:{title:"🔥 CUSTOM SENSE",subtitle:"FF Hi! Sense + Visual HUD + Har Bhasha!",langTitle:"🌍 Bhasha Chuno",genTitle:"🎯 1. Custom Sense Banao",genBtn:"MERA CUSTOM SENSE BANAO",readyTitle:"✅ TERA CUSTOM SENSE TAYYAR HAI!",copySense:"📋 MERA SENSE COPY KARO",onetapTitle:"🔥 2. One-Tap Sense",onetapBtn:"MERA ONE-TAP SENSE LAO",onetapReady:"🔥 TERA ONE-TAP SENSE!",copyOnetap:"📋 ONE-TAP COPY KARO",hudTitle:"🎮 3. Custom HUD - Dekho Button Kithe!",hudBtn:"MERI CONTROL PICTURE DIKHAO",hudReady:"🎮 TERI CONTROL PICTURE!",copyHud:"📋 MERA HUD COPY KARO",helpTitle:"🆘 4. Sense Help - Kuch Vi Pucho",helpDesc:"Pucho: sense, one-tap, HUD, fingers, guns, characters, diamonds, top-up, bundles, custom room, recording, lag, rank, graphics!",q1:"Sense tez hai?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"BHEJO",stillNeed:"Haje vi chahida?",presetTitle:"📱 5. Presets",gunTitle:"🔫 6. Best Guns",charTitle:"👤 7. Best Characters",gfxTitle:"🎮 8. Graphics",bundleTitle:"👕 9. Bundles / Emotes",topupTitle:"💎 10. Top-Up Prices",roomTitle:"🏠 11. Custom Room",recordTitle:"📹 12. TikTok Layi Record"},
-ps:{title:"🔥 CUSTOM SENSE",subtitle:"Yewaze FF! Sense + Visual HUD + Har Zhabba!",langTitle:"🌍 Zhabba Ghora Kro",genTitle:"🎯 1. Custom Sense Jorowonkay",genBtn:"ZMA CUSTOM SENSE JOR KRA",readyTitle:"✅ STA CUSTOM SENSE TAYAR DAY!",copySense:"📋 ZMA SENSE COPY KRA",onetapTitle:"🔥 2. One-Tap Sense",onetapBtn:"ZMA ONE-TAP SENSE WAKHLA",onetapReady:"🔥 STA ONE-TAP SENSE!",copyOnetap:"📋 ONE-TAP COPY KRA",hudTitle:"🎮 3. Custom HUD - Ogora Button Cheray!",hudBtn:"ZMA CONTROL TASVEER WOKHAYA",hudReady:"🎮 STA CONTROL TASVEER!",copyHud:"📋 ZMA HUD COPY KRA",helpTitle:"🆘 4. Sense Help - Har Sa Pukhta",helpDesc:"Pukhta: sense, one-tap, HUD, fingers, guns, characters, diamonds, top-up, bundles, custom room, recording, lag, rank, graphics!",q1:"Sense tez day?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"WALEGA",stillNeed:"La ham pakar yem?",presetTitle:"📱 5. Presets",gunTitle:"🔫 6. Best Guns",charTitle:"👤 7. Best Characters",gfxTitle:"🎮 8. Graphics",bundleTitle:"👕 9. Bundles / Emotes",topupTitle:"💎 10. Top-Up Prices",roomTitle:"🏠 11. Custom Room",recordTitle:"📹 12. TikTok Dapara Record"}
+en:{title:"CUSTOM SENSE",subtitle:"FF Only! Sense + Visual HUD + Every Language!",langTitle:"Choose Language",genTitle:"1. Custom Sense Generator",genBtn:"GENERATE MY CUSTOM SENSE",readyTitle:"YOUR CUSTOM SENSE IS READY!",copySense:"COPY MY SENSE",onetapTitle:"2. One-Tap Sense",onetapBtn:"GET MY ONE-TAP SENSE",onetapReady:"YOUR ONE-TAP SENSE!",copyOnetap:"COPY ONE-TAP SENSE",hudTitle:"3. Custom HUD - SEE Where Buttons Go!",hudBtn:"SHOW MY CONTROL PICTURE",hudReady:"YOUR CONTROL PICTURE!",copyHud:"COPY MY HUD",helpTitle:"4. Sense Help - Ask Anything",helpDesc:"Ask about: sense, one-tap, HUD, fingers, lag, rank, and more!",q1:"Sense fast?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"SEND",stillNeed:"Still need me?",presetTitle:"5. Presets",gunTitle:"6. Best Guns",charTitle:"7. Best Characters",gfxTitle:"8. Graphics",bundleTitle:"9. Bundles / Emotes",topupTitle:"10. Top-Up Prices",roomTitle:"11. Custom Room",recordTitle:"12. Record for Short Videos"},
+ur:{title:"CUSTOM SENSE",subtitle:"FF Sirf! Sense + Visual HUD + Har Zuban!",langTitle:"Zuban Chuno",genTitle:"1. Custom Sense Banao",genBtn:"MERA CUSTOM SENSE BANAO",readyTitle:"TUMHARA CUSTOM SENSE TAYYAR HAI!",copySense:"MERA SENSE COPY KARO",onetapTitle:"2. One-Tap Sense",onetapBtn:"MERA ONE-TAP SENSE LO",onetapReady:"TUMHARA ONE-TAP SENSE!",copyOnetap:"ONE-TAP COPY KARO",hudTitle:"3. Custom HUD - Dekho Button Kahan Lagayen!",hudBtn:"MERI CONTROL PICTURE DIKHAO",hudReady:"TUMHARI CONTROL PICTURE!",copyHud:"MERA HUD COPY KARO",helpTitle:"4. Sense Help - Kuch Bhi Poocho",helpDesc:"Poocho: sense, one-tap, HUD, fingers, lag, rank, aur bhi!",q1:"Sense tez hai?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"BHEJO",stillNeed:"Abhi bhi chahiye?",presetTitle:"5. Presets",gunTitle:"6. Best Guns",charTitle:"7. Best Characters",gfxTitle:"8. Graphics",bundleTitle:"9. Bundles / Emotes",topupTitle:"10. Top-Up Prices",roomTitle:"11. Custom Room",recordTitle:"12. Short Videos Ke Liye Record"},
+"ur-pk":{title:"CUSTOM SENSE",subtitle:"FF Sirf! Sense + Visual HUD + Har Zuban!",langTitle:"Zuban Chuno",genTitle:"1. Custom Sense Banao",genBtn:"MERA CUSTOM SENSE BANAO",readyTitle:"TUMHARA CUSTOM SENSE TAYYAR HAI!",copySense:"MERA SENSE COPY KARO",onetapTitle:"2. One-Tap Sense",onetapBtn:"MERA ONE-TAP SENSE LO",onetapReady:"TUMHARA ONE-TAP SENSE!",copyOnetap:"ONE-TAP COPY KARO",hudTitle:"3. Custom HUD - Dekho Button Kahan Lagayen!",hudBtn:"MERI CONTROL PICTURE DIKHAO",hudReady:"TUMHARI CONTROL PICTURE!",copyHud:"MERA HUD COPY KARO",helpTitle:"4. Sense Help - Kuch Bhi Poocho",helpDesc:"Poocho: sense, one-tap, HUD, fingers, lag, rank, aur bhi!",q1:"Sense tez hai?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"BHEJO",stillNeed:"Abhi bhi chahiye?",presetTitle:"5. Presets",gunTitle:"6. Best Guns",charTitle:"7. Best Characters",gfxTitle:"8. Graphics",bundleTitle:"9. Bundles / Emotes",topupTitle:"10. Top-Up Prices",roomTitle:"11. Custom Room",recordTitle:"12. Short Videos Ke Liye Record"},
+hi:{title:"CUSTOM SENSE",subtitle:"FF Only! Sense + Visual HUD + Har Bhasha!",langTitle:"Bhasha Chuno",genTitle:"1. Custom Sense Banao",genBtn:"MERA CUSTOM SENSE BANAO",readyTitle:"TUMHARA CUSTOM SENSE READY HAI!",copySense:"MERA SENSE COPY KARO",onetapTitle:"2. One-Tap Sense",onetapBtn:"MERA ONE-TAP SENSE LO",onetapReady:"TUMHARA ONE-TAP SENSE!",copyOnetap:"ONE-TAP COPY KARO",hudTitle:"3. Custom HUD - Dekho Button Kahan Lagaye!",hudBtn:"MERI CONTROL PICTURE DIKHAO",hudReady:"TUMHARI CONTROL PICTURE!",copyHud:"MERA HUD COPY KARO",helpTitle:"4. Sense Help - Kuch Bhi Poocho",helpDesc:"Poocho: sense, one-tap, HUD, fingers, lag, rank, aur bhi!",q1:"Sense tez hai?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"BHEJO",stillNeed:"Abhi bhi chahiye?",presetTitle:"5. Presets",gunTitle:"6. Best Guns",charTitle:"7. Best Characters",gfxTitle:"8. Graphics",bundleTitle:"9. Bundles / Emotes",topupTitle:"10. Top-Up Prices",roomTitle:"11. Custom Room",recordTitle:"12. Short Videos Ke Liye Record"},
+"hi-roman":{title:"CUSTOM SENSE",subtitle:"FF Only! Sense + Visual HUD + Har Bhasha!",langTitle:"Bhasha Chuno",genTitle:"1. Custom Sense Banao",genBtn:"MERA CUSTOM SENSE BANAO",readyTitle:"TUMHARA CUSTOM SENSE READY HAI!",copySense:"MERA SENSE COPY KARO",onetapTitle:"2. One-Tap Sense",onetapBtn:"MERA ONE-TAP SENSE LO",onetapReady:"TUMHARA ONE-TAP SENSE!",copyOnetap:"ONE-TAP COPY KARO",hudTitle:"3. Custom HUD - Dekho Button Kahan Lagaye!",hudBtn:"MERI CONTROL PICTURE DIKHAO",hudReady:"TUMHARI CONTROL PICTURE!",copyHud:"MERA HUD COPY KARO",helpTitle:"4. Sense Help - Kuch Bhi Poocho",helpDesc:"Poocho: sense, one-tap, HUD, fingers, lag, rank, aur bhi!",q1:"Sense tez hai?",q2:"One-Tap?",q3:"Fingers?",sendBtn:"BHEJO",stillNeed:"Abhi bhi chahiye?",presetTitle:"5. Presets",gunTitle:"6. Best Guns",charTitle:"7. Best Characters",gfxTitle:"8. Graphics",bundleTitle:"9. Bundles / Emotes",topupTitle:"10. Top-Up Prices",roomTitle:"11. Custom Room",recordTitle:"12. Short Videos Ke Liye Record"}
 };
-var HELPER = {
-en:{fast:"Too FAST: Lower General by 10, Red Dot by 10. Did it work? YES or NO?",slow:"Too SLOW: Raise General by 10, Red Dot by 10. Did it work? YES or NO?",shake:"Shaking: Lower General by 15. Did it work? YES or NO?",lag:"Lag: Close apps, Clear cache, Graphics = Smooth, Restart phone.",head:"Headshot: Raise Red Dot by 5, drag UP slightly. Practice 100 drags.",onetap:"One-Tap: Use M1887. Sense: General 195-200, Red Dot 193-198. Aim at chest, drag UP fast in one flick.",hud:"Fingers / HUD: 2 = Beginner, 3 = Best for most, 4 = Claw Pro, 5 = Tournament. Use HUD Generator above - it SHOWS you a picture!",gun:"Best Guns: Close M1887+MP40, Mid AK47+M4A1, Long AWM+M82B.",char:"Best Characters: Alok, Chrono, K, Wukong. Combo: Alok+Kelly+Hayato+Moco.",diamond:"Diamonds: Buy ONLY in game > Top Up. Weekly Membership cheapest.",topup:"Top-Up: 100 ~ Rs.160, 310 ~ Rs.480, 520 ~ Rs.800, 1060 ~ Rs.1600. Buy ONLY in game!",room:"Custom Room: Mode > Custom Room > Create Room (need Card). 1v1 = One-Tap practice!",record:"Record: Swipe down > Screen Record > Play > Stop. 720p, 30 FPS. Use CapCut!",hello:"Hey! Ask me ANYTHING - sense, one-tap, HUD, fingers, guns, characters, diamonds, lag, rank, graphics!",thanks:"You're welcome! Good luck, get those Booyahs!",ok:"Okay cool! Is your sense working now? Type YES or tell me what's still wrong.",works:"Let's gooo! Your sense is working!",neww:"Okay, I will make you a NEW sense. First: What is your DEVICE NAME?",askram:"How much RAM? Type: 2GB / 3GB / 4GB / 5GB / 6GB / 8GB",askstyle:"Play style? Type: Rush / Clash Squad / Sniper / Balanced",fallback:"Good question! I know: sense, one-tap, HUD/fingers, guns, diamonds, rank, and more! Try one of those!"},
-ur:{fast:"Bohat TEZ hai! General 10 kam karo, Red Dot 10 kam karo. Kaam kiya? YES ya NO?",slow:"Bohat SLOW hai! General 10 barhao, Red Dot 10 barhao. Kaam kiya? YES ya NO?",shake:"Hil raha hai! General 15 kam karo. Kaam kiya? YES ya NO?",lag:"Lag: Apps band karo, Cache clear karo, Graphics = Smooth, Phone restart karo.",head:"Headshot: Red Dot 5 barhao, thora UP drag karo. 100 dafa practice karo.",onetap:"One-Tap: M1887 use karo. Sense: General 195-200, Red Dot 193-198. Chest pe aim karo, ek jhatke me UP drag karo.",hud:"Fingers / HUD: 2 = Beginner, 3 = Sab se best, 4 = Claw Pro, 5 = Tournament. Upar HUD Generator use karo - picture dikhayega!",gun:"Best Guns: Close M1887+MP40, Mid AK47+M4A1, Long AWM+M82B.",char:"Best Characters: Alok, Chrono, K, Wukong. Combo: Alok+Kelly+Hayato+Moco.",diamond:"Diamonds: Sirf game me > Top Up se lo. Weekly Membership sasta hai.",topup:"Top-Up: 100 ~ Rs.160, 310 ~ Rs.480, 520 ~ Rs.800, 1060 ~ Rs.1600. Sirf game me lo!",room:"Custom Room: Mode > Custom Room > Create Room (Card chahiye). 1v1 = One-Tap practice!",record:"Record: Neeche swipe > Screen Record > Play > Stop. 720p, 30 FPS. CapCut use karo!",hello:"Hey! Kuch bhi poocho - sense, one-tap, HUD, fingers, guns, characters, diamonds, lag, rank, graphics!",thanks:"Welcome! Good luck, Booyah lo!",ok:"Okay cool! Ab sense kaam kar raha hai? YES likho ya batao kya masla hai.",works:"Chal gaya! Tumhara sense kaam kar raha hai!",neww:"Okay, me naya sense banaunga. Pehle: Tumhara DEVICE NAME kya hai?",askram:"Kitni RAM hai? Likho: 2GB / 3GB / 4GB / 5GB / 6GB / 8GB",askstyle:"Style kya hai? Likho: Rush / Clash Squad / Sniper / Balanced",fallback:"Acha sawal! Me janta hun: sense, one-tap, HUD/fingers, guns, diamonds, rank, aur bhi! Ek try karo!"},
-"ur-pk":{fast:"بہت تیز ہے! جنرل 10 کم کرو، ریڈ ڈاٹ 10 کم کرو۔ کام کیا؟ YES یا NO؟",slow:"بہت سلو ہے! جنرل 10 بڑھاؤ، ریڈ ڈاٹ 10 بڑھاؤ۔ کام کیا؟ YES یا NO؟",shake:"ہل رہا ہے! جنرل 15 کم کرو۔ کام کیا؟ YES یا NO؟",lag:"لیگ: ایپس بند کرو، کیش کلیئر کرو، گرافکس = سموتھ، فون ری سٹارٹ کرو۔",head:"ہیڈ شاٹ: ریڈ ڈاٹ 5 بڑھاؤ، تھوڑا اوپر ڈریگ کرو۔ 100 دفعہ پریکٹس کرو۔",onetap:"ون ٹیپ: M1887 استعمال کرو۔ سینس: جنرل 195-200، ریڈ ڈاٹ 193-198۔ چیسٹ پہ ایم کرو، ایک جھٹکے میں اوپر ڈریگ کرو۔",hud:"فنگرز / ایچ یو ڈی: 2 = بیگنر، 3 = سب سے بیسٹ، 4 = کلاو پرو، 5 = ٹورنامنٹ۔ اوپر ایچ یو ڈی جنریٹر استعمال کرو - پکچر دکھائے گا!",gun:"بیسٹ گنز: کلوز M1887+MP40، مڈ AK47+M4A1، لانگ AWM+M82B۔",char:"بیسٹ کریکٹرز: الوک، کرونو، کے، ووکونگ۔",diamond:"ڈائمنڈز: صرف گیم میں > ٹاپ اپ سے لو۔",topup:"ٹاپ اپ: 100 ~ Rs.160، 310 ~ Rs.480، 520 ~ Rs.800، 1060 ~ Rs.1600۔ صرف گیم میں لو!",room:"کسٹم روم: موڈ > کسٹم روم > کریٹ روم (کارڈ چاہیے)۔ 1v1 = ون ٹیپ پریکٹس!",record:"ریکارڈ: نیچے سوائپ > سکرین ریکارڈ > پلے > سٹاپ۔ 720p، 30 FPS۔ کیپ کٹ استعمال کرو!",hello:"ہیلو! کچھ بھی پوچھو - سینس، ون ٹیپ، ایچ یو ڈی، فنگرز، گنز، کریکٹرز، ڈائمنڈز، لیگ، رینک، گرافکس!",thanks:"ویلکم! گڈ لک، بویا لو!",ok:"اوکے کول! اب سینس کام کر رہا ہے؟ YES لکھو یا بتاؤ کیا مسئلہ ہے۔",works:"چل گیا! تمہارا سینس کام کر رہا ہے!",neww:"اوکے، میں نیا سینس بناؤں گا۔ پہلے: تمہارا ڈیوائس نیم کیا ہے؟",askram:"کتنی ریم ہے؟ لکھو: 2GB / 3GB / 4GB / 5GB / 6GB / 8GB",askstyle:"سٹائل کیا ہے؟ لکھو: رش / کلاش سکواڈ / سنائپر / بیلنسڈ",fallback:"اچھا سوال! میں جانتا ہوں: سینس، ون ٹیپ، ایچ یو ڈی، گنز، ڈائمنڈز، رینک، اور بھی!"}
-};
-function getH(key){ var lang=currentLang; if(!HELPER[lang]) lang="en"; if(!HELPER[lang][key]) lang="en"; return HELPER[lang][key]; }
+function getT(k){ var d=T[currentLang]||T.en; return d[k]||T.en[k]||k; }
 function changeLang(){
   currentLang=document.getElementById('lang').value;
-  var dict=T[currentLang]||T.en;
   var els=document.querySelectorAll('[data-t]');
-  for(var i=0;i<els.length;i++){ var k=els[i].getAttribute('data-t'); if(dict[k]) els[i].innerHTML=dict[k]; }
-  document.getElementById('langMsg').innerHTML="Language: "+currentLang+" - FULL PAGE CHANGED! Helper will now answer in this language!";
+  for(var i=0;i<els.length;i++){ var k=els[i].getAttribute('data-t'); els[i].innerHTML=getT(k); }
+  document.getElementById('langMsg').innerHTML="Language: "+currentLang+" - FULL PAGE CHANGED!";
   var w=document.getElementById('welcomeMsg'); if(w) w.innerHTML="<b>Helper:</b> "+getH('hello');
   try{ localStorage.setItem('ff_lang', currentLang); }catch(e){}
 }
-function copyText(txt){ if(navigator.clipboard){ navigator.clipboard.writeText(txt); alert("Copied! ✅\n\n"+txt); } else { prompt("Copy:", txt); } }
+var HELPER = {
+en:{fast:"Too FAST: Lower General by 10, Red Dot by 10. Did it work? YES or NO?",slow:"Too SLOW: Raise General by 10, Red Dot by 10. Did it work? YES or NO?",shake:"Shaking: Lower General by 15. Did it work? YES or NO?",lag:"Lag: Close apps, Clear cache, Graphics = Smooth, Restart phone.",head:"Headshot: Raise Red Dot by 5, drag UP slightly. Practice 100 drags.",onetap:"One-Tap: Use M1887. Sense: General 195-200, Red Dot 193-198. Aim at chest, drag UP fast in one flick.",hud:"Fingers / HUD: 2 = Beginner, 3 = Best for most, 4 = Claw Pro, 5 = Tournament. Use HUD Generator above - it SHOWS you a picture!",hello:"Hey! Ask me ANYTHING - sense, one-tap, HUD, fingers, lag, rank!",thanks:"You are welcome! Good luck!",ok:"Okay cool! Is your sense working now? Type YES or tell me what is still wrong.",works:"Lets gooo! Your sense is working!",neww:"Okay, I will make you a NEW sense. First: What is your DEVICE NAME?",askram:"How much RAM? Type: 2GB / 3GB / 4GB / 5GB / 6GB / 8GB",askstyle:"Play style? Type: Rush / Clash Squad / Sniper / Balanced",fallback:"Good question! Try: sense, one-tap, HUD, fingers, lag!"},
+ur:{fast:"Bohat TEZ hai! General 10 kam karo, Red Dot 10 kam karo. Kaam kiya? YES ya NO?",slow:"Bohat SLOW hai! General 10 barhao, Red Dot 10 barhao. Kaam kiya? YES ya NO?",shake:"Hil raha hai! General 15 kam karo. Kaam kiya? YES ya NO?",lag:"Lag: Apps band karo, Cache clear karo, Graphics = Smooth, Phone restart karo.",head:"Headshot: Red Dot 5 barhao, thora UP drag karo. 100 dafa practice karo.",onetap:"One-Tap: M1887 use karo. Sense: General 195-200, Red Dot 193-198. Chest pe aim karo, ek jhatke me UP drag karo.",hud:"Fingers / HUD: 2 = Beginner, 3 = Sab se best, 4 = Claw Pro, 5 = Tournament. Upar HUD Generator use karo - picture dikhayega!",hello:"Hey! Kuch bhi poocho - sense, one-tap, HUD, fingers, lag, rank!",thanks:"Welcome! Good luck!",ok:"Okay cool! Ab sense kaam kar raha hai? YES likho ya batao kya masla hai.",works:"Chal gaya! Tumhara sense kaam kar raha hai!",neww:"Okay, me naya sense banaunga. Pehle: Tumhara DEVICE NAME kya hai?",askram:"Kitni RAM hai? Likho: 2GB / 3GB / 4GB / 5GB / 6GB / 8GB",askstyle:"Style kya hai? Likho: Rush / Clash Squad / Sniper / Balanced",fallback:"Acha sawal! Try karo: sense, one-tap, HUD, fingers, lag!"}
+};
+function getH(key){ var lang=currentLang; if(!HELPER[lang]) lang="en"; if(!HELPER[lang][key]) lang="en"; return HELPER[lang][key]; }
+function copyText(txt){ if(navigator.clipboard){ navigator.clipboard.writeText(txt); alert("Copied!\n\n"+txt); } else { prompt("Copy:", txt); } }
 function copySense(){ if(lastSense) copyText(lastSense); }
 function copyOneTap(){ if(lastOneTap) copyText(lastOneTap); }
 function copyHUD(){ if(lastHUD) copyText(lastHUD); }
@@ -202,28 +350,13 @@ function askAI(){
   else if(q.includes("free look")){ ans="In normal FF, NO Free Look. Only 5 settings."; }
   else if(q.includes("one tap")||q.includes("one-tap")){ ans=getH('onetap'); }
   else if(q.includes("finger")||q.includes("hud")||q.includes("claw")||q.includes("control")||q.includes("button")){ ans=getH('hud'); }
-  else if(q.includes("bundle")||q.includes("dress")){ ans="Best Bundles: Hip Hop, Sakura, Criminal, Bunny. Buy only from FF events!"; }
-  else if(q.includes("top up")||q.includes("price")){ ans=getH('topup'); }
-  else if(q.includes("custom room")){ ans=getH('room'); }
-  else if(q.includes("record")||q.includes("tiktok")||q.includes("reel")||q.includes("video")){ ans=getH('record'); }
   else if(q.includes("tez")||q.includes("fast")){ ans=getH('fast'); }
   else if(q.includes("slow")){ ans=getH('slow'); }
   else if(q.includes("shake")||q.includes("hil")){ ans=getH('shake'); }
   else if(q.includes("lag")){ ans=getH('lag'); }
   else if(q.includes("headshot")||q.includes("head")){ ans=getH('head'); }
-  else if(q.includes("recoil")){ ans="Recoil: Pull DOWN while shooting, Lower 4x by 5, Use Foregrip."; }
-  else if(q.includes("sniper")||q.includes("awm")){ ans="Sniper: Lower General by 10, Raise Sniper to 170-180. Crouch, don't move. Best: AWM, Kar98, M82B."; }
-  else if(q.includes("best gun")){ ans=getH('gun'); }
-  else if(q.includes("best character")){ ans=getH('char'); }
-  else if(q.includes("diamond")){ ans=getH('diamond'); }
-  else if(q.includes("redeem")){ ans="Redeem: reward.ff.garena.com, login, enter code."; }
-  else if(q.includes("rank")){ ans="Rank: Play with squad, land safe, survive top 10."; }
-  else if(q.includes("graphics")||q.includes("smooth")){ ans="Graphics: Smooth, FPS High, Shadow OFF. Best combo: Smooth + Custom Sense!"; }
-  else if(q.includes("clash")){ ans="Clash Squad: M1887+MP40, Rush with team, Buy Gloo every round."; }
-  else if(q.includes("booyah")||q.includes("battle royale")){ ans="BR Booyah: Land safe, loot 2 mins, rotate early. Carry Gloo + Medkits."; }
-  else if(q.includes("event")){ ans="Events: Check FF > Events tab daily. New events every Friday."; }
   else if(q=="ok"||q=="okay"){ ans=getH('ok'); }
-  else if(q.includes("hi")||q.includes("hello")||q.includes("hey")||q.includes("salam")||q.includes("assalam")){ ans=getH('hello'); }
+  else if(q.includes("hi")||q.includes("hello")||q.includes("hey")||q.includes("salam")){ ans=getH('hello'); }
   else if(q.includes("thank")||q.includes("shukria")){ ans=getH('thanks'); }
   else if(q.includes("its working")||q.includes("it works")){ ans=getH('works'); }
   else if(q.includes("still not")||q.includes("not working")){ step="ask_device"; ans=getH('neww'); }
@@ -234,7 +367,7 @@ function askAI(){
   document.getElementById('helpInput').value=""; chat.scrollTop=chat.scrollHeight;
 }
 function reportInsta(){ window.open('https://www.instagram.com/hacksproxy/', '_blank'); }
-window.onload=function(){ try{ var saved=localStorage.getItem('ff_lang'); if(saved){ document.getElementById('lang').value=saved; changeLang(); } }catch(e){} };
+window.onload=function(){ try{ var saved=localStorage.getItem('ff_lang'); if(saved){ document.getElementById('lang').value=saved; changeLang(); } }catch(e){} updateAuthUI(); renderListings(); };
 </script>
 </body>
 </html>
