@@ -5,24 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body{background:#000; color:#fff; font-family:Arial; margin:0; padding:0; text-align:center;}
-.header{background:#0a0a0a; border-bottom:1px solid #222; padding:14px; position:sticky; top:0;}
-.logo{font-size:26px; font-weight:900; color:orange;}
+.header{background:#0a0a0a; border-bottom:1px solid #222; padding:14px; position:sticky; top:0; z-index:20;}
+.topRow{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+.logo{font-size:26px; font-weight:900; color:orange; text-align:left;}
 .logo small{display:block; color:#fff; font-size:11px; font-weight:400;}
+.topSenseBtn{background:orange; color:#000; border:none; padding:11px 16px; border-radius:12px; font-weight:bold; font-size:13px; width:auto; margin:0; cursor:pointer;}
 .nav{display:flex; gap:8px; justify-content:center; margin-top:10px;}
-.nav button{width:auto; margin:0; padding:10px 16px; font-size:14px; background:#1a1a1a; color:#fff; border:1px solid #333; border-radius:12px; font-weight:bold;}
+.nav button{width:auto; margin:0; padding:10px 16px; font-size:14px; background:#1a1a1a; color:#fff; border:1px solid #333; border-radius:12px; font-weight:bold; cursor:pointer;}
 .nav button.active{background:orange; color:#000; border-color:orange;}
 .hero{padding:22px 16px 8px 16px;}
 .hero h1{font-size:30px; margin:0;}
 .hero h1 span{color:orange;}
 .hero p{color:#aaa; font-size:14px;}
-.hero button{background:orange; color:#000; border:none; padding:13px 24px; border-radius:12px; font-weight:bold; font-size:15px; margin-top:10px;}
-.box{background:#111; border:1px solid #222; border-radius:16px; padding:20px; margin:16px;}
+.hero button{background:orange; color:#000; border:none; padding:13px 24px; border-radius:12px; font-weight:bold; font-size:15px; margin-top:10px; cursor:pointer;}
+.box{background:#111; border:1px solid #222; border-radius:16px; padding:16px; margin:16px; text-align:left;}
+.cats{display:flex; gap:8px; overflow-x:auto; padding:8px 0;}
+.cat{white-space:nowrap; width:auto; background:#1a1a1a; color:#fff; border:1px solid #333; padding:9px 16px; border-radius:20px; font-size:13px; margin:0; cursor:pointer;}
+.cat.active{background:orange; color:#000; border-color:orange;}
+input, select, textarea{width:100%; padding:12px; margin:8px 0; border-radius:10px; border:1px solid #333; background:#1a1a1a; color:#fff; font-size:15px; box-sizing:border-box;}
+button.mainBtn{background:orange; color:#000; border:none; padding:12px 16px; border-radius:12px; font-weight:bold; width:100%; font-size:15px; cursor:pointer;}
+button.copyBtn{background:#00c853; color:#fff; border:none; padding:12px 16px; border-radius:12px; font-weight:bold; width:100%; font-size:15px; cursor:pointer;}
+.senseRow{display:flex; justify-content:space-between; background:#1a1a1a; border:1px solid #222; padding:12px; border-radius:10px; margin:8px 0;}
+.senseRow b{color:orange; font-size:18px;}
+.feedPost{background:#111; border:1px solid #222; border-radius:16px; overflow:hidden; margin:14px 0; text-align:left;}
+.feedHead{display:flex; align-items:center; gap:10px; padding:12px;}
+.feedAvatar{width:44px; height:44px; border-radius:50%; background:orange; color:#000; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:18px;}
+.feedPost img.mainImg, .feedPost video.mainImg{width:100%; max-height:520px; object-fit:cover; display:block; background:#222;}
+.feedBody{padding:14px;}
 </style>
 </head>
 <body>
 
 <div class="header">
+<div class="topRow">
 <div class="logo"><span id="siteName">FREE FIRE STORE</span><small>FF MARKETPLACE • WEB</small></div>
+<button type="button" class="topSenseBtn" id="btn-sense-top" onclick="goTab('sense')">⚙️ Custom Sense Generator</button>
+</div>
 <div class="nav">
 <button type="button" id="btn-feed" class="active" onclick="goTab('feed')">Home</button>
 <button type="button" id="btn-post" onclick="goTab('post')">+ Sell</button>
@@ -30,29 +48,135 @@ body{background:#000; color:#fff; font-family:Arial; margin:0; padding:0; text-a
 </div>
 </div>
 
-<div class="hero">
+<div class="hero" id="heroBox">
 <h1>Buy & Sell <span>FF</span></h1>
-<p>Scroll feed, post pic / video, set price, sell anything about FF.</p>
+<p>Scroll feed, post pic / video, set price, sell Sense and Accounts.</p>
 <button type="button" onclick="goTab('post')">+ START SELLING - FREE</button>
 </div>
 
-<div id="store-feed" class="box"><h2>HOME / FEED</h2><p style="color:#aaa;">No posts yet. Be first to post — press + SELL!</p></div>
-<div id="store-post" class="box" style="display:none;"><h2>+ SELL</h2><p style="color:#aaa;">Sell form coming next.</p></div>
-<div id="store-profile" class="box" style="display:none;"><h2>PROFILE</h2><p style="color:#aaa;">Login + Profile coming next.</p></div>
+<div id="store-feed" class="box">
+<h2 style="text-align:center;">FEED</h2>
+<input id="webSearchInput" placeholder="Search Sense, Accounts...">
+<div class="cats">
+<button type="button" class="cat active" onclick="setCat('All',this)">All</button>
+<button type="button" class="cat" onclick="setCat('Sense',this)">Sense</button>
+<button type="button" class="cat" onclick="setCat('Account',this)">Account</button>
+</div>
+<select id="sortSelect"><option value="new">Sort: Newest First</option><option value="low">Sort: Price Low to High</option><option value="high">Sort: Price High to Low</option></select>
+<div id="listingsArea"></div>
+<p id="emptyShop" style="color:#888; font-size:13px; padding:20px; text-align:center;">No posts yet. Be first to post — press + SELL!</p>
+</div>
+
+<div id="store-sense" class="box" style="display:none;">
+<h2 style="text-align:center;">⚙️ Custom Sense Generator</h2>
+<p style="color:#aaa; font-size:13px; text-align:center;">Pick your RAM, get your 5 FF settings.</p>
+<label style="font-size:13px; color:#aaa;">Your Phone RAM</label>
+<select id="ramSelect">
+<option value="2">2GB RAM</option>
+<option value="3">3GB RAM</option>
+<option value="4" selected>4GB RAM</option>
+<option value="5">5GB RAM</option>
+<option value="6">6GB RAM</option>
+<option value="8">8GB+ RAM</option>
+</select>
+<label style="font-size:13px; color:#aaa;">Play Style</label>
+<select id="styleSelect">
+<option value="balanced">Balanced - Headshot + Control</option>
+<option value="headshot">Full Headshot</option>
+<option value="smooth">Smooth / No Shake</option>
+</select>
+<button type="button" class="mainBtn" onclick="generateSense()">GENERATE MY SENSE</button>
+<div id="senseResult" style="display:none; margin-top:14px;">
+<div class="senseRow"><span>General</span><b id="vGeneral">0</b></div>
+<div class="senseRow"><span>Red Dot</span><b id="vRed">0</b></div>
+<div class="senseRow"><span>2x Scope</span><b id="v2x">0</b></div>
+<div class="senseRow"><span>4x Scope</span><b id="v4x">0</b></div>
+<div class="senseRow"><span>Sniper</span><b id="vSniper">0</b></div>
+<button type="button" class="copyBtn" onclick="copySense()">COPY MY SENSE</button>
+<p id="copyMsg" style="font-size:13px; color:#00e676; text-align:center;"></p>
+</div>
+</div>
+
+<div id="store-post" class="box" style="display:none;"><h2 style="text-align:center;">+ SELL</h2><p style="color:#aaa; text-align:center;">Sell form coming next.</p></div>
+<div id="store-profile" class="box" style="display:none;"><h2 style="text-align:center;">PROFILE</h2><p style="color:#aaa; text-align:center;">Login + Profile coming next.</p></div>
 
 <script>
 var SITE_NAME = "Free fire store";
 document.getElementById('siteName').textContent = SITE_NAME.toUpperCase();
 document.title = SITE_NAME + " - FF Marketplace";
+var currentCat = 'All';
+var lastSenseText = "";
 function goTab(t){
   document.getElementById('store-feed').style.display = (t=='feed' ? 'block' : 'none');
+  document.getElementById('store-sense').style.display = (t=='sense' ? 'block' : 'none');
   document.getElementById('store-post').style.display = (t=='post' ? 'block' : 'none');
   document.getElementById('store-profile').style.display = (t=='profile' ? 'block' : 'none');
+  document.getElementById('heroBox').style.display = (t=='feed' ? 'block' : 'none');
   document.getElementById('btn-feed').className = (t=='feed' ? 'active' : '');
   document.getElementById('btn-post').className = (t=='post' ? 'active' : '');
   document.getElementById('btn-profile').className = (t=='profile' ? 'active' : '');
+  var topBtn = document.getElementById('btn-sense-top');
+  if(topBtn) topBtn.style.outline = (t=='sense' ? '3px solid #fff' : 'none');
   window.scrollTo(0,0);
 }
+function setCat(c, el){
+  currentCat = c;
+  var btns = document.querySelectorAll('.cat');
+  for(var i=0;i<btns.length;i++){ btns[i].className = 'cat'; }
+  if(el) el.className = 'cat active';
+  renderListings();
+}
+function getListings(){ try{ return JSON.parse(localStorage.getItem('ff_listings')||'[]'); }catch(e){ return []; } }
+function parsePrice(p){ var n = parseInt((p||"").replace(/[^0-9]/g,'')); return isNaN(n)?999999:n; }
+function renderListings(){
+  var list=getListings();
+  var q = document.getElementById('webSearchInput').value.toLowerCase();
+  var sort = document.getElementById('sortSelect').value;
+  var filtered=[];
+  for(var i=0;i<list.length;i++){
+    var x=list[i];
+    if(currentCat!='All' && x.cat!=currentCat) continue;
+    if(q && (x.title+' '+x.desc+' '+x.seller).toLowerCase().indexOf(q)<0) continue;
+    filtered.push(x);
+  }
+  if(sort=='low') filtered.sort(function(a,b){ return parsePrice(a.price)-parsePrice(b.price); });
+  if(sort=='high') filtered.sort(function(a,b){ return parsePrice(b.price)-parsePrice(a.price); });
+  var area=document.getElementById('listingsArea');
+  var emptyEl=document.getElementById('emptyShop');
+  if(emptyEl) emptyEl.style.display = filtered.length==0 ? 'block' : 'none';
+  var html="";
+  for(var k=0;k<filtered.length;k++){
+    var it=filtered[k];
+    var mediaHtml="";
+    if(it.media){ if(it.mediaType=='video') mediaHtml='<video class="mainImg" controls src="'+it.media+'"></video>'; else mediaHtml='<img class="mainImg" src="'+it.media+'">'; }
+    html+='<div class="feedPost"><div class="feedHead"><div class="feedAvatar">'+it.seller.charAt(0).toUpperCase()+'</div><div><b>@'+it.seller+'</b><br><span style="font-size:11px; color:#888;">'+(it.time||'')+' • '+(it.cat||'')+'</span></div></div>'+mediaHtml+'<div class="feedBody"><h3 style="margin:0;">'+it.title+'</h3><p style="color:#ff3d00; font-weight:bold;">'+it.price+'</p><p style="font-size:14px; line-height:1.6;">'+(it.desc||'')+'</p></div></div>';
+  }
+  if(area) area.innerHTML=html;
+}
+function generateSense(){
+  var ram = document.getElementById('ramSelect').value;
+  var style = document.getElementById('styleSelect').value;
+  var base = { "2": [185, 190, 175, 170, 120], "3": [180, 185, 170, 165, 115], "4": [175, 180, 165, 160, 110], "5": [170, 175, 160, 155, 105], "6": [165, 170, 155, 150, 100], "8": [160, 165, 150, 145, 95] };
+  var v = base[ram] || base["4"];
+  if(style=="headshot"){ v = [v[0]+10, v[1]+10, v[2]+5, v[3]+5, v[4]+5]; }
+  if(style=="smooth"){ v = [v[0]-10, v[1]-10, v[2]-10, v[3]-10, v[4]-5]; }
+  document.getElementById('vGeneral').textContent = v[0];
+  document.getElementById('vRed').textContent = v[1];
+  document.getElementById('v2x').textContent = v[2];
+  document.getElementById('v4x').textContent = v[3];
+  document.getElementById('vSniper').textContent = v[4];
+  document.getElementById('senseResult').style.display = 'block';
+  lastSenseText = "My Sense - " + ram + "GB RAM\nGeneral: " + v[0] + "\nRed Dot: " + v[1] + "\n2x: " + v[2] + "\n4x: " + v[3] + "\nSniper: " + v[4];
+  document.getElementById('copyMsg').textContent = "";
+}
+function copySense(){
+  if(!lastSenseText){ alert("Press GENERATE first!"); return; }
+  if(navigator.clipboard){ navigator.clipboard.writeText(lastSenseText); document.getElementById('copyMsg').textContent = "Copied! Paste in FF."; }
+  else { prompt("Copy:", lastSenseText); }
+}
+document.getElementById('webSearchInput').addEventListener('input', renderListings);
+document.getElementById('sortSelect').addEventListener('change', renderListings);
+renderListings();
 </script>
 </body>
 </html>
