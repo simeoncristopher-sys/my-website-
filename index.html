@@ -5,28 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body{background:#000; color:#fff; font-family:Arial; margin:0; padding:0; text-align:center;}
-.header{background:#0a0a0a; border-bottom:1px solid #222; padding:16px;}
-.logo{font-size:28px; font-weight:900; color:orange;}
+.header{background:#0a0a0a; border-bottom:1px solid #222; padding:14px; position:sticky; top:0;}
+.logo{font-size:26px; font-weight:900; color:orange;}
 .logo small{display:block; color:#fff; font-size:11px; font-weight:400;}
-.box{padding:40px 16px;}
+.nav{display:flex; gap:8px; justify-content:center; margin-top:10px;}
+.nav button{width:auto; margin:0; padding:10px 16px; font-size:14px; background:#1a1a1a; color:#fff; border:1px solid #333; border-radius:12px; font-weight:bold;}
+.nav button.active{background:orange; color:#000; border-color:orange;}
+.hero{padding:22px 16px 8px 16px;}
+.hero h1{font-size:30px; margin:0;}
+.hero h1 span{color:orange;}
+.hero p{color:#aaa; font-size:14px;}
+.hero button{background:orange; color:#000; border:none; padding:13px 24px; border-radius:12px; font-weight:bold; font-size:15px; margin-top:10px;}
+.box{background:#111; border:1px solid #222; border-radius:16px; padding:20px; margin:16px;}
 </style>
 </head>
 <body>
 
 <div class="header">
 <div class="logo"><span id="siteName">FREE FIRE STORE</span><small>FF MARKETPLACE • WEB</small></div>
+<div class="nav">
+<button type="button" id="btn-feed" class="active" onclick="goTab('feed')">Home</button>
+<button type="button" id="btn-post" onclick="goTab('post')">+ Sell</button>
+<button type="button" id="btn-profile" onclick="goTab('profile')">Profile</button>
+</div>
 </div>
 
-<div class="box">
-<h1>STEP 1 WORKING ✅</h1>
-<p>If you see this, your site is updating.</p>
-<p>Web name: Free fire store</p>
+<div class="hero">
+<h1>Buy & Sell <span>FF</span><br>Like a Real Web</h1>
+<p>Scroll feed like Insta, post pic / video, set price, sell anything about FF.</p>
+<button type="button" onclick="goTab('post')">+ START SELLING - FREE</button>
 </div>
+
+<div id="store-feed" class="box"><h2>HOME / FEED</h2><p>Step 2 working if you see this when you press Home.</p><p>Feed posts will come in Step 3.</p></div>
+<div id="store-post" class="box" style="display:none;"><h2>+ SELL</h2><p>Step 2 working if you see this when you press + Sell.</p><p>Sell form will come in Step 4.</p></div>
+<div id="store-profile" class="box" style="display:none;"><h2>PROFILE</h2><p>Step 2 working if you see this when you press Profile.</p><p>Login + Profile will come in Step 5.</p></div>
 
 <script>
 var SITE_NAME = "Free fire store";
 document.getElementById('siteName').textContent = SITE_NAME.toUpperCase();
 document.title = SITE_NAME + " - FF Marketplace";
+function goTab(t){
+  document.getElementById('store-feed').style.display = (t=='feed' ? 'block' : 'none');
+  document.getElementById('store-post').style.display = (t=='post' ? 'block' : 'none');
+  document.getElementById('store-profile').style.display = (t=='profile' ? 'block' : 'none');
+  document.getElementById('btn-feed').className = (t=='feed' ? 'active' : '');
+  document.getElementById('btn-post').className = (t=='post' ? 'active' : '');
+  document.getElementById('btn-profile').className = (t=='profile' ? 'active' : '');
+  window.scrollTo(0,0);
+}
 </script>
 </body>
 </html>
