@@ -13,7 +13,7 @@ button { background:orange; color:black; border:none; padding:12px 20px; border-
 .values { background:#111; padding:10px; border-radius:10px; margin-top:10px; font-size:14px; line-height:1.8; }
 input, select { width:90%; padding:12px; margin:10px 0; border-radius:10px; border:none; }
 #result { display:none; background:#003300; border:2px solid #00ff00; border-radius:15px; padding:15px; margin:15px 0; text-align:left; }
-#chatBox { background:#111; height:180px; overflow:auto; padding:10px; border-radius:10px; text-align:left; font-size:14px; }
+#chatBox { background:#111; height:240px; overflow:auto; padding:10px; border-radius:10px; text-align:left; font-size:14px; }
 .msg { margin:8px 0; }
 </style>
 </head>
@@ -34,31 +34,23 @@ input, select { width:90%; padding:12px; margin:10px 0; border-radius:10px; bord
 
 <div class="card">
 <h2>🆘 Sense Help</h2>
-<p>Ask if something is wrong with your custom sense:</p>
-<div id="chatBox"><div class="msg"><b>Helper:</b> Hi! Tell me what's wrong. Example: too fast, too slow, shaking.</div></div>
-<input id="helpInput" placeholder="Type your problem..."><br>
-<button onclick="askAI()">GET FIX</button>
-<p style="text-align:center; margin-top:15px;">Still not fixed? Report to me:</p>
-<button class="instaBtn" onclick="reportInsta()">📸 REPORT ON 【entity-INSTAGRAM¦canonical_name=INSTAGRAM】 - I WILL REPLY</button>
-<p style="font-size:12px; text-align:center;">Opens my 【entity-Instagram¦canonical_name=INSTAGRAM】 @hacksproxy - I get a notify and reply!</p>
+<p>AI will help you first, then ask your device if needed:</p>
+<div id="chatBox"><div class="msg"><b>Helper:</b> Hi! Tell me what's wrong with your sense. Example: too fast, too slow, shaking, not working.</div></div>
+<input id="helpInput" placeholder="Type here... e.g. not working"><br>
+<button onclick="askAI()">SEND</button>
+<p style="text-align:center; margin-top:15px;">Still need me? </p>
+<button class="instaBtn" onclick="reportInsta()">📸 REPORT ON INSTAGRAM</button>
 </div>
 
-<div class="card">
-<h2>📱 Low-End Phone</h2>
-<div class="values">General: 180<br>Red Dot: 175<br>2x: 170<br>4x: 165<br>Sniper: 150<br>DPI: 400</div>
-</div>
-
-<div class="card">
-<h2>📱 Mid Phone</h2>
-<div class="values">General: 190<br>Red Dot: 185<br>2x: 180<br>4x: 175<br>Sniper: 160<br>DPI: 450</div>
-</div>
-
-<div class="card">
-<h2>🍎 iPhone</h2>
-<div class="values">General: 200<br>Red Dot: 195<br>2x: 190<br>4x: 185<br>Sniper: 175<br>DPI: 550</div>
-</div>
+<div class="card"><h2>📱 Low-End Phone</h2><div class="values">General: 180<br>Red Dot: 175<br>2x: 170<br>4x: 165<br>Sniper: 150<br>DPI: 400</div></div>
+<div class="card"><h2>📱 Mid Phone</h2><div class="values">General: 190<br>Red Dot: 185<br>2x: 180<br>4x: 175<br>Sniper: 160<br>DPI: 450</div></div>
+<div class="card"><h2>🍎 iPhone</h2><div class="values">General: 200<br>Red Dot: 195<br>2x: 190<br>4x: 185<br>Sniper: 175<br>DPI: 550</div></div>
 
 <script>
+var step = "start";
+var userDevice = "", userRam = "", userGyro = "", userStyle = "";
+var triedFix = false;
+
 function makeSense(){
   var ram=document.getElementById('ram').value;
   var style=document.getElementById('style').value;
@@ -73,22 +65,111 @@ function makeSense(){
   document.getElementById('resultTip').innerHTML="Tip: Try in Training 10 mins. Too fast? Lower General by 5. Too slow? Raise by 5.";
   document.getElementById('result').scrollIntoView();
 }
+
 function askAI(){
-  var q=document.getElementById('helpInput').value.toLowerCase();
+  var raw=document.getElementById('helpInput').value.trim();
+  if(!raw) return;
+  var q=raw.toLowerCase();
   var chat=document.getElementById('chatBox');
-  chat.innerHTML+='<div class="msg"><b>You:</b> '+q+'</div>';
-  var ans="Try: Lower General by 5, test in Training 5 mins.";
-  if(q.includes("fast")||q.includes("shaking")) ans="Too HIGH. Lower General by 10, Red Dot by 10.";
-  else if(q.includes("slow")||q.includes("lag")) ans="Too LOW. Raise General by 10, Red Dot by 10. Raise DPI by 50.";
-  else if(q.includes("headshot")) ans="For headshots: Raise Red Dot by 5, drag up slightly.";
-  else if(q.includes("sniper")) ans="For sniper: Lower General by 10, raise Sniper to 170-180.";
-  chat.innerHTML+='<div class="msg"><b>Helper:</b> '+ans+'<br><br>If this didn\'t fix it, tap REPORT ON INSTAGRAM below!</div>';
+  chat.innerHTML+='<div class="msg"><b>You:</b> '+raw+'</div>';
+  var ans="";
+
+  // STEP FLOW: If we are waiting for device info, handle it first
+  if(step=="ask_device"){
+    userDevice=raw;
+    step="ask_ram";
+    ans="Okay, your device is "+userDevice+". Now tell me - How much RAM does it have? Type like: 2GB / 3GB / 4GB / 6GB / 8GB";
+  }
+  else if(step=="ask_ram"){
+    userRam=raw;
+    step="ask_gyro";
+    ans="Got it, "+userRam+" RAM. Now - Do you use Gyro? Type: Yes or No";
+  }
+  else if(step=="ask_gyro"){
+    userGyro=raw;
+    step="ask_style";
+    ans="Perfect. Last question - What's your play style? Type: Rush / Clash Squad / Sniper / Balanced";
+  }
+  else if(step=="ask_style"){
+    userStyle=raw;
+    step="done";
+    var base=185;
+    if(userRam.includes("2")) base=170;
+    if(userRam.includes("3")) base=178;
+    if(userRam.includes("4")) base=185;
+    if(userRam.includes("6")) base=192;
+    if(userRam.includes("8")) base=198;
+    if(userStyle.toLowerCase().includes("rush")) base+=8;
+    if(userStyle.toLowerCase().includes("sniper")) base-=12;
+    var general=base, red=base-5, two=base-10, four=base-15, sniper=base-25;
+    ans="Perfect! I made a NEW Custom Sense just for you! 🔥<br><br><b>Device:</b> "+userDevice+"<br><b>RAM:</b> "+userRam+"<br><b>Gyro:</b> "+userGyro+"<br><b>Style:</b> "+userStyle+"<br><br><b>YOUR NEW SENSE:</b><br>General: "+general+"<br>Red Dot: "+red+"<br>2x: "+two+"<br>4x: "+four+"<br>Sniper: "+sniper+"<br><br>Go to 【entity-Free Fire¦canonical_name=Free Fire】 > Settings > Sensitivity and put these numbers. Test in Training. If it still has a problem, type 'still not working' and I will make another one!";
+    step="start";
+    triedFix=false;
+  }
+  // NORMAL HELP FIRST
+  else if(q.includes("hi")||q.includes("hello")||q.includes("hey")||q.includes("salam")){
+    ans="Hey! 👋 Tell me what's wrong with your sense. Example: too fast, too slow, shaking, not working.";
+  }
+  else if(q.includes("thank")||q.includes("shukria")){
+    ans="You're welcome! ❤️ Enjoy your Custom Sense!";
+  }
+  else if(q.includes("its working")||q.includes("it's working")||q.includes("it works")||q.includes("good now")||q.includes("perfect")||q.includes("great")){
+    ans="Let's gooo! 🔥 That means your Custom Sense is working! Keep practicing in Training and your headshots will get better!";
+  }
+  else if(q.includes("still not")||q.includes("not working")||q.includes("doesnt work")||q.includes("doesn't work")||q.includes("bad sense")){
+    if(!triedFix){
+      triedFix=true;
+      ans="Okay, let me help you FIRST. Try this quick fix: Lower General by 5 and Red Dot by 5, then test in Training for 5 mins.<br><br>Did that fix it? Type YES if it works now, or type NO if it still doesn't work. If you type NO, I will ask your device name and make you a brand new sense!";
+    } else {
+      step="ask_device";
+      ans="Okay, the quick fix didn't work, so I will make you a NEW sense. Let's do it step by step.<br><br><b>First question:</b> What is your DEVICE NAME? Example: 【entity-Samsung¦canonical_name=Samsung】 A16, iPhone 11, 【entity-Redmi¦canonical_name=Redmi】 Note 13, Infinix Hot 40. Type your device name now.";
+    }
+  }
+  else if(q=="yes"||q=="yeah"||q=="yep"){
+    ans="Nice! 🔥 So the fix worked! Keep using that sense. If it breaks again, just tell me!";
+    triedFix=false;
+  }
+  else if(q=="no"||q=="nope"){
+    step="ask_device";
+    ans="Okay, no problem. I will make you a NEW sense.<br><br><b>First question:</b> What is your DEVICE NAME? Type it now, example: 【entity-Samsung¦canonical_name=Samsung】 A16";
+  }
+  else if(q.includes("fast")){
+    triedFix=true;
+    ans="Too FAST fix: Lower General by 10, Red Dot by 10. Test 5 mins. Did it work? Type YES or NO. If NO, I will ask your device name and make a new sense.";
+  }
+  else if(q.includes("slow")){
+    triedFix=true;
+    ans="Too SLOW fix: Raise General by 10, Red Dot by 10. Test 5 mins. Did it work? Type YES or NO. If NO, I will ask your device name and make a new sense.";
+  }
+  else if(q.includes("shake")||q.includes("shaking")){
+    triedFix=true;
+    ans="Shaking fix: Lower General by 15, Turn Gyro OFF if you don't use it. Test 5 mins. Did it work? Type YES or NO. If NO, I will ask your device name.";
+  }
+  else if(q.includes("lag")){
+    ans="Lag fix: Close other apps, Clear 【entity-Free Fire¦canonical_name=Free Fire】 cache, Set Graphics to Smooth, Restart phone. Lag is not sense, it's phone. Try this and tell me if it feels smooth now.";
+  }
+  else if(q.includes("headshot")){
+    ans="Headshot fix: Raise Red Dot by 5, drag UP slightly when shooting. Practice 100 drags in Training. Did it help? Type YES or NO.";
+  }
+  else if(q.includes("recoil")){
+    ans="Recoil fix: Pull DOWN while shooting, Lower 4x by 5. Use Foregrip. Did it help? Type YES or NO.";
+  }
+  else if(q.includes("gyro")){
+    ans="Gyro fix: If you use gyro, set to 150-180. If not, turn OFF. Did it help? Type YES or NO.";
+  }
+  else if(q.includes("how to use")||q.includes("how to apply")){
+    ans="How to use: Copy numbers > Open Free Fire > Settings > Sensitivity > Type numbers > Save > Training. That's it!";
+  }
+  else {
+    ans="I understand: '"+raw+"'. Let me help you FIRST: Try Lower General by 5 and test in Training.<br><br>Did it work? Type YES or NO. If NO, I will ask your DEVICE NAME and make you a new sense!";
+    triedFix=true;
+  }
+
+  chat.innerHTML+='<div class="msg"><b>Helper:</b> '+ans+'</div>';
   document.getElementById('helpInput').value="";
   chat.scrollTop=chat.scrollHeight;
 }
-function reportInsta(){
-  window.open('https://www.instagram.com/hacksproxy/', '_blank');
-}
+function reportInsta(){ window.open('https://www.instagram.com/hacksproxy/', '_blank'); }
 </script>
 </body>
 </html>
