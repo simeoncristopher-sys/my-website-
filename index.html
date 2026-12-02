@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>FF Sense Store - AI</title>
+<title>CUSTOM SENSE - Free Fire AI</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body { background:#111; color:white; font-family:sans-serif; margin:0; padding:15px; text-align:center; }
-h1 { color:orange; }
+h1 { color:orange; font-size:32px; }
 .card { background:#222; border:2px solid #333; border-radius:15px; padding:15px; margin:15px 0; text-align:left; }
 .card h2 { margin:0; color:#ffcc00; }
-.badge { background:orange; color:black; padding:3px 10px; border-radius:20px; font-size:12px; }
 button { background:orange; color:black; border:none; padding:12px 20px; border-radius:10px; font-weight:bold; margin-top:10px; width:100%; }
 .instaBtn { background:#E1306C; color:white; }
 .values { background:#111; padding:10px; border-radius:10px; margin-top:10px; font-size:14px; line-height:1.8; }
@@ -19,30 +18,30 @@ input, select { width:90%; padding:12px; margin:10px 0; border-radius:10px; bord
 </style>
 </head>
 <body>
-<h1>🔥 FF SENSE STORE + AI</h1>
-<p>AI Makes Sense + Fixes Problems!</p>
+<h1>🔥 CUSTOM SENSE</h1>
+<p>AI Makes Custom Sense For YOUR Phone!</p>
 
 <div class="card" style="text-align:center; border-color:orange;">
 <h2>🤖 AI Custom Sense Generator</h2>
 <p>AI does it all for you!</p>
-<input id="phone" placeholder="Your Phone - e.g. Samsung A15"><br>
+<input id="phone" placeholder="Your Phone - e.g. Samsung A16"><br>
 <select id="ram"><option>2GB</option><option>3GB</option><option>4GB</option><option>6GB</option><option>8GB+</option></select><br>
 <select id="gyro"><option>Yes - Full Gyro</option><option>No Gyro</option></select><br>
 <select id="style"><option>Rush / Close Range</option><option>Clash Squad</option><option>Sniper / Long Range</option><option>Balanced</option></select><br>
-<button onclick="makeSense()">🤖 GENERATE MY SENSE</button>
+<button onclick="makeSense()">🤖 GENERATE MY CUSTOM SENSE</button>
 </div>
 
-<div id="result"><h2 style="color:#00ff00;">✅ YOUR AI SENSE IS READY!</h2><div id="resultValues" class="values"></div><p id="resultTip"></p></div>
+<div id="result"><h2 style="color:#00ff00;">✅ YOUR CUSTOM SENSE IS READY!</h2><div id="resultValues" class="values"></div><p id="resultTip"></p></div>
 
 <div class="card">
 <h2>🆘 AI Sense Help</h2>
-<p>Ask AI if something is wrong with your sense:</p>
-<div id="chatBox"><div class="msg ai"><b>AI:</b> Hi! Tell me what's wrong. Example: too fast, too slow, shaking, headshot not connecting.</div></div>
-<input id="helpInput" placeholder="Type your problem... e.g. my sense is too fast"><br>
+<p>Ask AI if something is wrong with your custom sense:</p>
+<div id="chatBox"><div class="msg ai"><b>AI:</b> Hi! Tell me what's wrong with your custom sense. Example: too fast, too slow, shaking.</div></div>
+<input id="helpInput" placeholder="Type your problem..."><br>
 <button onclick="askAI()">ASK AI FOR FIX</button>
 <p style="text-align:center; margin-top:15px;">AI couldn't fix it? Report to me:</p>
-<button class="instaBtn" onclick="reportInsta()">📸 REPORT ON INSTAGRAM - I WILL REPLY</button>
-<p style="font-size:12px; text-align:center;">Tap this → Opens my Instagram @hacksproxy → DM me your problem → I get a notify in Instagram and reply to you!</p>
+<button class="instaBtn" onclick="reportInsta()">📸 REPORT ON 【entity-INSTAGRAM¦canonical_name=INSTAGRAM】 - I WILL REPLY</button>
+<p style="font-size:12px; text-align:center;">Opens my 【entity-Instagram¦canonical_name=INSTAGRAM】 @hacksproxy - I get a notify and reply!</p>
 </div>
 
 <div class="card">
@@ -79,23 +78,17 @@ function askAI(){
   var q=document.getElementById('helpInput').value.toLowerCase();
   var chat=document.getElementById('chatBox');
   chat.innerHTML+='<div class="msg user"><b>You:</b> '+q+'</div>';
-  var ans="Try: Lower General by 5, test in Training 5 mins. If still bad, restart game and clear cache.";
-  if(q.includes("fast")||q.includes("shaking")||q.includes("shake")) ans="Too HIGH. Lower General by 10, Red Dot by 10. Turn Gyro OFF if you don't use it.";
-  else if(q.includes("slow")||q.includes("lag")) ans="Too LOW. Raise General by 10, Red Dot by 10. Raise DPI by 50. Close other apps.";
-  else if(q.includes("headshot")||q.includes("head")) ans="For headshots: Raise Red Dot by 5, keep General same. Drag up slightly when shooting.";
+  var ans="Try: Lower General by 5, test in Training 5 mins.";
+  if(q.includes("fast")||q.includes("shaking")) ans="Too HIGH. Lower General by 10, Red Dot by 10.";
+  else if(q.includes("slow")||q.includes("lag")) ans="Too LOW. Raise General by 10, Red Dot by 10. Raise DPI by 50.";
+  else if(q.includes("headshot")) ans="For headshots: Raise Red Dot by 5, drag up slightly.";
   else if(q.includes("sniper")) ans="For sniper: Lower General by 10, raise Sniper to 170-180.";
-  else if(q.includes("gyro")) ans="Gyro: If you use it, set to 150-180. If not, turn OFF.";
-  else if(q.includes("recoil")) ans="Recoil: Pull down slightly while shooting. Lower 4x by 5.";
-  chat.innerHTML+='<div class="msg ai"><b>AI:</b> '+ans+'<br><br>If this didn\'t fix it, tap REPORT ON INSTAGRAM below and I will reply to you personally!</div>';
+  chat.innerHTML+='<div class="msg ai"><b>AI:</b> '+ans+'<br><br>If this didn\'t fix it, tap REPORT ON INSTAGRAM below!</div>';
   document.getElementById('helpInput').value="";
   chat.scrollTop=chat.scrollHeight;
 }
 function reportInsta(){
-  var problem=document.getElementById('helpInput').value||"I need help with my sense";
-  var phone=document.getElementById('phone').value||"";
-  var msg="Hi! I need help with my sense from your website. Phone: "+phone+" Problem: "+problem;
   window.open('https://www.instagram.com/hacksproxy/', '_blank');
-  setTimeout(function(){ alert("Instagram opened! Now DM @hacksproxy with your problem: " + problem); }, 500);
 }
 </script>
 </body>
